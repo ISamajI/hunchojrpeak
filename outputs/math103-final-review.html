@@ -71,7 +71,16 @@ section.chapter{padding-top:26px;scroll-margin-top:70px}
 .prompt{font-size:18px;min-width:0}
 .prompt .katex-display{margin:8px 0}
 ol.steps{list-style:none;margin:12px 0 0;padding:0;counter-reset:st;display:grid;gap:8px}
-ol.steps li{counter-increment:st;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;animation:in .25s ease}
+ol.steps li.plan{grid-template-columns:minmax(0,1fr);background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+ol.steps li.plan::before{display:none}
+.plan-l,.why-l{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:8px}
+.why{margin-top:4px;font-size:15px;color:var(--muted);padding-left:10px;border-left:2px solid var(--line)}
+.why-l{color:var(--muted)}
+details.rules{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 6px}
+details.rules summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
+details.rules ul{margin:8px 0 2px;padding-left:20px;display:grid;gap:6px}
+details.rules li{min-width:0;overflow-x:auto}
+ol.steps li:not(.plan){counter-increment:st;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;animation:in .25s ease}
 ol.steps li::before{content:counter(st);font-family:var(--f-mono);font-size:12px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-top:2px}
 ol.steps li > div{min-width:0}
 @keyframes in{from{opacity:.0;transform:translateY(-3px)}to{opacity:1;transform:none}}
@@ -122,7 +131,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;text-align:center}
     <p class="lede">Every problem from your review packet, worked out one step at a time. The goal is reps: watch it done once, then do it again with new numbers until it's automatic.</p>
     <ol class="how">
       <li><b>Try it on paper</b>Cover the steps. Get as far as you can.</li>
-      <li><b>Reveal one step</b>Stuck? Tap "Next step" to see only the next move.</li>
+      <li><b>Reveal one step</b>Start with "Show the plan". Each step has a "Why" note explaining the move.</li>
       <li><b>Do a new one</b>"New one like this" gives fresh numbers. Repeat until you can mark it "Got it".</li>
     </ol>
   </header>
@@ -149,843 +158,1148 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;text-align:center}
 
 <script type="text/plain" id="data">
 @ch 1 | Absolute Value & Inequalities | Get the absolute value alone, then split it. Flip the inequality any time you multiply or divide by a negative.
+K: $|A|$ means the distance from $A$ to $0$, so it is never negative.
+K: $|A|=c$ (with $c>0$) splits into $A=c$ **or** $A=-c$.
+K: $|A|<c$ → sandwich: $-c<A<c$. $|A|>c$ → split apart: $A<-c$ **or** $A>c$.
+K: Multiplying or dividing an inequality by a negative number flips the sign.
+K: Interval notation: ( ) means the endpoint is left out (<, >, ∞). [ ] means it's included (≤, ≥).
 
 # c1-r1 | Review 1 | absEq
 Q: Solve: $\left|\frac{1}{2}x+3\right|-4=4$
-S: Get the absolute value alone: add $4$ to both sides. $$\left|\tfrac{1}{2}x+3\right| = 8$$
-S: If the absolute value is $8$, the inside is either $8$ or $-8$. Split into two equations.
-S: $$\tfrac{1}{2}x+3=8 \;\Rightarrow\; \tfrac{1}{2}x=5 \;\Rightarrow\; x=10$$
-S: $$\tfrac{1}{2}x+3=-8 \;\Rightarrow\; \tfrac{1}{2}x=-11 \;\Rightarrow\; x=-22$$
+R: It's an absolute value **equation** (an = sign). Plan: isolate the bars → split into two equations → solve each.
+S: Look at the left side. The $-4$ is outside the bars, so it has to move first. || You can only split an absolute value once it's alone. If you split now, the $-4$ would get messed up.
+S: Add $4$ to both sides: $$\left|\tfrac{1}{2}x+3\right|-4+4=4+4 \;\Rightarrow\; \left|\tfrac{1}{2}x+3\right|=8$$ || Adding 4 undoes the subtract 4. Do the same thing to both sides to keep it balanced.
+S: Ask: which numbers have absolute value $8$? Both $8$ and $-8$. So the inside can be either one: $$\tfrac12x+3=8 \quad\text{or}\quad \tfrac12x+3=-8$$ || $|8|=8$ and $|-8|=8$. Absolute value erases the sign, so we have to try both signs.
+S: Solve the first equation. Subtract $3$: $\tfrac12x=5$. || $8-3=5$.
+S: Multiply both sides by $2$ to undo the $\tfrac12$: $x=10$. || Multiplying by 2 cancels "half of". $\tfrac12x\cdot2=x$ and $5\cdot2=10$.
+S: Solve the second equation. Subtract $3$: $\tfrac12x=-11$. Multiply by $2$: $x=-22$. || $-8-3=-11$, and $-11\cdot2=-22$.
+S: Check $x=10$: $|\tfrac12(10)+3|-4=|5+3|-4=8-4=4$ ✓. Check $x=-22$: $|-11+3|-4=|-8|-4=8-4=4$ ✓ || Plug each answer into the ORIGINAL problem to make sure.
 A: $x=10$ or $x=-22$
-T: Always isolate the bars first. Never split while something is still added outside them.
+T: Always isolate the bars first. Never split while something is still added or subtracted outside them.
 
 # c1-r2 | Review 2 | absEq
 Q: Solve: $-5=-8+|2y-3|$
-S: Isolate the absolute value: add $8$ to both sides. $$3=|2y-3|$$
-S: Split: $2y-3=3$ or $2y-3=-3$
-S: $$2y-3=3 \;\Rightarrow\; 2y=6 \;\Rightarrow\; y=3$$
-S: $$2y-3=-3 \;\Rightarrow\; 2y=0 \;\Rightarrow\; y=0$$
+R: Absolute value equation. The bars are on the right side this time, which is fine. Same plan: isolate → split → solve.
+S: The $-8$ is outside the bars. Add $8$ to both sides: $$-5+8=-8+8+|2y-3| \;\Rightarrow\; 3=|2y-3|$$ || $-5+8=3$. Now the absolute value is alone.
+S: $3$ is positive, so there are two answers. Split: $$2y-3=3 \quad\text{or}\quad 2y-3=-3$$ || The inside could be 3 or −3, since both have absolute value 3.
+S: First: add $3$ → $2y=6$, divide by $2$ → $y=3$. || $3+3=6$, $6\div2=3$.
+S: Second: add $3$ → $2y=0$, divide by $2$ → $y=0$. || $-3+3=0$, and $0\div2=0$. Zero is a perfectly good answer.
+S: Check $y=3$: $-8+|6-3|=-8+3=-5$ ✓. Check $y=0$: $-8+|0-3|=-8+3=-5$ ✓
 A: $y=3$ or $y=0$
 
 # c1-r3 | Review 3 | absAbs
 Q: Solve: $|8x+11|=|8x+5|$
-S: Two absolute values are equal when the insides are **equal** or **opposites**. Try both.
-S: Equal: $8x+11=8x+5 \Rightarrow 11=5$. That's false, so this case gives nothing.
-S: Opposites: $$8x+11=-(8x+5) = -8x-5$$
-S: $$16x=-16 \;\Rightarrow\; x=-1$$
-S: Check: $|8(-1)+11|=|3|=3$ and $|8(-1)+5|=|-3|=3$ ✓
+R: Absolute value on **both** sides. Two numbers with the same absolute value are either the same number or opposites (like 3 and −3).
+S: Case 1, the insides are equal: $$8x+11=8x+5$$ || If $|A|=|B|$, one option is that $A$ and $B$ are literally the same number.
+S: Subtract $8x$ from both sides: $11=5$. That's never true, so Case 1 gives no answer. || The $x$'s disappeared and left a false statement, so there's no solution from this case. That's okay; we still have Case 2.
+S: Case 2, the insides are opposites. Put a negative on the whole right side: $$8x+11=-(8x+5)$$ || The other option is $A=-B$. The parentheses matter: the minus hits both terms.
+S: Distribute the negative: $8x+11=-8x-5$. || $-(8x)=-8x$ and $-(+5)=-5$.
+S: Add $8x$ to both sides: $16x+11=-5$. || Gets all the $x$'s on the left.
+S: Subtract $11$: $16x=-16$. Divide by $16$: $x=-1$. || $-5-11=-16$, and $-16\div16=-1$.
+S: Check: $|8(-1)+11|=|3|=3$ and $|8(-1)+5|=|-3|=3$. Both sides are $3$ ✓
 A: $x=-1$
 
 # c1-r4 | Review 4 | linIneq
 Q: Solve: $x+8>42$
-S: Subtract $8$ from both sides: $$x>34$$
-S: In interval notation, $34$ is not included, so use a parenthesis.
+R: A one-step inequality. Solve it like an equation, but keep the $>$ sign.
+S: Subtract $8$ from both sides: $$x+8-8>42-8 \;\Rightarrow\; x>34$$ || Subtracting a number never flips the sign. Only multiplying or dividing by a negative does.
+S: Write it as an interval. $x$ is bigger than $34$ but not equal, so use a parenthesis on $34$. It goes up forever, so the right end is $\infty$. || Infinity always gets a parenthesis because you can never actually reach it.
 A: $x>34$, or $(34,\infty)$
 
 # c1-r5 | Review 5 | compoundIneq
 Q: Solve: $-2<3x-1\le 5$
-S: Whatever you do, do it to all three parts. Add $1$: $$-1<3x\le 6$$
-S: Divide all three parts by $3$: $$-\tfrac{1}{3}<x\le 2$$
+R: Three-part ("sandwich") inequality. Goal: get $x$ alone in the middle. Whatever you do to the middle, do to the left and right too.
+S: The middle has $-1$. Add $1$ to all three parts: $$-2+1<3x-1+1\le5+1 \;\Rightarrow\; -1<3x\le6$$ || Treat it like three things balanced together. Change one, change all.
+S: The middle has $3x$. Divide all three parts by $3$: $$\frac{-1}{3}<x\le\frac{6}{3} \;\Rightarrow\; -\tfrac13<x\le2$$ || Dividing by a **positive** 3, so the signs do not flip.
+S: Interval: $<$ means $-\tfrac13$ is not included → "(". $\le$ means $2$ is included → "]". || Read the signs from the final line.
+S: Check with an easy number in the middle, like $x=0$: $-2<3(0)-1\le5$ → $-2<-1\le5$ ✓
 A: $-\frac{1}{3}<x\le 2$, or $\left(-\frac{1}{3},\,2\right]$
 
 # c1-r6 | Review 6 | linIneq
 Q: Solve: $-\frac{3}{5}x-1\le 8$ or $-\frac{2}{3}x\ge 16$
-S: Solve each piece on its own. First piece, add $1$: $$-\tfrac{3}{5}x\le 9$$
-S: Multiply by $-\tfrac{5}{3}$. Multiplying by a negative **flips** the sign: $$x\ge -15$$
-S: Second piece: multiply by $-\tfrac{3}{2}$ and flip: $$x\le -24$$
-S: "Or" means keep everything that works in **either** piece (a union).
+R: Two separate inequalities joined by "or". Solve each one separately, then combine.
+S: First inequality: add $1$ to both sides: $$-\tfrac35x\le9$$ || Undo the $-1$ first, just like an equation.
+S: To get $x$ alone, multiply by the reciprocal of $-\tfrac35$, which is $-\tfrac53$. That's negative, so **flip** $\le$ to $\ge$: $$x\ge9\cdot\left(-\tfrac53\right)=-15$$ || Reciprocal = flip the fraction. Multiplying by a negative reverses the order of numbers (like $2<3$ but $-2>-3$), so the sign flips.
+S: Second inequality: multiply both sides by $-\tfrac32$ and **flip** $\ge$ to $\le$: $$x\le16\cdot\left(-\tfrac32\right)=-24$$ || $16\cdot\tfrac32=24$, and the negative makes it $-24$.
+S: "Or" means $x$ works if it satisfies **either** one. Picture a number line: everything left of $-24$ (included) and everything right of $-15$ (included). || "Or" = union = both pieces together. "And" would be only the overlap.
+S: Check with $x=0$ (should work, since $0\ge-15$): $-\tfrac35(0)-1=-1\le8$ ✓
 A: $x\le -24$ or $x\ge -15$, or $(-\infty,-24]\cup[-15,\infty)$
 
 # c1-r7 | Review 7 | absGreater
 Q: Solve: $|3x-8|\ge 9$
-S: "Greater than" means the inside is far from zero, so split into two pieces going outward (OR): $$3x-8\ge 9 \quad\text{or}\quad 3x-8\le -9$$
-S: $$3x\ge 17 \;\Rightarrow\; x\ge \tfrac{17}{3}$$
-S: $$3x\le -1 \;\Rightarrow\; x\le -\tfrac{1}{3}$$
+R: Absolute value with **greater than**. The inside is at least 9 away from zero, so it's either way up (≥ 9) or way down (≤ −9). That's two pieces joined by "or".
+S: The absolute value is already alone. Write the two pieces: $$3x-8\ge9 \quad\text{or}\quad 3x-8\le-9$$ || For the negative side, the number becomes $-9$ AND the sign turns around (≥ becomes ≤).
+S: First piece: add $8$ → $3x\ge17$, divide by $3$ → $x\ge\tfrac{17}{3}$. || $9+8=17$. Dividing by positive 3: no flip. $\tfrac{17}{3}\approx5.67$.
+S: Second piece: add $8$ → $3x\le-1$, divide by $3$ → $x\le-\tfrac13$. || $-9+8=-1$.
+S: Check $x=10$ (big): $|30-8|=22\ge9$ ✓. Check $x=0$ (between the pieces, should fail): $|-8|=8$, not $\ge9$ ✓
 A: $x\le -\frac{1}{3}$ or $x\ge\frac{17}{3}$, or $\left(-\infty,-\frac{1}{3}\right]\cup\left[\frac{17}{3},\infty\right)$
-T: Memory hook: "Less than" → sandwich (AND). "Greater than" → split apart (OR).
+T: Memory hook: "Less thAND" → sandwich (AND). "GreatOR" → split apart (OR).
 
 # c1-r8 | Review 8 | absLess
 Q: Solve: $6\ge|2x-5|-5$
-S: Isolate the absolute value: add $5$ to both sides. $$11\ge|2x-5| \quad\text{same as}\quad |2x-5|\le 11$$
-S: "Less than" → sandwich: $$-11\le 2x-5\le 11$$
-S: Add $5$ to all three parts: $$-6\le 2x\le 16$$
-S: Divide by $2$: $$-3\le x\le 8$$
+R: Absolute value inequality, but the bars aren't alone yet. Isolate first, then decide sandwich vs split.
+S: Add $5$ to both sides: $$11\ge|2x-5|$$ || Undo the $-5$ outside the bars.
+S: Flip it around so the bars are on the left: $|2x-5|\le11$. || "11 is bigger than or equal to it" means the same as "it is less than or equal to 11". Reading it this way makes the type clear: **less than** → sandwich.
+S: Sandwich: $$-11\le2x-5\le11$$ || The inside is within 11 of zero, so it's between $-11$ and $11$.
+S: Add $5$ to all three parts: $$-6\le2x\le16$$ || $-11+5=-6$ and $11+5=16$.
+S: Divide all three by $2$: $$-3\le x\le8$$ || Positive 2, no flip.
+S: Check $x=0$: $|0-5|-5=0$, and $6\ge0$ ✓
 A: $-3\le x\le 8$, or $[-3,\,8]$
 
 # c1-r9 | Review 9 |
 Q: The normal range for the enzyme ADA is between $9$ and $33$ IU. Let $x$ be the ADA level. Write an inequality for the normal range, then a compound inequality for an abnormal range.
-S: Normal means between 9 and 33 (endpoints included): $$9\le x\le 33$$
-S: Abnormal means outside that range, either too low or too high: $$x<9 \quad\text{or}\quad x>33$$
-S: Bonus (absolute value form): the middle is $\frac{9+33}{2}=21$ and the distance to each end is $12$. Normal: $|x-21|\le 12$. Abnormal: $|x-21|>12$.
+R: Word problem. "Between" → a sandwich inequality. "Abnormal" → anything outside → two pieces with "or".
+S: Normal: $x$ is at least $9$ and at most $33$: $$9\le x\le33$$ || In medical ranges, the endpoints count as normal, so use ≤.
+S: Abnormal means NOT normal: either too low or too high. $$x<9 \quad\text{or}\quad x>33$$ || The opposite of $\le$ is $<$ on the low end and $>$ on the high end. A level of exactly 9 is normal, so it's not in the abnormal set.
+S: Bonus, absolute value form. Middle of the range: $\frac{9+33}{2}=21$. Distance from the middle to an end: $33-21=12$. || Any "between" range can be written as $|x-\text{middle}|\le\text{half-width}$.
+S: Normal: $|x-21|\le12$. Abnormal: $|x-21|>12$.
 A: Normal: $9\le x\le 33$. Abnormal: $x<9$ or $x>33$.
 
 # c1-a1 | After class 1 | absAbs
 Q: Solve: $|3x+4|=|x-12|$
-S: The insides are either **equal** or **opposites**.
-S: Equal: $$3x+4=x-12 \;\Rightarrow\; 2x=-16 \;\Rightarrow\; x=-8$$
-S: Opposites: $$3x+4=-(x-12)=-x+12 \;\Rightarrow\; 4x=8 \;\Rightarrow\; x=2$$
-S: Check $x=-8$: $|-20|=20$ and $|-20|=20$ ✓. Check $x=2$: $|10|=10$ and $|-10|=10$ ✓
+R: Absolute value on both sides → the insides are equal OR opposites. Two cases.
+S: Case 1 (equal): $3x+4=x-12$. || Same number on both sides.
+S: Subtract $x$: $2x+4=-12$. Subtract $4$: $2x=-16$. Divide by $2$: $x=-8$. || Collect $x$'s on one side, numbers on the other.
+S: Case 2 (opposites): $3x+4=-(x-12)$. Distribute: $3x+4=-x+12$. || $-(x)=-x$ and $-(-12)=+12$. Two negatives make a positive.
+S: Add $x$: $4x+4=12$. Subtract $4$: $4x=8$. Divide by $4$: $x=2$.
+S: Check $x=-8$: $|3(-8)+4|=|-20|=20$ and $|-8-12|=|-20|=20$ ✓
+S: Check $x=2$: $|6+4|=10$ and $|2-12|=|-10|=10$ ✓
 A: $x=-8$ or $x=2$
 
 # c1-a2 | After class 2 | linIneq
 Q: Solve: $-\frac{3}{2}x+6\ge x-3$
-S: Clear the fraction: multiply every term by $2$. $$-3x+12\ge 2x-6$$
-S: Get $x$ terms on one side: subtract $2x$. $$-5x+12\ge -6$$
-S: Subtract $12$: $$-5x\ge -18$$
-S: Divide by $-5$ and **flip** the sign: $$x\le \tfrac{18}{5}$$
+R: Linear inequality with a fraction and $x$ on both sides. Clear the fraction, gather $x$'s, watch for a negative divide.
+S: Multiply **every** term by $2$ to clear the fraction: $$2\left(-\tfrac32x\right)+2(6)\ge2(x)-2(3) \;\Rightarrow\; -3x+12\ge2x-6$$ || Multiplying by positive 2 doesn't flip anything, and it gets rid of the $\tfrac{}{2}$.
+S: Subtract $2x$ from both sides: $-5x+12\ge-6$. || $-3x-2x=-5x$. Now all $x$'s are on the left.
+S: Subtract $12$: $-5x\ge-18$. || $-6-12=-18$.
+S: Divide by $-5$. It's negative, so **flip** $\ge$ to $\le$: $$x\le\frac{-18}{-5}=\frac{18}{5}$$ || Negative ÷ negative = positive. $\tfrac{18}{5}=3.6$.
+S: Check $x=0$ (less than 3.6, should work): $-\tfrac32(0)+6=6$ and $0-3=-3$. Is $6\ge-3$? Yes ✓
 A: $x\le\frac{18}{5}$, or $\left(-\infty,\frac{18}{5}\right]$
 
 # c1-a3 | After class 3 | compoundIneq
 Q: Solve: $-4\le\frac{6-2x}{5}<2$
-S: Multiply all three parts by $5$: $$-20\le 6-2x<10$$
-S: Subtract $6$ from all three parts: $$-26\le -2x<4$$
-S: Divide by $-2$ and **flip both** signs: $$13\ge x>-2$$
-S: Rewrite smallest to largest: $$-2<x\le 13$$
+R: Sandwich inequality with a fraction in the middle. Clear the fraction, then isolate $x$. The $x$ has a negative coefficient, so expect a flip.
+S: Multiply all three parts by $5$: $$-20\le6-2x<10$$ || $-4\cdot5=-20$, $2\cdot5=10$. Positive 5: no flip.
+S: Subtract $6$ from all three parts: $$-26\le-2x<4$$ || $-20-6=-26$ and $10-6=4$.
+S: Divide all three by $-2$ and **flip both** signs: $$13\ge x>-2$$ || $-26\div-2=13$ and $4\div-2=-2$. Both signs turn around.
+S: Rewrite from smallest to largest (read it backwards): $$-2<x\le13$$ || "13 ≥ x > −2" and "−2 < x ≤ 13" say the same thing. Smallest-first is how intervals are written.
+S: Check $x=0$: $\frac{6-0}{5}=1.2$. Is $-4\le1.2<2$? Yes ✓
 A: $-2<x\le 13$, or $(-2,\,13]$
 
 # c1-a4 | After class 4 |
 Q: Solve: $2x-3>1$ and $x+4<-1$
-S: First: $2x>4 \Rightarrow x>2$
-S: Second: $x<-5$
-S: "And" means a number must work in **both**. Nothing is bigger than 2 and smaller than −5 at the same time.
+R: Two inequalities joined by "and". Solve each, then keep only numbers that work in **both** (the overlap).
+S: First: add $3$ → $2x>4$, divide by $2$ → $x>2$.
+S: Second: subtract $4$ → $x<-5$.
+S: Picture the number line: one piece is right of $2$, the other is left of $-5$. They don't touch. || No number can be bigger than 2 and smaller than −5 at the same time.
 A: No solution ($\varnothing$)
 
 # c1-a5 | After class 5 |
 Q: Solve: $|3-2x|+6<2$
-S: Isolate: subtract $6$. $$|3-2x|<-4$$
-S: An absolute value is never negative, so it can never be less than $-4$.
+R: Absolute value inequality. Isolate first, then look at the number on the other side.
+S: Subtract $6$: $|3-2x|<-4$.
+S: An absolute value is a distance, so it's always $0$ or bigger. Can something that's $0$ or bigger be less than $-4$? No. || This is the shortcut: when the bars are alone and the other side is negative, stop and think instead of splitting.
 A: No solution ($\varnothing$)
 T: Before splitting, glance at the number on the other side. If it's negative, the answer is "no solution" or "all real numbers".
 
 # c1-a6 | After class 6 |
 Q: Solve: $|7-3x|+1>-3$
-S: Isolate: subtract $1$. $$|7-3x|>-4$$
-S: An absolute value is always $0$ or more, so it is **always** bigger than $-4$.
+R: Same idea as the last one: isolate, then check the sign of the other side.
+S: Subtract $1$: $|7-3x|>-4$.
+S: An absolute value is always $0$ or more, and every number that's $0$ or more is bigger than $-4$. So this is true for **every** $x$. || Try any number, say $x=100$: $|7-300|=293>-4$ ✓. It always works.
 A: All real numbers, $(-\infty,\infty)$
 
 # c1-a7 | After class 7 |
 Q: A piece of metal measures $15.41$ g with measurement error at most $\pm 0.01$ g. Write an absolute value equation for the possible mass $x$.
-S: Absolute value means distance. The distance from $x$ to $15.41$ is at most $0.01$.
-S: The two extreme masses satisfy $$|x-15.41|=0.01 \;\Rightarrow\; x=15.40 \text{ or } x=15.42$$
-S: All possible masses: $$|x-15.41|\le 0.01 \;\Rightarrow\; 15.40\le x\le 15.42$$
+R: "Error of ± something" means distance from the measured value. Distance = absolute value.
+S: The distance between the true mass $x$ and the measured $15.41$ is written $|x-15.41|$. || $|a-b|$ is the distance between $a$ and $b$ on a number line.
+S: The largest that distance can be is $0.01$. The equation for the extreme cases is $$|x-15.41|=0.01$$
+S: Solve it: $x-15.41=0.01 \Rightarrow x=15.42$, or $x-15.41=-0.01\Rightarrow x=15.40$.
+S: Every mass between those works, so the full range is $|x-15.41|\le0.01$, which is $15.40\le x\le15.42$.
 A: $|x-15.41|=0.01$ (extremes $15.40$ g and $15.42$ g); all possible masses: $|x-15.41|\le 0.01$
 
 @ch 4 | Factoring & Solving by Factoring | Always pull out the GCF first. Then count the terms: 2 terms → special patterns, 3 terms → trinomial, 4 terms → grouping.
+K: Step 1, always: GCF (greatest common factor). Divide it out of every term.
+K: 2 terms: $A^2-B^2=(A-B)(A+B)$. $A^3-B^3=(A-B)(A^2+AB+B^2)$. $A^3+B^3=(A+B)(A^2-AB+B^2)$. $A^2+B^2$ is prime.
+K: 3 terms, $x^2+bx+c$: find two numbers that multiply to $c$ and add to $b$.
+K: 3 terms, $ax^2+bx+c$ with $a\ne1$: ac method. Numbers multiply to $a\cdot c$, add to $b$. Split the middle, then group.
+K: 4 terms: group in pairs, factor each pair, pull out the matching parentheses.
+K: Solving: get $0$ on one side, factor, set each factor $=0$ (zero product rule).
+K: Check any factoring by multiplying it back out (FOIL).
 
 # c4-r1 | Review 1 | factorAC
 Q: Factor completely: $17y+3y^2-28$
-S: Put it in standard order (highest power first): $$3y^2+17y-28$$
-S: No common factor. Since $a=3$, use the **ac method**: $a\cdot c=3\cdot(-28)=-84$
-S: Find two numbers that multiply to $-84$ and add to $17$: $21$ and $-4$.
-S: Split the middle term: $$3y^2+21y-4y-28$$
-S: Group and factor each pair: $$3y(y+7)-4(y+7)$$
-S: Pull out the shared $(y+7)$: $$(3y-4)(y+7)$$
+R: 3 terms with a squared term → trinomial. The number in front of $y^2$ is $3$ (not 1), so use the **ac method**.
+S: Put it in standard order, highest power first: $$3y^2+17y-28$$ || Standard order makes it easy to read off $a=3$, $b=17$, $c=-28$.
+S: Check for a GCF: $3$, $17$, $28$ share no common factor. Move on. || 17 is prime and doesn't divide 3 or 28.
+S: Multiply $a\cdot c$: $3\cdot(-28)=-84$. || This is the target product.
+S: Find two numbers that multiply to $-84$ and add to $17$. The product is negative, so one number is positive and one is negative. List pairs: $(1,-84),(2,-42),(3,-28),(4,-21),(6,-14),(7,-12)$ and the flips. $21+(-4)=17$ ✓ || Negative product → opposite signs. Positive sum → the bigger number is positive.
+S: Rewrite the middle term $17y$ as $21y-4y$: $$3y^2+21y-4y-28$$ || $21y-4y=17y$, so the expression hasn't changed, just been split.
+S: Group the first two and last two: $(3y^2+21y)+(-4y-28)$.
+S: Factor the GCF out of each group: $3y(y+7)-4(y+7)$. || $3y^2\div3y=y$, $21y\div3y=7$. For the second group take out $-4$: $-4y\div-4=y$, $-28\div-4=7$. Both groups should give the same parentheses.
+S: Both have $(y+7)$. Pull it out: $(3y-4)(y+7)$. || Like $3y\cdot\square-4\cdot\square=(3y-4)\square$.
+S: Check by FOIL: $(3y-4)(y+7)=3y^2+21y-4y-28=3y^2+17y-28$ ✓
 A: $(3y-4)(y+7)$
 
 # c4-r2 | Review 2 | factorTri
 Q: Factor completely: $x^2-5x-4$
-S: Need two numbers that multiply to $-4$ and add to $-5$.
-S: Pairs for $-4$: $1\cdot(-4)$ adds to $-3$; $(-1)\cdot 4$ adds to $3$; $2\cdot(-2)$ adds to $0$.
-S: None add to $-5$, so it does not factor with integers.
+R: Trinomial with $a=1$. Look for two numbers that multiply to $c=-4$ and add to $b=-5$.
+S: GCF? $1$, $5$, $4$ share nothing. Move on.
+S: List every integer pair that multiplies to $-4$: $(1,-4)$, $(-1,4)$, $(2,-2)$. || Negative product means one positive, one negative.
+S: Add each pair: $1+(-4)=-3$, $-1+4=3$, $2+(-2)=0$. None give $-5$.
+S: Since no pair works, it can't be factored with whole numbers. That's called **prime**.
 A: Prime (does not factor)
+T: If the problem was meant to be $x^2-5x+4$, it factors as $(x-1)(x-4)$. Worth checking with your teacher.
 
 # c4-r3 | Review 3 | factorTri
 Q: Factor completely: $3a^2+27ab+54b^2$
-S: GCF first: every term has a $3$. $$3(a^2+9ab+18b^2)$$
-S: Find two numbers that multiply to $18$ and add to $9$: $3$ and $6$.
-S: Write the factors (the $b$ rides along): $$3(a+3b)(a+6b)$$
+R: Trinomial. First check the GCF, since all three numbers are multiples of 3.
+S: GCF: $3$ divides $3$, $27$ and $54$. Factor it out: $$3(a^2+9ab+18b^2)$$ || $27\div3=9$ and $54\div3=18$. Pulling out the GCF makes the numbers smaller.
+S: Inside is like $a^2+9a+18$, with $b$ tagging along. Find two numbers that multiply to $18$ and add to $9$: pairs of $18$ are $(1,18),(2,9),(3,6)$. $3+6=9$ ✓
+S: Put the $b$ with each number: $$3(a+3b)(a+6b)$$ || The last terms must multiply to $18b^2$, so each one gets a $b$.
+S: Check: $(a+3b)(a+6b)=a^2+6ab+3ab+18b^2=a^2+9ab+18b^2$ ✓
 A: $3(a+3b)(a+6b)$
 
 # c4-r4 | Review 4 | diffSquares
 Q: Factor completely: $c^4-1$
-S: It's a difference of squares: $(c^2)^2-1^2$. Use $A^2-B^2=(A-B)(A+B)$. $$(c^2-1)(c^2+1)$$
-S: $c^2-1$ is **another** difference of squares: $(c-1)(c+1)$
-S: $c^2+1$ is a sum of squares and does not factor.
+R: 2 terms with a minus → check for difference of squares. $c^4=(c^2)^2$ and $1=1^2$. Yes.
+S: Write it as $A^2-B^2$ with $A=c^2$ and $B=1$. || $c^4$ is a square because $c^2\cdot c^2=c^4$.
+S: Use $A^2-B^2=(A-B)(A+B)$: $$(c^2-1)(c^2+1)$$
+S: "Completely" means check each factor again. $c^2-1$ is **another** difference of squares: $(c-1)(c+1)$. || $c^2=c\cdot c$ and $1=1\cdot1$.
+S: $c^2+1$ is a **sum** of squares, which doesn't factor. Leave it.
+S: Check: $(c-1)(c+1)=c^2-1$, then $(c^2-1)(c^2+1)=c^4-1$ ✓
 A: $(c-1)(c+1)(c^2+1)$
 
 # c4-r5 | Review 5 | grouping
 Q: Factor completely: $xy-7x+3y-21$
-S: 4 terms → grouping. Group in pairs: $$(xy-7x)+(3y-21)$$
-S: Factor each pair: $$x(y-7)+3(y-7)$$
-S: Pull out the shared $(y-7)$: $$(x+3)(y-7)$$
+R: 4 terms → factor by grouping.
+S: Group the first two and the last two: $$(xy-7x)+(3y-21)$$
+S: First group: both terms have $x$. Take it out: $x(y-7)$. || $xy\div x=y$, $-7x\div x=-7$.
+S: Second group: both are multiples of $3$. Take it out: $3(y-7)$. || $3y\div3=y$, $-21\div3=-7$. Same parentheses as the first group, which means it's working.
+S: Now it's $x(y-7)+3(y-7)$. Pull out the common $(y-7)$: $$(x+3)(y-7)$$
+S: Check: $(x+3)(y-7)=xy-7x+3y-21$ ✓
 A: $(x+3)(y-7)$
 
 # c4-r6 | Review 6 |
 Q: Factor completely: $49+p^2$
-S: Rewrite: $p^2+49=p^2+7^2$. This is a **sum** of squares.
-S: A difference $A^2-B^2$ factors. A sum $A^2+B^2$ does not (with real numbers).
+R: 2 terms, but joined by **plus**. Only a minus fits the difference-of-squares pattern.
+S: Reorder: $p^2+49=p^2+7^2$. This is a **sum** of two squares.
+S: Try it: could it be $(p+7)(p+7)$? That's $p^2+14p+49$, which has an extra $14p$. Could it be $(p-7)(p+7)$? That's $p^2-49$, wrong sign. Nothing works. || This is why sums of squares are prime.
 A: Prime (does not factor)
 
 # c4-r7 | Review 7 | factorTri
 Q: Factor completely: $-10u^2+30u-20$
-S: GCF is $10$. Since the first term is negative, pull out $-10$ so the inside starts positive: $$-10(u^2-3u+2)$$
-S: Two numbers that multiply to $2$ and add to $-3$: $-1$ and $-2$.
+R: Trinomial whose first term is negative. Pull out a **negative** GCF so the inside starts positive.
+S: GCF of $10$, $30$, $20$ is $10$. Because the lead is negative, take out $-10$: $$-10(u^2-3u+2)$$ || Divide each term by $-10$: $-10u^2\div-10=u^2$, $30u\div-10=-3u$, $-20\div-10=2$. Watch the signs flip.
+S: Inside: two numbers that multiply to $2$ and add to $-3$. Product positive and sum negative → both negative: $-1$ and $-2$.
 S: $$-10(u-1)(u-2)$$
+S: Check: $(u-1)(u-2)=u^2-3u+2$, times $-10$ gives $-10u^2+30u-20$ ✓
 A: $-10(u-1)(u-2)$
 
 # c4-r8 | Review 8 | zeroProduct
 Q: Solve: $(2x-3)(x+5)=0$
-S: Zero product rule: if a product is $0$, one of the factors is $0$.
-S: $$2x-3=0 \;\Rightarrow\; x=\tfrac{3}{2}$$
-S: $$x+5=0 \;\Rightarrow\; x=-5$$
+R: Already factored and set equal to $0$. Use the zero product rule.
+S: Zero product rule: if two things multiply to $0$, at least one of them must be $0$. || $a\cdot b=0$ only if $a=0$ or $b=0$.
+S: Set the first factor to $0$: $2x-3=0$. Add $3$: $2x=3$. Divide by $2$: $x=\tfrac32$.
+S: Set the second factor to $0$: $x+5=0$. Subtract $5$: $x=-5$.
+S: Check $x=\tfrac32$: $(3-3)(\tfrac32+5)=0\cdot6.5=0$ ✓. Check $x=-5$: $(-13)(0)=0$ ✓
 A: $x=\frac{3}{2}$ or $x=-5$
 
 # c4-r9 | Review 9 | zeroProduct
 Q: Solve: $w^2-7w=0$
-S: Factor out $w$: $$w(w-7)=0$$
-S: Set each factor to $0$: $w=0$ or $w-7=0$
+R: Quadratic equation already equal to $0$. Both terms have $w$, so factor out $w$.
+S: GCF is $w$: $$w(w-7)=0$$ || $w^2\div w=w$, $-7w\div w=-7$.
+S: Set each factor to $0$: $w=0$ or $w-7=0$.
+S: The second one gives $w=7$.
+S: Check: $0^2-7(0)=0$ ✓ and $49-49=0$ ✓
 A: $w=0$ or $w=7$
 T: Don't divide both sides by $w$. You'd lose the answer $w=0$.
 
 # c4-r10 | Review 10 | zeroProduct
 Q: Solve: $y^2-6y=16$
-S: Get $0$ on one side: subtract $16$. $$y^2-6y-16=0$$
-S: Two numbers that multiply to $-16$ and add to $-6$: $-8$ and $2$. $$(y-8)(y+2)=0$$
-S: $y-8=0$ or $y+2=0$
+R: Quadratic equation, but not equal to $0$ yet. The zero product rule only works with $0$ on one side.
+S: Subtract $16$ from both sides: $$y^2-6y-16=0$$ || You can't factor and solve while it equals 16. "Something times something = 16" has endless possibilities; "= 0" doesn't.
+S: Two numbers that multiply to $-16$ and add to $-6$. Opposite signs, bigger one negative. Pairs: $(2,-8)$ → sum $-6$ ✓
+S: Factor: $(y+2)(y-8)=0$.
+S: $y+2=0 \Rightarrow y=-2$. $y-8=0\Rightarrow y=8$.
+S: Check $y=8$: $64-48=16$ ✓. Check $y=-2$: $4+12=16$ ✓
 A: $y=8$ or $y=-2$
 
 # c4-r11 | Review 11 |
 Q: A toy rocket's height is $h(x)=-\frac{x^2}{256}+x$, where $x$ is horizontal distance in feet. How far from the launch pad does it hit the ground?
-S: The rocket is on the ground when height is $0$: $$-\frac{x^2}{256}+x=0$$
-S: Factor out $x$: $$x\left(-\frac{x}{256}+1\right)=0$$
-S: $x=0$ is the launch point. Solve the other factor: $$-\frac{x}{256}+1=0 \;\Rightarrow\; \frac{x}{256}=1 \;\Rightarrow\; x=256$$
+R: "Hits the ground" means height $=0$. Set $h(x)=0$ and solve.
+S: Set the height to $0$: $$-\frac{x^2}{256}+x=0$$
+S: Both terms have $x$. Factor it out: $$x\left(-\frac{x}{256}+1\right)=0$$ || $-\frac{x^2}{256}\div x=-\frac{x}{256}$ and $x\div x=1$.
+S: Zero product rule: $x=0$ or $-\frac{x}{256}+1=0$.
+S: $x=0$ is where the rocket starts (on the launch pad). We want the other one. || The rocket is on the ground twice: at launch and at landing.
+S: Solve $-\frac{x}{256}+1=0$: add $\frac{x}{256}$ to both sides → $1=\frac{x}{256}$ → multiply by $256$ → $x=256$.
+S: Check: $-\frac{256^2}{256}+256=-256+256=0$ ✓
 A: $256$ feet from the launch pad
 
 # c4-a1 | After class 1 | diffSquares
 Q: Factor completely: $12t^2-75$
-S: GCF first: $3$. $$3(4t^2-25)$$
-S: $4t^2-25=(2t)^2-5^2$, a difference of squares.
+R: 2 terms with a minus. $12$ and $75$ aren't perfect squares, but they share a factor of $3$. GCF first.
+S: GCF: $3$. $$3(4t^2-25)$$ || $12\div3=4$, $75\div3=25$. Now both are perfect squares.
+S: $4t^2=(2t)^2$ and $25=5^2$. So it's $A^2-B^2$ with $A=2t$, $B=5$.
 S: $$3(2t-5)(2t+5)$$
+S: Check: $(2t-5)(2t+5)=4t^2-25$, times $3$ is $12t^2-75$ ✓
 A: $3(2t-5)(2t+5)$
 
 # c4-a2 | After class 2 | factorTri
 Q: Factor completely: $5y^2-50y+125$
-S: GCF: $5$. $$5(y^2-10y+25)$$
+R: Trinomial. All numbers are multiples of 5, so GCF first.
+S: GCF $5$: $$5(y^2-10y+25)$$ || $50\div5=10$, $125\div5=25$.
 S: Two numbers that multiply to $25$ and add to $-10$: $-5$ and $-5$.
-S: Same factor twice → perfect square: $$5(y-5)^2$$
+S: The same factor twice is a square: $5(y-5)(y-5)=5(y-5)^2$. || $y^2-10y+25$ is a "perfect square trinomial": first and last terms are squares ($y^2$, $5^2$) and the middle is $2\cdot y\cdot5$.
+S: Check: $(y-5)^2=y^2-10y+25$, times $5$ ✓
 A: $5(y-5)^2$
 
 # c4-a3 | After class 3 |
 Q: Factor completely: $12q^2+14q$
-S: Biggest number that divides $12$ and $14$: $2$. Both terms have a $q$.
-S: GCF is $2q$: $12q^2\div 2q=6q$ and $14q\div 2q=7$.
+R: 2 terms joined by plus. Not a special pattern, so it's a GCF problem.
+S: Numbers: the biggest number dividing $12$ and $14$ is $2$.
+S: Variables: $q^2$ and $q$ share one $q$. || Take the smallest power that appears.
+S: GCF $=2q$. Divide each term: $12q^2\div2q=6q$ and $14q\div2q=7$.
+S: Check: $2q(6q+7)=12q^2+14q$ ✓
 A: $2q(6q+7)$
 
 # c4-a4 | After class 4 | grouping
 Q: Factor completely: $2x^3+x^2-8x-4$
-S: 4 terms → grouping: $$(2x^3+x^2)+(-8x-4)$$
-S: Factor each pair: $$x^2(2x+1)-4(2x+1)$$
-S: Pull out $(2x+1)$: $$(x^2-4)(2x+1)$$
-S: $x^2-4$ is a difference of squares: $(x-2)(x+2)$
+R: 4 terms → grouping. Afterwards, check whether any factor breaks down further.
+S: Group: $(2x^3+x^2)+(-8x-4)$.
+S: First group: GCF $x^2$ → $x^2(2x+1)$. || $2x^3\div x^2=2x$, $x^2\div x^2=1$.
+S: Second group: GCF $-4$ → $-4(2x+1)$. || Take out the negative so the parentheses match: $-8x\div-4=2x$, $-4\div-4=1$.
+S: Pull out $(2x+1)$: $(x^2-4)(2x+1)$.
+S: $x^2-4$ is a difference of squares: $(x-2)(x+2)$.
+S: Check: $(x-2)(x+2)=x^2-4$; $(x^2-4)(2x+1)=2x^3+x^2-8x-4$ ✓
 A: $(x-2)(x+2)(2x+1)$
 
 # c4-a5 | After class 5 | cubes
 Q: Factor completely: $y^3-125$
-S: Both are cubes: $y^3-5^3$. Difference of cubes: $$A^3-B^3=(A-B)(A^2+AB+B^2)$$
-S: Here $A=y$ and $B=5$.
+R: 2 terms, minus sign, and both are perfect **cubes** ($125=5^3$). Difference of cubes.
+S: Write as $A^3-B^3$: $A=y$, $B=5$. || Know your cubes: $1,8,27,64,125,216$.
+S: Formula: $A^3-B^3=(A-B)(A^2+AB+B^2)$.
+S: Plug in: $A-B=y-5$. $A^2=y^2$, $AB=5y$, $B^2=25$.
 S: $$(y-5)(y^2+5y+25)$$
+S: Check by multiplying: $y\cdot(y^2+5y+25)=y^3+5y^2+25y$ and $-5\cdot(y^2+5y+25)=-5y^2-25y-125$. Add: $y^3-125$ ✓
 A: $(y-5)(y^2+5y+25)$
 T: Sign pattern "SOAP": Same sign, Opposite sign, Always Positive.
 
 # c4-a6 | After class 6 |
 Q: Factor completely: $x^2+8x+16-y^2$
-S: Factor the first three terms. They are a perfect square: $$x^2+8x+16=(x+4)^2$$
-S: Now it's $(x+4)^2-y^2$, a difference of squares with $A=x+4$, $B=y$.
-S: $$\big((x+4)-y\big)\big((x+4)+y\big)$$
+R: 4 terms, but normal pairing doesn't match up. The hint says: the first three terms form a perfect square.
+S: $x^2+8x+16$: two numbers multiplying to $16$ and adding to $8$ → $4$ and $4$. So it's $(x+4)^2$.
+S: Now the expression is $(x+4)^2-y^2$. That's $A^2-B^2$ with $A=x+4$ and $B=y$. || Treat the whole $(x+4)$ like one thing.
+S: $A^2-B^2=(A-B)(A+B)$: $$\big((x+4)-y\big)\big((x+4)+y\big)$$
+S: Drop the inner parentheses: $(x+4-y)(x+4+y)$.
 A: $(x+4-y)(x+4+y)$
 
 # c4-a7 | After class 7 | diffSquares
 Q: Factor completely: $r^6-256r^2$
-S: GCF: $r^2$. $$r^2(r^4-256)$$
-S: $r^4-256=(r^2)^2-16^2=(r^2-16)(r^2+16)$
-S: $r^2-16$ factors again: $(r-4)(r+4)$. The sum $r^2+16$ doesn't.
+R: 2 terms. GCF first (both have $r^2$), then look for difference of squares, possibly more than once.
+S: GCF $r^2$: $r^2(r^4-256)$. || $r^6\div r^2=r^4$.
+S: $r^4=(r^2)^2$ and $256=16^2$. Difference of squares: $(r^2-16)(r^2+16)$.
+S: $r^2-16=(r-4)(r+4)$. $r^2+16$ is a sum, so it stays.
+S: All together: $r^2(r-4)(r+4)(r^2+16)$.
 A: $r^2(r-4)(r+4)(r^2+16)$
 
 # c4-a8 | After class 8 |
 Q: Factor completely: $(x^2+1)^2+3(x^2+1)+2$
-S: Substitute $u=x^2+1$ to make it simple: $$u^2+3u+2$$
-S: Two numbers that multiply to $2$ and add to $3$: $1$ and $2$. $$(u+1)(u+2)$$
-S: Put $x^2+1$ back in for $u$: $$(x^2+1+1)(x^2+1+2)$$
+R: The same chunk $(x^2+1)$ shows up twice. Replace it with one letter to make it look like a normal trinomial (substitution).
+S: Let $u=x^2+1$. The expression becomes $u^2+3u+2$.
+S: Two numbers multiplying to $2$ and adding to $3$: $1$ and $2$. $(u+1)(u+2)$.
+S: Put $x^2+1$ back in place of $u$: $(x^2+1+1)(x^2+1+2)$.
+S: Simplify: $(x^2+2)(x^2+3)$. Neither factors further (sums). || $x^2+2$ and $x^2+3$ have no real roots.
 A: $(x^2+2)(x^2+3)$
 
 # c4-a9 | After class 9 | grouping
 Q: Factor completely: $12a-6ac+2b-bc$
-S: Group: $$(12a-6ac)+(2b-bc)$$
-S: Factor each pair: $$6a(2-c)+b(2-c)$$
-S: Pull out $(2-c)$: $$(6a+b)(2-c)$$
+R: 4 terms → grouping.
+S: Group: $(12a-6ac)+(2b-bc)$.
+S: First group GCF $6a$: $6a(2-c)$. || $12a\div6a=2$, $-6ac\div6a=-c$.
+S: Second group GCF $b$: $b(2-c)$.
+S: Pull out $(2-c)$: $(6a+b)(2-c)$.
+S: Check: $6a\cdot2-6a\cdot c+b\cdot2-b\cdot c=12a-6ac+2b-bc$ ✓
 A: $(6a+b)(2-c)$
 
 # c4-a10 | After class 10 |
 Q: Japan's population (millions) is about $P(t)=-0.01t^2-0.062t+127.7$, where $t$ is years since 2015. (a) Find $P(4)$ and interpret. (b) Population in 2021? (c) Predict 2030.
-S: (a) Plug in $t=4$: $$P(4)=-0.01(16)-0.062(4)+127.7=-0.16-0.248+127.7=127.292$$ In 2019 ($2015+4$), Japan had about $127.29$ million people.
-S: (b) 2021 means $t=2021-2015=6$: $$P(6)=-0.01(36)-0.062(6)+127.7=-0.36-0.372+127.7=126.968$$
-S: (c) 2030 means $t=15$: $$P(15)=-0.01(225)-0.062(15)+127.7=-2.25-0.93+127.7=124.52$$
+R: Plugging in. The key detail: $t$ counts years since 2015, so turn each year into a $t$ value first.
+S: (a) Square first: $4^2=16$. || Order of operations: exponents before multiplying.
+S: $P(4)=-0.01(16)-0.062(4)+127.7=-0.16-0.248+127.7=127.292$.
+S: Meaning: $t=4$ is $2015+4=2019$. In 2019 Japan had about $127.29$ million people.
+S: (b) 2021 → $t=2021-2015=6$. $6^2=36$. $P(6)=-0.36-0.372+127.7=126.968$. || $0.01\cdot36=0.36$ and $0.062\cdot6=0.372$.
+S: (c) 2030 → $t=15$. $15^2=225$. $P(15)=-2.25-0.93+127.7=124.52$.
 A: (a) $127.29$ million in 2019 (b) about $126.97$ million (c) about $124.52$ million
 T: $t$ is years since 2015, not the year itself. Subtract 2015 first.
 
 @ch 5 | Rational Expressions & Equations | Factor everything first. Domain = whatever makes a denominator zero is out. In equations, multiply by the LCD and check for extraneous answers.
+K: You can only cancel **factors** (things multiplied), never terms (things added).
+K: Domain: set each denominator $=0$; those $x$ values are not allowed.
+K: Add/subtract: get a common denominator, then combine the tops. Multiply: factor, then cancel. Divide: flip the second fraction and multiply.
+K: $(a-b)$ and $(b-a)$ are opposites: $\frac{a-b}{b-a}=-1$.
+K: Rational equation: multiply every term by the LCD to clear fractions, solve, then throw out answers that make a denominator $0$.
 
 # c5-r1 | Review 1 | domainRational
 Q: Find the domain in interval notation: $h(x)=\dfrac{2x-14}{x^2-49}$
-S: The denominator can't be $0$. Set it equal to $0$: $$x^2-49=0$$
-S: Factor: $(x-7)(x+7)=0$, so $x=7$ or $x=-7$ are not allowed.
-S: Everything else is fine. Cut the number line at $-7$ and $7$.
+R: Domain of a fraction → the only problem is dividing by zero. Find what makes the bottom $0$.
+S: Set the denominator equal to $0$: $x^2-49=0$.
+S: Factor (difference of squares): $(x-7)(x+7)=0$.
+S: So $x=7$ or $x=-7$. These are the forbidden values. || Plug in $7$: bottom is $49-49=0$. Can't divide by 0.
+S: Put the forbidden values on a number line. They cut it into 3 pieces: left of $-7$, between $-7$ and $7$, right of $7$.
+S: Write each piece with parentheses (the cut points are excluded) and join them with $\cup$.
 A: $(-\infty,-7)\cup(-7,7)\cup(7,\infty)$
 T: Find the domain from the original function, before canceling anything.
 
 # c5-r2 | Review 2 |
 Q: Find the domain: $k(x)=\dfrac{5x-3}{7}$
-S: The denominator is $7$, which is never $0$.
-S: No $x$ value causes a problem.
+R: Domain of a fraction → check the denominator.
+S: The denominator is just the number $7$. There's no $x$ in it.
+S: $7$ is never $0$, so there's never a division-by-zero problem. Every $x$ works. || This is really just $\frac57x-\frac37$, a line.
 A: All real numbers, $(-\infty,\infty)$
 
 # c5-r3 | Review 3 | rationalSimp
 Q: Simplify to lowest terms: $\dfrac{9x^2-9}{3x^2+2x-5}$
-S: Top: GCF $9$, then difference of squares: $$9(x^2-1)=9(x-1)(x+1)$$
-S: Bottom (ac method): $3\cdot(-5)=-15$; numbers $5$ and $-3$. $$3x^2+5x-3x-5=x(3x+5)-1(3x+5)=(x-1)(3x+5)$$
-S: Cancel the common factor $(x-1)$: $$\frac{9(x-1)(x+1)}{(x-1)(3x+5)}$$
+R: Simplify a fraction of polynomials → factor the top completely, factor the bottom completely, cancel matching factors.
+S: Top: GCF $9$ → $9(x^2-1)$. Then $x^2-1$ is a difference of squares → $9(x-1)(x+1)$.
+S: Bottom: $a=3,c=-5$, so $ac=-15$. Need two numbers multiplying to $-15$ and adding to $2$: $5$ and $-3$.
+S: Split: $3x^2+5x-3x-5$. Group: $x(3x+5)-1(3x+5)=(x-1)(3x+5)$.
+S: Write it all out: $$\frac{9(x-1)(x+1)}{(x-1)(3x+5)}$$
+S: $(x-1)$ is on top and bottom as a factor. Cancel it. || $\frac{(x-1)}{(x-1)}=1$. You can cancel because it's multiplied, not added.
 A: $\dfrac{9(x+1)}{3x+5}$
 
 # c5-r4 | Review 4 |
 Q: Simplify: $\dfrac{2x-5}{25-4x^2}\cdot(2x^2-x-15)$
-S: Factor $25-4x^2=(5-2x)(5+2x)$. Notice $5-2x=-(2x-5)$, so $$25-4x^2=-(2x-5)(2x+5)$$
-S: Factor $2x^2-x-15=(2x+5)(x-3)$
+R: Multiplying rational expressions → factor everything, then cancel. Watch for "opposite" factors like $(5-2x)$ and $(2x-5)$.
+S: Factor $25-4x^2$ (difference of squares, $5^2-(2x)^2$): $(5-2x)(5+2x)$.
+S: Notice $5-2x$ is the opposite of $2x-5$: $5-2x=-(2x-5)$. So $25-4x^2=-(2x-5)(2x+5)$. || Pulling out $-1$ flips both signs inside.
+S: Factor $2x^2-x-15$ with the ac method: $ac=-30$, numbers $-6$ and $5$. $2x^2-6x+5x-15=2x(x-3)+5(x-3)=(2x+5)(x-3)$.
 S: Put it together: $$\frac{(2x-5)(2x+5)(x-3)}{-(2x-5)(2x+5)}$$
-S: Cancel $(2x-5)$ and $(2x+5)$. What's left: $-(x-3)$
+S: Cancel $(2x-5)$ and $(2x+5)$. What's left: $\frac{x-3}{-1}=-(x-3)$.
+S: Distribute the minus: $-x+3=3-x$.
 A: $-(x-3)=3-x$
 T: Watch for opposite factors like $(5-2x)$ and $(2x-5)$. They cancel to $-1$.
 
 # c5-r5 | Review 5 |
 Q: Simplify: $\dfrac{x^2}{x-4}-\dfrac{8x-16}{x-4}$
-S: Same denominator, so subtract the tops. Put the second top in parentheses so the minus hits every term: $$\frac{x^2-(8x-16)}{x-4}=\frac{x^2-8x+16}{x-4}$$
-S: Factor the top: $x^2-8x+16=(x-4)^2$
-S: $$\frac{(x-4)^2}{x-4}=x-4$$
+R: Subtracting fractions that already share a denominator → subtract the tops, keep the bottom.
+S: Combine over one denominator. Put the second top in parentheses: $$\frac{x^2-(8x-16)}{x-4}$$ || The minus sign applies to the WHOLE second numerator, so both $8x$ and $-16$ change sign.
+S: Distribute the minus: $x^2-8x+16$. || $-(-16)=+16$.
+S: Factor: two numbers multiplying to $16$ and adding to $-8$: $-4,-4$. So $(x-4)^2$.
+S: $\frac{(x-4)(x-4)}{x-4}$. Cancel one $(x-4)$.
 A: $x-4$
 
 # c5-r6 | Review 6 |
 Q: Simplify: $\dfrac{4x}{x+1}+x+\dfrac{2}{x+1}$
-S: Combine the two fractions that already share $x+1$: $$\frac{4x+2}{x+1}$$
-S: Rewrite $x$ with the same denominator: $$x=\frac{x(x+1)}{x+1}=\frac{x^2+x}{x+1}$$
-S: Add the tops: $$\frac{x^2+x+4x+2}{x+1}=\frac{x^2+5x+2}{x+1}$$
-S: $x^2+5x+2$ doesn't factor (no integers multiply to $2$ and add to $5$), so you're done.
+R: Adding a whole term $x$ to fractions. Give everything the denominator $x+1$.
+S: The two fractions already share $x+1$. Add their tops: $\frac{4x+2}{x+1}$.
+S: Rewrite $x$ as a fraction over $x+1$: multiply top and bottom by $(x+1)$: $\frac{x(x+1)}{x+1}=\frac{x^2+x}{x+1}$. || Multiplying by $\frac{x+1}{x+1}$ is multiplying by 1, so the value doesn't change.
+S: Add the tops: $\frac{4x+2+x^2+x}{x+1}$.
+S: Combine like terms in standard order: $\frac{x^2+5x+2}{x+1}$.
+S: Can the top factor? Need numbers multiplying to $2$ and adding to $5$: $(1,2)$ adds to $3$. No. So nothing cancels.
 A: $\dfrac{x^2+5x+2}{x+1}$
 
 # c5-r7 | Review 7 |
 Q: Solve: $\dfrac{3}{y^2-9}-\dfrac{4}{y+3}=1$
-S: Factor: $y^2-9=(y-3)(y+3)$. LCD is $(y-3)(y+3)$, and $y\ne\pm 3$.
-S: Multiply every term by the LCD: $$3-4(y-3)=(y-3)(y+3)$$
-S: Simplify: $3-4y+12=y^2-9$, so $$0=y^2+4y-24$$
-S: Doesn't factor, so use the quadratic formula: $$y=\frac{-4\pm\sqrt{16+96}}{2}=\frac{-4\pm\sqrt{112}}{2}$$
-S: $\sqrt{112}=\sqrt{16\cdot 7}=4\sqrt7$, so $$y=\frac{-4\pm 4\sqrt7}{2}=-2\pm 2\sqrt7$$
-S: Neither answer is $3$ or $-3$, so both are good.
+R: Rational **equation** (has an = sign). Plan: factor denominators → find LCD and forbidden values → multiply everything by LCD → solve → check.
+S: Factor: $y^2-9=(y-3)(y+3)$.
+S: LCD is $(y-3)(y+3)$. Forbidden values: $y\ne3$ and $y\ne-3$. || These make a denominator 0, so they can't be answers.
+S: Multiply every term by $(y-3)(y+3)$:
+S: First term: $\frac{3}{(y-3)(y+3)}\cdot(y-3)(y+3)=3$. Second term: $\frac{4}{y+3}\cdot(y-3)(y+3)=4(y-3)$. Right side: $1\cdot(y-3)(y+3)=y^2-9$. || Whatever matches cancels; whatever is left over gets multiplied.
+S: The equation is now $3-4(y-3)=y^2-9$.
+S: Distribute: $3-4y+12=y^2-9$, so $15-4y=y^2-9$.
+S: Move everything to the right: $0=y^2+4y-24$.
+S: No integer pair multiplies to $-24$ and adds to $4$, so use the quadratic formula with $a=1,b=4,c=-24$: $$y=\frac{-4\pm\sqrt{4^2-4(1)(-24)}}{2}=\frac{-4\pm\sqrt{112}}{2}$$
+S: Simplify $\sqrt{112}=\sqrt{16\cdot7}=4\sqrt7$. Then $y=\frac{-4\pm4\sqrt7}{2}=-2\pm2\sqrt7$. || Divide each term on top by 2.
+S: Neither $-2+2\sqrt7\approx3.29$ nor $-2-2\sqrt7\approx-7.29$ equals $\pm3$, so both are allowed.
 A: $y=-2\pm 2\sqrt7$
 
 # c5-r8 | Review 8 |
 Q: Solve: $\dfrac{4x}{x-4}=3+\dfrac{16}{x-4}$
-S: Note $x\ne 4$. Multiply every term by $(x-4)$: $$4x=3(x-4)+16$$
-S: $$4x=3x-12+16 \;\Rightarrow\; 4x=3x+4 \;\Rightarrow\; x=4$$
-S: But $x=4$ makes the denominator $0$. It's **extraneous**, so throw it out.
+R: Rational equation. Note the forbidden value first, since that's the trap here.
+S: Denominator $x-4$, so $x\ne4$.
+S: Multiply every term by $(x-4)$: $4x=3(x-4)+16$. || Don't forget to multiply the plain $3$ too.
+S: Distribute: $4x=3x-12+16=3x+4$.
+S: Subtract $3x$: $x=4$.
+S: But $4$ is the forbidden value. Plugging it in makes $\frac{16}{0}$, which is undefined. So it's an **extraneous** solution. || Clearing denominators can create fake answers. That's why we check.
 A: No solution
 T: Always check answers against the "not allowed" values.
 
 # c5-r9 | Review 9 | recipNumber
 Q: If the reciprocal of a number is added to three times the number, the result is $\frac{13}{2}$. Find the number.
-S: Translate: number $=x$, reciprocal $=\frac{1}{x}$. $$\frac{1}{x}+3x=\frac{13}{2}$$
-S: Multiply every term by the LCD $2x$: $$2+6x^2=13x$$
-S: Set to $0$: $$6x^2-13x+2=0$$
-S: Factor: $(6x-1)(x-2)=0$
-S: $x=\frac{1}{6}$ or $x=2$
+R: Word problem → translate to an equation. "Reciprocal of $x$" is $\frac1x$.
+S: Let the number be $x$. Reciprocal: $\frac1x$. Three times the number: $3x$. Added → equals $\frac{13}{2}$: $$\frac1x+3x=\frac{13}{2}$$
+S: LCD of $x$ and $2$ is $2x$. Multiply every term by $2x$: $2+6x^2=13x$. || $\frac1x\cdot2x=2$, $3x\cdot2x=6x^2$, $\frac{13}{2}\cdot2x=13x$.
+S: Set to $0$: $6x^2-13x+2=0$.
+S: ac method: $6\cdot2=12$; numbers multiplying to $12$ and adding to $-13$: $-12,-1$. $6x^2-12x-x+2=6x(x-2)-1(x-2)=(6x-1)(x-2)$.
+S: $6x-1=0\Rightarrow x=\frac16$; $x-2=0\Rightarrow x=2$.
+S: Check $x=2$: $\frac12+6=6.5=\frac{13}{2}$ ✓
 A: $x=2$ or $x=\frac{1}{6}$
 
 # c5-a1 | After class 1 | domainRational
 Q: Find the domain: $f(x)=\dfrac{2x+6}{x^2-x-12}$
-S: Set the denominator to $0$: $x^2-x-12=0$
-S: Factor: $(x-4)(x+3)=0$, so $x=4$ and $x=-3$ are not allowed.
+R: Domain of a fraction → find what makes the bottom $0$.
+S: Set the bottom $=0$: $x^2-x-12=0$.
+S: Two numbers multiplying to $-12$ and adding to $-1$: $-4$ and $3$. So $(x-4)(x+3)=0$.
+S: Forbidden: $x=4$ and $x=-3$.
+S: Number line cut at $-3$ and $4$ → three intervals.
 A: $(-\infty,-3)\cup(-3,4)\cup(4,\infty)$
 
 # c5-a2 | After class 2 |
 Q: Simplify: $\dfrac{12m^3n^7}{18mn^8}$
-S: Numbers: $\frac{12}{18}=\frac{2}{3}$
-S: $m$'s: $\frac{m^3}{m}=m^{3-1}=m^2$ (stays on top)
-S: $n$'s: $\frac{n^7}{n^8}=\frac{1}{n}$ (more on the bottom, so it stays on the bottom)
+R: Monomial over monomial. Handle numbers, then each variable, separately.
+S: Numbers: $\frac{12}{18}$. Both divide by $6$: $\frac{2}{3}$.
+S: $m$: $\frac{m^3}{m^1}=m^{3-1}=m^2$. More $m$'s on top, so $m^2$ stays on top. || Dividing same bases: subtract exponents.
+S: $n$: $\frac{n^7}{n^8}$. One more $n$ on the bottom, so $\frac{1}{n}$.
+S: Multiply the pieces: $\frac23\cdot m^2\cdot\frac1n=\frac{2m^2}{3n}$.
 A: $\dfrac{2m^2}{3n}$
 
 # c5-a3 | After class 3 |
 Q: Simplify: $\dfrac{3+\frac{3}{k}}{4+\frac{4}{k}}$
-S: Multiply the top and bottom by $k$ to clear the small fractions: $$\frac{3k+3}{4k+4}$$
-S: Factor: $$\frac{3(k+1)}{4(k+1)}$$
+R: Complex fraction (fractions inside a fraction). Multiply top and bottom by the small denominator $k$.
+S: Multiply the top by $k$: $3k+\frac3k\cdot k=3k+3$. || Every term gets multiplied.
+S: Multiply the bottom by $k$: $4k+4$.
+S: Now $\frac{3k+3}{4k+4}$. Factor: $\frac{3(k+1)}{4(k+1)}$.
 S: Cancel $(k+1)$.
 A: $\dfrac{3}{4}$
 
 # c5-a4 | After class 4 |
 Q: Simplify: $\dfrac{2u^{-1}+2v^{-1}}{4u^{-3}+4v^{-3}}$
-S: Negative exponent means "flip": $$\frac{\frac{2}{u}+\frac{2}{v}}{\frac{4}{u^3}+\frac{4}{v^3}}$$
-S: Multiply top and bottom by $u^3v^3$: $$\frac{2u^2v^3+2u^3v^2}{4v^3+4u^3}$$
-S: Factor the top: $2u^2v^2(v+u)$. Factor the bottom (sum of cubes): $4(u+v)(u^2-uv+v^2)$
-S: Cancel $(u+v)$ and reduce $\frac{2}{4}=\frac{1}{2}$.
+R: Negative exponents → rewrite as fractions. Then it's a complex fraction.
+S: $u^{-1}=\frac1u$, $u^{-3}=\frac1{u^3}$: $$\frac{\frac{2}{u}+\frac{2}{v}}{\frac{4}{u^3}+\frac{4}{v^3}}$$
+S: The biggest denominator needed is $u^3v^3$. Multiply top and bottom by it.
+S: Top: $\frac2u\cdot u^3v^3=2u^2v^3$ and $\frac2v\cdot u^3v^3=2u^3v^2$. Bottom: $4v^3+4u^3$.
+S: Factor the top: $2u^2v^2(v+u)$. || Common pieces: $2$, $u^2$, $v^2$.
+S: Factor the bottom: $4(u^3+v^3)=4(u+v)(u^2-uv+v^2)$. || Sum of cubes.
+S: Cancel $(u+v)$, and $\frac24=\frac12$.
 A: $\dfrac{u^2v^2}{2(u^2-uv+v^2)}$
 
 # c5-a5 | After class 5 |
 Q: Simplify: $\dfrac{ax+bx+2a+2b}{ax-3a+bx-3b}\cdot\dfrac{x-3}{5-x}\div\dfrac{x+2}{ax-5a}$
-S: Factor the first top by grouping: $x(a+b)+2(a+b)=(a+b)(x+2)$
-S: Factor the first bottom: $a(x-3)+b(x-3)=(a+b)(x-3)$. Factor $ax-5a=a(x-5)$.
-S: Dividing = multiply by the flip: $$\frac{(a+b)(x+2)}{(a+b)(x-3)}\cdot\frac{x-3}{5-x}\cdot\frac{a(x-5)}{x+2}$$
-S: Cancel $(a+b)$, $(x+2)$, $(x-3)$. Left: $\dfrac{a(x-5)}{5-x}$
-S: $(x-5)$ and $(5-x)$ are opposites, so they cancel to $-1$.
+R: Multiply and divide. Factor every piece (grouping for the 4-term ones), flip the divided fraction, cancel.
+S: First top (grouping): $x(a+b)+2(a+b)=(a+b)(x+2)$.
+S: First bottom (grouping): $a(x-3)+b(x-3)=(a+b)(x-3)$.
+S: $ax-5a=a(x-5)$.
+S: Change $\div$ to $\times$ by flipping the last fraction: $$\frac{(a+b)(x+2)}{(a+b)(x-3)}\cdot\frac{x-3}{5-x}\cdot\frac{a(x-5)}{x+2}$$
+S: Cancel $(a+b)$, $(x+2)$ and $(x-3)$. Left: $\frac{a(x-5)}{5-x}$.
+S: $x-5$ and $5-x$ are opposites, so $\frac{x-5}{5-x}=-1$. Result: $-a$.
 A: $-a$
 
 # c5-a6 | After class 6 |
 Q: Simplify: $\dfrac{3}{x^2+8x+15}-\dfrac{1}{x^2+7x+12}-\dfrac{1}{x^2+9x+20}$
-S: Factor each bottom: $(x+3)(x+5)$, $(x+3)(x+4)$, $(x+4)(x+5)$
-S: LCD $=(x+3)(x+4)(x+5)$. Each fraction is missing one factor; multiply it in: $$\frac{3(x+4)-(x+5)-(x+3)}{(x+3)(x+4)(x+5)}$$
-S: Simplify the top: $3x+12-x-5-x-3=x+4$
-S: $$\frac{x+4}{(x+3)(x+4)(x+5)}$$ Cancel $(x+4)$.
+R: Adding/subtracting with different denominators → factor the bottoms, find the LCD, rewrite, combine.
+S: Factor: $x^2+8x+15=(x+3)(x+5)$, $x^2+7x+12=(x+3)(x+4)$, $x^2+9x+20=(x+4)(x+5)$.
+S: LCD uses every factor once: $(x+3)(x+4)(x+5)$.
+S: Each fraction is missing one factor. 1st is missing $(x+4)$, 2nd is missing $(x+5)$, 3rd is missing $(x+3)$. Multiply each top by its missing piece.
+S: Combined top: $3(x+4)-1(x+5)-1(x+3)$.
+S: Distribute: $3x+12-x-5-x-3=x+4$.
+S: $\frac{x+4}{(x+3)(x+4)(x+5)}$. Cancel $(x+4)$.
 A: $\dfrac{1}{(x+3)(x+5)}$
 
 # c5-a7 | After class 7 |
 Q: Solve: $\dfrac{7}{z+1}-\dfrac{z-5}{z^2-1}=\dfrac{6}{z}$
-S: Factor $z^2-1=(z-1)(z+1)$. LCD $=z(z-1)(z+1)$. Not allowed: $z=0,1,-1$.
-S: Multiply every term by the LCD: $$7z(z-1)-z(z-5)=6(z-1)(z+1)$$
-S: Expand: $7z^2-7z-z^2+5z=6z^2-6$
-S: $$6z^2-2z=6z^2-6 \;\Rightarrow\; -2z=-6 \;\Rightarrow\; z=3$$
-S: $3$ isn't a forbidden value, so it works.
+R: Rational equation. Factor, find LCD and forbidden values, multiply through, solve, check.
+S: $z^2-1=(z-1)(z+1)$. LCD: $z(z-1)(z+1)$. Forbidden: $0,1,-1$.
+S: Multiply each term by the LCD. $\frac7{z+1}$ → $7z(z-1)$. $\frac{z-5}{(z-1)(z+1)}$ → $z(z-5)$. $\frac6z$ → $6(z-1)(z+1)$.
+S: Equation: $7z(z-1)-z(z-5)=6(z^2-1)$.
+S: Expand: $7z^2-7z-z^2+5z=6z^2-6$ → $6z^2-2z=6z^2-6$.
+S: Subtract $6z^2$: $-2z=-6$ → $z=3$.
+S: $3$ isn't $0$ or $\pm1$, so it's valid.
 A: $z=3$
 
 # c5-a8 | After class 8 | mapScale
 Q: On a map, NYC to LA is $8.2$ in, and the real distance is $2820$ miles. How far apart are two cities that are $5.7$ in apart on the same map? Round to the nearest mile.
-S: Set up a proportion (inches over miles on both sides): $$\frac{8.2}{2820}=\frac{5.7}{x}$$
-S: Cross multiply: $$8.2x=2820(5.7)=16074$$
-S: Divide: $x=\frac{16074}{8.2}\approx 1960.2$
+R: Same scale → proportion. Keep units in the same places on both sides.
+S: Inches on top, miles on bottom: $\frac{8.2}{2820}=\frac{5.7}{x}$.
+S: Cross multiply: $8.2\cdot x=2820\cdot5.7$. || $\frac ab=\frac cd$ means $ad=bc$.
+S: $2820\cdot5.7=16074$. So $8.2x=16074$.
+S: Divide: $x=16074\div8.2\approx1960.24$. Round: $1960$.
+S: Sense check: $5.7$ in is a bit less than $8.2$ in, so the answer should be a bit less than 2820 ✓
 A: About $1960$ miles
 
 # c5-a9 | After class 9 | workRate
 Q: Barbara can type a chapter in $4$ hr. Jack can in $10$ hr. How long working together?
-S: Rates (jobs per hour): Barbara $\frac{1}{4}$, Jack $\frac{1}{10}$. Together: $\frac{1}{t}$. $$\frac{1}{4}+\frac{1}{10}=\frac{1}{t}$$
-S: Common denominator $20$: $$\frac{5}{20}+\frac{2}{20}=\frac{7}{20}=\frac{1}{t}$$
-S: Flip both sides: $t=\frac{20}{7}\approx 2.86$ hours
-S: $0.857\times 60\approx 51$ minutes
-A: $t=\frac{20}{7}\approx 2.86$ hours (about 2 hr 51 min)
+R: Work problem → add rates. Rate = $\frac{1 \text{ job}}{\text{time}}$.
+S: Barbara does $\frac14$ of a chapter per hour. Jack does $\frac1{10}$ per hour. Together they do $\frac1t$ per hour.
+S: $\frac14+\frac1{10}=\frac1t$.
+S: LCD $20$: $\frac5{20}+\frac2{20}=\frac7{20}$. || $\frac14=\frac5{20}$, $\frac1{10}=\frac2{20}$.
+S: $\frac7{20}=\frac1t$ → flip both sides: $t=\frac{20}7\approx2.857$ hr.
+S: Convert: $0.857\cdot60\approx51$ min.
+S: Sense check: together should be faster than the fastest person alone (4 hr) ✓
+A: $t=\frac{20}{7}\approx2.86$ hours (about 2 hr 51 min)
 
 @ch 6 | Radicals & Complex Numbers | Split radicals into perfect powers times leftovers. Turn $\sqrt{-n}$ into $i\sqrt{n}$ before doing anything else. $i^2=-1$.
+K: $\sqrt[n]{a}$ asks "what number to the $n$th power gives $a$?"
+K: $\sqrt{ab}=\sqrt a\sqrt b$. Pull out the biggest perfect square (or cube for $\sqrt[3]{}$).
+K: Exponent rule for radicals: divide each exponent by the index; the whole part comes out, the remainder stays in.
+K: $a^{m/n}=\left(\sqrt[n]{a}\right)^m$. Bottom = root, top = power.
+K: $i=\sqrt{-1}$, $i^2=-1$. Complex numbers: combine real parts with real parts, $i$ parts with $i$ parts.
 
 # c6-r2 | Review 2 |
 Q: Simplify: $\sqrt[4]{81}$
-S: Ask: what number to the 4th power is $81$? $3^4=3\cdot3\cdot3\cdot3=81$
+R: A 4th root. Find the number that multiplies by itself 4 times to give 81.
+S: Try small numbers: $2^4=16$, $3^4=3\cdot3\cdot3\cdot3=81$ ✓
 A: $3$
 
 # c6-r3 | Review 3 |
 Q: Simplify: $\sqrt[3]{32}$
-S: Find the biggest perfect **cube** inside $32$: $8=2^3$. $$32=8\cdot 4$$
-S: $$\sqrt[3]{8\cdot 4}=\sqrt[3]{8}\cdot\sqrt[3]{4}=2\sqrt[3]{4}$$
+R: Cube root, and 32 isn't a perfect cube. Pull out the biggest perfect cube factor.
+S: Perfect cubes: $1,8,27,64$. Which divides $32$? $8$. $32=8\cdot4$.
+S: $\sqrt[3]{32}=\sqrt[3]{8}\cdot\sqrt[3]{4}$.
+S: $\sqrt[3]8=2$, and $4$ has no cube factor, so it stays: $2\sqrt[3]4$.
 A: $2\sqrt[3]{4}$
 
 # c6-r4 | Review 4 | simplifySqrt
 Q: Simplify: $\sqrt{18x^5y^3z^4}$
-S: Split each piece into (perfect square) × (leftover): $$18=9\cdot2,\quad x^5=x^4\cdot x,\quad y^3=y^2\cdot y,\quad z^4=z^4$$
-S: Square roots of the perfect squares come out: $\sqrt9=3,\ \sqrt{x^4}=x^2,\ \sqrt{y^2}=y,\ \sqrt{z^4}=z^2$
-S: Leftovers stay inside: $2xy$
+R: Square root of a product. Handle the number and each variable separately: pull out pairs.
+S: Number: $18=9\cdot2$, and $9$ is a perfect square. $\sqrt{18}=3\sqrt2$.
+S: $x^5$: $5\div2=2$ remainder $1$. So $x^2$ comes out, $x$ stays in. || $x^5=x^4\cdot x$ and $\sqrt{x^4}=x^2$.
+S: $y^3$: $3\div2=1$ remainder $1$. $y$ out, $y$ in.
+S: $z^4$: $4\div2=2$ remainder $0$. $z^2$ out, nothing in.
+S: Outside: $3x^2yz^2$. Inside: $2xy$.
 A: $3x^2yz^2\sqrt{2xy}$
 T: For square roots, divide each exponent by 2. The whole-number part comes out, the remainder stays in.
 
 # c6-r5 | Review 5 |
 Q: Simplify: $\sqrt[3]{\dfrac{x^6}{125y^3}}$
-S: Take the cube root of the top and bottom separately.
-S: Top: $\sqrt[3]{x^6}=x^{6/3}=x^2$
-S: Bottom: $\sqrt[3]{125}=5$ and $\sqrt[3]{y^3}=y$
+R: Cube root of a fraction → cube root of the top over cube root of the bottom.
+S: Top: $\sqrt[3]{x^6}$. $6\div3=2$, so $x^2$.
+S: Bottom: $\sqrt[3]{125}=5$ (because $5^3=125$), and $\sqrt[3]{y^3}=y$.
+S: Put together: $\frac{x^2}{5y}$.
 A: $\dfrac{x^2}{5y}$
 
 # c6-r6 | Review 6 |
 Q: Find the domain of $f(x)=\sqrt{-2x-4}$
-S: You can't take the square root of a negative, so the inside must be $\ge 0$: $$-2x-4\ge 0$$
-S: Add $4$: $-2x\ge 4$
-S: Divide by $-2$ and **flip**: $x\le -2$
+R: Square root function → the inside can't be negative. Set inside $\ge0$ and solve.
+S: $-2x-4\ge0$.
+S: Add $4$: $-2x\ge4$.
+S: Divide by $-2$, flip: $x\le-2$.
+S: Check $x=-3$: $\sqrt{6-4}=\sqrt2$ ✓ real. Check $x=0$: $\sqrt{-4}$ ✗ not real. Matches $x\le-2$.
 A: $(-\infty,-2]$
 
 # c6-r7 | Review 7 |
 Q: Simplify: $-27^{1/3}$
-S: The exponent only applies to $27$. The minus sign is outside: $-\left(27^{1/3}\right)$
-S: $27^{1/3}=\sqrt[3]{27}=3$
+R: Order of operations: exponents happen before the negative sign in front.
+S: Read it as $-\left(27^{1/3}\right)$.
+S: $27^{1/3}=\sqrt[3]{27}=3$.
+S: Apply the negative: $-3$.
 A: $-3$
 
 # c6-r8 | Review 8 | fracExp
 Q: Simplify: $8^{2/3}\cdot\left(\dfrac{25x^4y^6}{z^2}\right)^{1/2}$
-S: $8^{2/3}$: bottom of the fraction = root, top = power. $$8^{2/3}=\left(\sqrt[3]{8}\right)^2=2^2=4$$
-S: The $\frac{1}{2}$ power is a square root of every piece: $$\sqrt{25}=5,\ \sqrt{x^4}=x^2,\ \sqrt{y^6}=y^3,\ \sqrt{z^2}=z$$
-S: So the second part is $\dfrac{5x^2y^3}{z}$. Multiply by $4$.
+R: Fractional exponents. Bottom of the fraction = root, top = power. Do the two parts, then multiply.
+S: $8^{2/3}$: cube root first: $\sqrt[3]8=2$. Then square: $2^2=4$. || Root first keeps the numbers small.
+S: $(\ldots)^{1/2}$ means square root of each piece.
+S: $\sqrt{25}=5$. $\sqrt{x^4}=x^2$. $\sqrt{y^6}=y^3$. $\sqrt{z^2}=z$. || Halve each exponent.
+S: Second part: $\frac{5x^2y^3}{z}$.
+S: Multiply: $4\cdot\frac{5x^2y^3}{z}=\frac{20x^2y^3}{z}$.
 A: $\dfrac{20x^2y^3}{z}$
 
 # c6-r9 | Review 9 |
 Q: Simplify: $3\sqrt2\left(\sqrt2-\sqrt{10}\right)$
-S: Distribute: $$3\sqrt2\cdot\sqrt2-3\sqrt2\cdot\sqrt{10}=3\sqrt4-3\sqrt{20}$$
-S: $\sqrt4=2$ and $\sqrt{20}=\sqrt{4\cdot5}=2\sqrt5$
-S: $$3(2)-3(2\sqrt5)=6-6\sqrt5$$
+R: Distribute, multiply radicals ($\sqrt a\sqrt b=\sqrt{ab}$), then simplify.
+S: $3\sqrt2\cdot\sqrt2=3\sqrt4=3\cdot2=6$.
+S: $3\sqrt2\cdot\sqrt{10}=3\sqrt{20}$.
+S: $\sqrt{20}=\sqrt{4\cdot5}=2\sqrt5$, so $3\sqrt{20}=6\sqrt5$.
+S: Result: $6-6\sqrt5$. (Can't combine: one has a radical, one doesn't.)
 A: $6-6\sqrt5$
 
 # c6-r10 | Review 10 |
 Q: Simplify: $\left(2\sqrt5-3\sqrt{x}\right)\left(4\sqrt5+\sqrt{x}\right)$
-S: FOIL. First: $2\sqrt5\cdot4\sqrt5=8\cdot5=40$
-S: Outer: $2\sqrt5\cdot\sqrt x=2\sqrt{5x}$. Inner: $-3\sqrt x\cdot4\sqrt5=-12\sqrt{5x}$
-S: Last: $-3\sqrt x\cdot\sqrt x=-3x$
-S: Combine like radicals: $2\sqrt{5x}-12\sqrt{5x}=-10\sqrt{5x}$
+R: Two binomials → FOIL. Then combine like radicals.
+S: First: $2\sqrt5\cdot4\sqrt5=8\cdot\sqrt{25}=8\cdot5=40$.
+S: Outer: $2\sqrt5\cdot\sqrt x=2\sqrt{5x}$.
+S: Inner: $-3\sqrt x\cdot4\sqrt5=-12\sqrt{5x}$.
+S: Last: $-3\sqrt x\cdot\sqrt x=-3x$. || $\sqrt x\cdot\sqrt x=x$.
+S: Combine like radicals: $2\sqrt{5x}-12\sqrt{5x}=-10\sqrt{5x}$.
 A: $40-10\sqrt{5x}-3x$
 
 # c6-r11 | Review 11 |
 Q: Simplify: $(3-5i)-(2+6i)$
-S: Distribute the minus to both parts: $$3-5i-2-6i$$
-S: Real parts: $3-2=1$. Imaginary parts: $-5i-6i=-11i$
+R: Subtracting complex numbers: distribute the minus, then combine real with real and $i$ with $i$.
+S: $3-5i-2-6i$. || The minus changes $+2$ to $-2$ and $+6i$ to $-6i$.
+S: Real: $3-2=1$.
+S: Imaginary: $-5i-6i=-11i$.
 A: $1-11i$
 
 # c6-r12 | Review 12 | complexMult
 Q: Simplify: $(4+i)(8+2i)$
-S: FOIL: $$32+8i+8i+2i^2$$
-S: Replace $i^2$ with $-1$: $2i^2=-2$
-S: $$32-2+16i=30+16i$$
+R: Multiply complex numbers → FOIL, then replace $i^2$ with $-1$.
+S: F: $4\cdot8=32$. O: $4\cdot2i=8i$. I: $i\cdot8=8i$. L: $i\cdot2i=2i^2$.
+S: $32+8i+8i+2i^2$.
+S: $i^2=-1$, so $2i^2=-2$.
+S: Real: $32-2=30$. Imaginary: $16i$.
 A: $30+16i$
 
 # c6-r13 | Review 13 |
 Q: Simplify: $\sqrt{-16}\cdot\sqrt{-49}$
-S: Pull out the $i$ first: $\sqrt{-16}=4i$ and $\sqrt{-49}=7i$
-S: Multiply: $4i\cdot7i=28i^2$
-S: $i^2=-1$, so $28i^2=-28$
+R: Square roots of negatives → convert to $i$ form **first**.
+S: $\sqrt{-16}=\sqrt{16}\cdot\sqrt{-1}=4i$.
+S: $\sqrt{-49}=7i$.
+S: $4i\cdot7i=28i^2$.
+S: $i^2=-1$: $28(-1)=-28$.
 A: $-28$
 T: Don't multiply under the radical first. $\sqrt{784}=28$ gives the wrong sign.
 
 # c6-r14 | Review 14 | cubeRootEq
 Q: Solve: $\sqrt[3]{2x+5}=-3$
-S: Cube both sides to undo the cube root: $$2x+5=(-3)^3=-27$$
-S: Subtract $5$: $2x=-32$
-S: Divide by $2$: $x=-16$
-S: Check: $\sqrt[3]{2(-16)+5}=\sqrt[3]{-27}=-3$ ✓
+R: Radical equation. Undo a cube root by cubing both sides.
+S: Cube both sides: $2x+5=(-3)^3$.
+S: $(-3)^3=-3\cdot-3\cdot-3=-27$. || Odd power of a negative stays negative.
+S: $2x+5=-27$. Subtract $5$: $2x=-32$.
+S: Divide by $2$: $x=-16$.
+S: Check: $\sqrt[3]{-32+5}=\sqrt[3]{-27}=-3$ ✓
 A: $x=-16$
 
 @ch 7 | Quadratic Equations & Parabolas | Square root property for $(\ )^2=k$. Complete the square or use $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ for everything else. Vertex x-value is $-\frac{b}{2a}$.
+K: Square root property: if $(\text{stuff})^2=k$, then stuff $=\pm\sqrt k$. Never forget the $\pm$.
+K: Completing the square: leading coefficient 1, move constant, add $\left(\frac b2\right)^2$ to both sides.
+K: Quadratic formula: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$. Get $=0$ first.
+K: Discriminant $b^2-4ac$: positive → 2 real, zero → 1 real, negative → 2 complex.
+K: Vertex form $a(x-h)^2+k$: vertex $(h,k)$. $a>0$ opens up (minimum), $a<0$ opens down (maximum).
+K: From standard form: vertex $x=-\frac{b}{2a}$, then plug in for $y$.
 
 # c7-r1 | Review 1 | sqrtProp
 Q: Solve using the square root property: $(x+3)^2=25$
-S: Take the square root of both sides. Don't forget $\pm$: $$x+3=\pm 5$$
-S: $x+3=5 \Rightarrow x=2$
-S: $x+3=-5 \Rightarrow x=-8$
+R: A squared chunk equals a number → take square roots of both sides.
+S: Square root both sides: $x+3=\pm\sqrt{25}=\pm5$. || Both $5^2$ and $(-5)^2$ equal 25.
+S: Split: $x+3=5$ or $x+3=-5$.
+S: $x=5-3=2$ or $x=-5-3=-8$.
+S: Check $x=2$: $(5)^2=25$ ✓. $x=-8$: $(-5)^2=25$ ✓
 A: $x=2$ or $x=-8$
 
 # c7-r2 | Review 2 | completeSquare
 Q: Solve by completing the square: $2x^2+12x-36=0$
-S: Make the leading coefficient $1$: divide by $2$. $$x^2+6x-18=0$$
-S: Move the constant: $$x^2+6x=18$$
-S: Take half of $6$ (that's $3$), square it ($9$), add to both sides: $$x^2+6x+9=27$$
-S: Left side is a perfect square: $$(x+3)^2=27$$
-S: Square root both sides: $x+3=\pm\sqrt{27}=\pm 3\sqrt3$
-S: Subtract $3$.
+R: Asked for completing the square. Steps: lead coefficient 1 → constant to the right → add $(b/2)^2$ → factor → square root.
+S: Divide every term by $2$: $x^2+6x-18=0$. || Completing the square needs a plain $x^2$.
+S: Add $18$: $x^2+6x=18$.
+S: Take half of $6$: $3$. Square it: $9$. Add $9$ to both sides: $x^2+6x+9=27$.
+S: Left side factors: $(x+3)^2=27$. || The number inside is always the half you found ($3$).
+S: Square root: $x+3=\pm\sqrt{27}$.
+S: $\sqrt{27}=\sqrt{9\cdot3}=3\sqrt3$. So $x+3=\pm3\sqrt3$.
+S: Subtract $3$: $x=-3\pm3\sqrt3$.
 A: $x=-3\pm 3\sqrt3$
 
 # c7-r3 | Review 3 | discriminant
 Q: Use the discriminant to find the number and type of solutions: $x^2-3x=-12$
-S: Standard form first: $$x^2-3x+12=0 \quad (a=1,\ b=-3,\ c=12)$$
-S: Discriminant: $$b^2-4ac=(-3)^2-4(1)(12)=9-48=-39$$
-S: Negative discriminant → no real solutions, two complex ones.
+R: "Number and type" → compute $b^2-4ac$ only. You don't need to solve.
+S: Standard form (set $=0$): add $12$ → $x^2-3x+12=0$.
+S: $a=1$, $b=-3$, $c=12$.
+S: $b^2-4ac=(-3)^2-4(1)(12)=9-48=-39$. || $(-3)^2=9$, positive.
+S: $-39<0$ → can't take a real square root → two complex solutions.
 A: Two complex (non-real) solutions
 T: $b^2-4ac>0$: two real. $=0$: one real. $<0$: two complex.
 
 # c7-r4 | Review 4 | zeroProduct
 Q: Solve: $y(y-2)=-1$
-S: Multiply out and set to $0$: $$y^2-2y+1=0$$
-S: Perfect square: $(y-1)^2=0$
-S: $y-1=0$
+R: Not equal to $0$. Expand, move everything to one side, then factor.
+S: Distribute: $y^2-2y=-1$.
+S: Add $1$: $y^2-2y+1=0$.
+S: Numbers multiplying to $1$ and adding to $-2$: $-1,-1$. So $(y-1)^2=0$.
+S: $y-1=0 \Rightarrow y=1$ (a double root).
 A: $y=1$
 
 # c7-r5 | Review 5 | quadFormula
 Q: Solve using the quadratic formula: $3x^2-4x+1=0$
-S: $a=3,\ b=-4,\ c=1$
-S: Discriminant: $(-4)^2-4(3)(1)=16-12=4$
-S: $$x=\frac{-(-4)\pm\sqrt4}{2(3)}=\frac{4\pm2}{6}$$
-S: $\frac{4+2}{6}=1$ and $\frac{4-2}{6}=\frac{2}{6}=\frac{1}{3}$
+R: Already $=0$. Read off $a,b,c$ and plug in carefully.
+S: $a=3$, $b=-4$, $c=1$.
+S: Discriminant: $(-4)^2-4(3)(1)=16-12=4$.
+S: Formula: $x=\frac{-(-4)\pm\sqrt4}{2(3)}=\frac{4\pm2}{6}$. || $-b=-(-4)=4$.
+S: Plus: $\frac{6}{6}=1$. Minus: $\frac{2}{6}=\frac13$.
 A: $x=1$ or $x=\frac{1}{3}$
 
 # c7-r6 | Review 6 | quadFormula
 Q: Solve: $x(x+6)=-11-x$
-S: Expand and set to $0$: $x^2+6x=-11-x$, so $$x^2+7x+11=0$$
-S: $a=1,\ b=7,\ c=11$. Discriminant: $49-44=5$
-S: $$x=\frac{-7\pm\sqrt5}{2}$$
+R: Expand and move everything to one side first.
+S: Left: $x^2+6x$. Equation: $x^2+6x=-11-x$.
+S: Add $x$ and $11$ to both sides: $x^2+7x+11=0$.
+S: Factoring? Need product $11$, sum $7$: only $(1,11)$ → no. Use the formula. $a=1,b=7,c=11$.
+S: Discriminant: $49-44=5$.
+S: $x=\frac{-7\pm\sqrt5}{2}$. $\sqrt5$ doesn't simplify.
 A: $x=\dfrac{-7\pm\sqrt5}{2}$
 
 # c7-r7 | Review 7 | sqrtProp
 Q: Solve: $(x+7)^2=-24$
-S: Square root both sides: $x+7=\pm\sqrt{-24}$
-S: $\sqrt{-24}=i\sqrt{24}=i\sqrt{4\cdot6}=2i\sqrt6$
-S: Subtract $7$.
+R: Square root property with a negative → answers will have $i$.
+S: $x+7=\pm\sqrt{-24}$.
+S: $\sqrt{-24}=i\sqrt{24}$. || $\sqrt{-1}=i$.
+S: $\sqrt{24}=\sqrt{4\cdot6}=2\sqrt6$. So $\pm2i\sqrt6$.
+S: Subtract $7$: $x=-7\pm2i\sqrt6$.
 A: $x=-7\pm 2i\sqrt6$
 
 # c7-r8 | Review 8 | quadFormula
 Q: Solve: $x(x-12)=-13$
-S: Expand and set to $0$: $$x^2-12x+13=0$$
-S: $a=1,\ b=-12,\ c=13$. Discriminant: $144-52=92$
-S: $\sqrt{92}=\sqrt{4\cdot23}=2\sqrt{23}$, so $$x=\frac{12\pm2\sqrt{23}}{2}$$
-S: Divide both terms by $2$.
+R: Expand, set $=0$, quadratic formula.
+S: $x^2-12x=-13$ → $x^2-12x+13=0$.
+S: $a=1,b=-12,c=13$. Discriminant: $144-52=92$.
+S: $x=\frac{12\pm\sqrt{92}}{2}$.
+S: $\sqrt{92}=\sqrt{4\cdot23}=2\sqrt{23}$. So $x=\frac{12\pm2\sqrt{23}}{2}$.
+S: Divide both top terms by $2$: $6\pm\sqrt{23}$.
 A: $x=6\pm\sqrt{23}$
 
 # c7-r9 | Review 9 | vertex
 Q: Find the vertex of $y=x^2-6x-8$ (answer as a point).
-S: $a=1,\ b=-6$. Vertex x-value: $$x=-\frac{b}{2a}=-\frac{-6}{2(1)}=3$$
-S: Plug $x=3$ back in: $$y=3^2-6(3)-8=9-18-8=-17$$
+R: Standard form → vertex x-value is $-\frac{b}{2a}$, then plug in for $y$.
+S: $a=1$, $b=-6$.
+S: $x=-\frac{-6}{2(1)}=\frac62=3$.
+S: $y=3^2-6(3)-8=9-18-8=-17$.
+S: Write as a point $(x,y)$.
 A: $(3,\,-17)$
 
 # c7-r10 | Review 10 | graphParabola
 Q: Graph $h(x)=x^2-4$
-S: This is $x^2$ shifted down $4$. Vertex: $(0,-4)$. $a=1>0$ so it opens up.
-S: Make a table around the vertex:
+R: Basic parabola $x^2$ moved down 4. Find the vertex, make a table, plot.
+S: Vertex: $(0,-4)$. $a=1>0$ → opens up.
+S: Table around the vertex:
 TB: x;h(x) | -2;0 | -1;-3 | 0;-4 | 1;-3 | 2;0
-S: Plot the points and draw a smooth U through them.
+S: Example calculation: $h(2)=4-4=0$, $h(-1)=1-4=-3$. || Symmetric: $x=1$ and $x=-1$ give the same $y$.
+S: Plot the points and connect with a smooth U.
 G: x*x-4 | -5,5,-6,6 | -2,0;-1,-3;0,-4;1,-3;2,0
 A: U-shaped parabola, vertex $(0,-4)$, x-intercepts $(\pm2,0)$
 
 # c7-r11 | Review 11 |
 Q: Given $f(x)=x^2+4x-12$: write it as $f(x)=a(x-h)^2+k$, find the vertex, the x- and y-intercepts, and the max or min value.
-S: Complete the square: half of $4$ is $2$, $2^2=4$. Add and subtract $4$: $$x^2+4x+4-4-12=(x+2)^2-16$$
-S: Vertex form $f(x)=(x+2)^2-16$, so $h=-2$, $k=-16$. Vertex: $(-2,-16)$
-S: y-intercept: $f(0)=-12$, so $(0,-12)$
-S: x-intercepts: $x^2+4x-12=(x+6)(x-2)=0$, so $(-6,0)$ and $(2,0)$
-S: $a=1>0$ opens up, so the vertex is a **minimum**: $-16$.
+R: Multi-part. Vertex form by completing the square; intercepts by plugging in $0$.
+S: Half of $4$ is $2$; $2^2=4$. Add and subtract $4$: $x^2+4x+4-4-12$.
+S: $(x+2)^2-16$. So $f(x)=(x+2)^2-16$.
+S: Match to $a(x-h)^2+k$: $h=-2$, $k=-16$. Vertex $(-2,-16)$. || $(x+2)=(x-(-2))$, so $h=-2$.
+S: y-intercept: set $x=0$: $f(0)=-12$ → $(0,-12)$.
+S: x-intercepts: set $f(x)=0$: $(x+6)(x-2)=0$ → $(-6,0)$ and $(2,0)$.
+S: $a=1>0$ → opens up → minimum value $-16$ at $x=-2$.
 G: x*x+4*x-12 | -8,4,-18,6 | -6,0;2,0;0,-12;-2,-16
 A: $f(x)=(x+2)^2-16$; vertex $(-2,-16)$; y-int $(0,-12)$; x-ints $(-6,0),(2,0)$; minimum value $-16$
 
 # c7-a1 | After class 1 | sqrtProp
 Q: Solve using the square root property: $(p-2)^2=12$
-S: Square root both sides: $p-2=\pm\sqrt{12}$
-S: $\sqrt{12}=\sqrt{4\cdot3}=2\sqrt3$
-S: Add $2$.
+R: Squared chunk = number → square root both sides with $\pm$.
+S: Square root both sides: $p-2=\pm\sqrt{12}$. || Both $\sqrt{12}$ and $-\sqrt{12}$ square to 12, so keep both with $\pm$.
+S: $\sqrt{12}=\sqrt{4\cdot3}=2\sqrt3$. || Pull out the biggest perfect square, 4.
+S: Add $2$ to both sides: $p=2\pm2\sqrt3$. || Undo the $-2$. The $\pm$ part stays as is.
 A: $p=2\pm2\sqrt3$
 
 # c7-a2 | After class 2 | sqrtProp
 Q: Solve: $(m+1)^2=-1$
-S: Square root both sides: $m+1=\pm\sqrt{-1}=\pm i$
-S: Subtract $1$.
+R: Square root property with a negative → $i$.
+S: Square root both sides: $m+1=\pm\sqrt{-1}$.
+S: $\sqrt{-1}$ is the definition of $i$. So $m+1=\pm i$. || No real number squares to a negative, so the answers are complex.
+S: Subtract $1$: $m=-1\pm i$.
 A: $m=-1\pm i$
 
 # c7-a3 | After class 3 | completeSquare
 Q: Solve by completing the square: $2x^2=3x-7$
-S: Get $x$ terms on the left: $$2x^2-3x=-7$$
-S: Divide by $2$: $$x^2-\tfrac{3}{2}x=-\tfrac{7}{2}$$
-S: Half of $-\frac32$ is $-\frac34$. Square it: $\frac{9}{16}$. Add to both sides: $$x^2-\tfrac32x+\tfrac{9}{16}=-\tfrac{56}{16}+\tfrac{9}{16}=-\tfrac{47}{16}$$
-S: $$\left(x-\tfrac34\right)^2=-\tfrac{47}{16}$$
-S: Square root: $x-\frac34=\pm\frac{i\sqrt{47}}{4}$
+R: Completing the square. Get $x$ terms on the left first, then make the lead coefficient 1.
+S: Subtract $3x$ from both sides: $2x^2-3x=-7$. || Completing the square needs the $x^2$ and $x$ terms together on one side and the constant on the other.
+S: Divide every term by $2$: $x^2-\frac32x=-\frac72$. || The trick only works when the $x^2$ has a 1 in front.
+S: Half of $-\frac32$ is $-\frac34$. Square it: $\frac9{16}$. || Half of a fraction: multiply by $\frac12$. $-\frac32\cdot\frac12=-\frac34$. Squared: $\frac{9}{16}$.
+S: Add $\frac9{16}$ to both sides. Right side: $-\frac72+\frac9{16}=-\frac{56}{16}+\frac9{16}=-\frac{47}{16}$. || Common denominator 16: $\frac72=\frac{56}{16}$.
+S: The left side factors as $(x-\frac34)^2=-\frac{47}{16}$. || The number in the parentheses is always the half you found.
+S: Square root: $x-\frac34=\pm\frac{\sqrt{-47}}{4}=\pm\frac{i\sqrt{47}}{4}$. || $\sqrt{16}=4$.
+S: Add $\frac34$: $x=\frac{3\pm i\sqrt{47}}{4}$.
 A: $x=\dfrac{3\pm i\sqrt{47}}{4}$
 
 # c7-a4 | After class 4 |
 Q: The base of a triangle is $3$ ft less than twice the height. The area is $14\text{ ft}^2$. Find the base and height to the nearest tenth (use the quadratic formula).
-S: Let height $=h$. Base $=2h-3$. Area formula: $$\tfrac12(2h-3)h=14$$
-S: Multiply by $2$: $(2h-3)h=28$, so $$2h^2-3h-28=0$$
-S: $a=2,\ b=-3,\ c=-28$: $$h=\frac{3\pm\sqrt{9+224}}{4}=\frac{3\pm\sqrt{233}}{4}$$
-S: $\sqrt{233}\approx15.264$. A height can't be negative, so $$h=\frac{3+15.264}{4}\approx4.566$$
-S: Base $=2(4.566)-3\approx6.132$
+R: Geometry word problem. Name the unknown, write the area formula, solve the quadratic, keep the positive answer.
+S: Let height $=h$. "3 less than twice the height": base $=2h-3$. || "Twice the height" is $2h$; "3 less than" that subtracts 3.
+S: Triangle area $=\frac12\cdot\text{base}\cdot\text{height}$: $\frac12(2h-3)h=14$.
+S: Multiply both sides by $2$ to clear the $\frac12$: $(2h-3)h=28$.
+S: Distribute: $2h^2-3h=28$. Subtract $28$: $2h^2-3h-28=0$. || The formula needs the equation set equal to 0.
+S: $a=2,b=-3,c=-28$. Discriminant: $(-3)^2-4(2)(-28)=9+224=233$. || $-4\cdot2\cdot(-28)=+224$. Two negatives make a positive.
+S: $h=\frac{-(-3)\pm\sqrt{233}}{2(2)}=\frac{3\pm\sqrt{233}}{4}$. Calculator: $\sqrt{233}\approx15.264$.
+S: Positive: $\frac{18.264}{4}\approx4.566$. Negative one makes no sense for a length.
+S: Base: $2(4.566)-3\approx6.132$.
+S: Check: $\frac12(6.132)(4.566)\approx14.0$ ✓
 A: Height $\approx4.6$ ft, base $\approx6.1$ ft
 
 # c7-a5 | After class 5 |
 Q: A circular garden has an area of about $450\text{ ft}^2$. Find the radius to the nearest tenth of a foot.
-S: Area of a circle: $A=\pi r^2$, so $$\pi r^2=450$$
-S: Divide by $\pi$: $r^2=\frac{450}{\pi}\approx143.24$
-S: Square root (radius is positive): $r\approx11.97$
+R: Circle area formula $A=\pi r^2$. Solve for $r$.
+S: Area of a circle: $A=\pi r^2$. Plug in the area: $\pi r^2=450$.
+S: Divide both sides by $\pi$: $r^2=\frac{450}{\pi}\approx143.24$. || $\pi$ is just a number ($\approx3.14159$), so divide it off like any other.
+S: Square root: $r\approx11.97$. || A radius is a length, so only the positive root makes sense.
+S: Round: $12.0$.
 A: $r\approx12.0$ ft
 
 # c7-a6 | After class 6 | quadFormula
 Q: Solve: $2x^2-9x=5$
-S: Set to $0$: $$2x^2-9x-5=0 \quad(a=2,\ b=-9,\ c=-5)$$
-S: Discriminant: $81-4(2)(-5)=81+40=121$
-S: $$x=\frac{9\pm\sqrt{121}}{4}=\frac{9\pm11}{4}$$
-S: $\frac{20}{4}=5$ and $\frac{-2}{4}=-\frac12$
+R: Set $=0$, then factor or use the formula.
+S: $2x^2-9x-5=0$. $a=2,b=-9,c=-5$.
+S: Discriminant: $81-4(2)(-5)=81+40=121$. || $121=11^2$, a perfect square, so answers are nice.
+S: $x=\frac{9\pm11}{4}$.
+S: Plus: $\frac{20}{4}=5$. Minus: $\frac{-2}{4}=-\frac12$.
 A: $x=5$ or $x=-\frac12$
 
 # c7-a7 | After class 7 | quadFormula
 Q: Solve: $x^2-8x+1=0$
-S: $a=1,\ b=-8,\ c=1$. Discriminant: $64-4=60$
-S: $\sqrt{60}=\sqrt{4\cdot15}=2\sqrt{15}$: $$x=\frac{8\pm2\sqrt{15}}{2}$$
-S: Divide both terms by $2$.
+R: Doesn't factor → quadratic formula.
+S: $a=1,b=-8,c=1$. Discriminant: $64-4=60$.
+S: $x=\frac{8\pm\sqrt{60}}{2}$.
+S: $\sqrt{60}=\sqrt{4\cdot15}=2\sqrt{15}$.
+S: $\frac{8\pm2\sqrt{15}}{2}=4\pm\sqrt{15}$.
 A: $x=4\pm\sqrt{15}$
 
 # c7-a8 | After class 8 | graphParabola
 Q: Graph $f(x)=-(x-4)^2$
-S: Vertex form with $h=4$, $k=0$: vertex $(4,0)$. The minus in front means it opens **down**.
-S: Table around $x=4$:
+R: Vertex form. Read off $h$, $k$, and the direction.
+S: $a=-1$, $h=4$, $k=0$. Vertex $(4,0)$. Negative $a$ → opens down.
+S: Table:
 TB: x;f(x) | 2;-4 | 3;-1 | 4;0 | 5;-1 | 6;-4
+S: Example: $f(2)=-(2-4)^2=-(4)=-4$. || Square first, then apply the negative.
 G: -((x-4)**2) | -1,9,-10,3 | 2,-4;3,-1;4,0;5,-1;6,-4
 A: Upside-down parabola, vertex $(4,0)$
 
 # c7-a9 | After class 9 | graphParabola
 Q: Graph $f(x)=\frac12(x+2)^2-3$
-S: $h=-2$, $k=-3$: vertex $(-2,-3)$. $a=\frac12>0$ opens up and is wider than $x^2$.
-S: Use $x$ values 2 apart so the $\frac12$ gives whole numbers:
+R: Vertex form. $\frac12$ makes it wider.
+S: $h=-2$, $k=-3$. Vertex $(-2,-3)$. Opens up.
+S: Use steps of 2 from the vertex so the $\frac12$ gives whole numbers:
 TB: x;f(x) | -6;5 | -4;-1 | -2;-3 | 0;-1 | 2;5
+S: Example: $f(0)=\frac12(2)^2-3=2-3=-1$.
 G: 0.5*(x+2)**2-3 | -8,4,-5,8 | -6,5;-4,-1;-2,-3;0,-1;2,5
 A: Wide parabola opening up, vertex $(-2,-3)$
 
 # c7-a10 | After class 10 | vertex
 Q: What is the axis of symmetry for $f(x)=-(x-4)^2+2$?
-S: Vertex form $a(x-h)^2+k$: here $h=4$, $k=2$, vertex $(4,2)$.
-S: The axis of symmetry is the vertical line through the vertex.
+R: Vertex form → the axis is $x=h$.
+S: $h=4$, $k=2$. Vertex $(4,2)$.
+S: Axis of symmetry: the vertical line through the vertex, $x=4$.
 A: $x=4$
 
 # c7-a11 | After class 11 | maxArea
 Q: A farmer has $400$ ft of fencing for a field next to a river (no fence on the river side). The area is $A(x)=-\frac{x^2}{2}+200x$. Find the $x$ that maximizes area, and the max area.
-S: $a=-\frac12<0$, so the parabola opens down and the vertex is the maximum.
-S: $$x=-\frac{b}{2a}=-\frac{200}{2\left(-\frac12\right)}=-\frac{200}{-1}=200$$
-S: $$A(200)=-\frac{200^2}{2}+200(200)=-20000+40000=20000$$
+R: "Maximize" with a quadratic → vertex.
+S: $a=-\frac12$ (negative → opens down → vertex is max). $b=200$.
+S: $x=-\frac{b}{2a}=-\frac{200}{2(-\frac12)}=-\frac{200}{-1}=200$.
+S: $A(200)=-\frac{40000}{2}+40000=-20000+40000=20000$.
 A: $x=200$ ft gives the maximum area of $20{,}000\text{ ft}^2$
 
 @ch 8 | Inverses, Exponentials & Logarithms | $\log_b x=y$ means $b^y=x$. To get a variable out of an exponent, take ln of both sides.
+K: $\log_b x=y \iff b^y=x$. A log answers "what power?". "log" alone = base 10; "ln" = base $e\approx2.718$.
+K: Product: $\log(MN)=\log M+\log N$. Quotient: $\log\frac MN=\log M-\log N$. Power: $\log M^p=p\log M$.
+K: $\log_b1=0$ and $\log_bb=1$.
+K: Change of base: $\log_b x=\frac{\ln x}{\ln b}$.
+K: Variable in an exponent: isolate the power, take ln of both sides, bring the exponent down.
+K: You can only take the log of a positive number. Throw out answers that make a log's inside $\le0$.
+K: Inverse function: swap $x$ and $y$, solve for $y$.
+K: Continuous growth: $A=Pe^{rt}$ (write $r$ as a decimal: $7.5\%=0.075$).
 
 # c8-r1 | Review 1 | inverseLinear
 Q: Find the inverse of $f(x)=\frac14x+3$
-S: Write $y$ for $f(x)$: $y=\frac14x+3$
-S: Swap $x$ and $y$: $$x=\tfrac14y+3$$
-S: Solve for $y$. Subtract $3$: $x-3=\frac14y$
-S: Multiply by $4$: $y=4(x-3)=4x-12$
+R: Inverse → swap $x$ and $y$, then solve for $y$. The inverse "undoes" $f$.
+S: Replace $f(x)$ with $y$: $y=\frac14x+3$. || $y$ is just easier to move around than $f(x)$.
+S: Swap $x$ and $y$: $x=\frac14y+3$. || Swapping is the whole idea: the inverse turns outputs back into inputs.
+S: Subtract $3$: $x-3=\frac14y$. || Undo the operations in reverse order. $f$ multiplied by $\frac14$ then added 3, so we subtract 3 first.
+S: Multiply both sides by $4$: $4(x-3)=y$, so $y=4x-12$. || $4\cdot\frac14=1$, which leaves $y$ alone.
+S: Write it with inverse notation: $f^{-1}(x)=4x-12$.
+S: Check: $f(f^{-1}(x))=\frac14(4x-12)+3=x-3+3=x$ ✓ || If you get back plain $x$, the inverse is right.
 A: $f^{-1}(x)=4x-12$
 
 # c8-r2 | Review 2 |
 Q: Graph $f(x)=4^{x-1}$
-S: Exponential with base $4$, shifted right $1$. Horizontal asymptote $y=0$.
+R: Exponential function. Find the asymptote, make a table, plot.
+S: The base graph $4^x$ goes through $(0,1)$. The $x-1$ shifts everything right by $1$, so this one goes through $(1,1)$. || Inside the exponent, minus means move right.
+S: Horizontal asymptote: $y=0$. The graph gets close to the x-axis on the left but never touches it. || $4$ to any power is positive, so $f(x)$ is never $0$ or negative.
 S: Table:
 TB: x;f(x) | -1;\frac{1}{16} | 0;\frac14 | 1;1 | 2;4 | 3;16
+S: How each value works: $f(0)=4^{0-1}=4^{-1}=\frac14$. $f(2)=4^{1}=4$. $f(3)=4^2=16$. || A negative exponent means 1 over: $4^{-2}=\frac1{16}$.
+S: Plot the points and draw a smooth curve that rises fast to the right and flattens toward $y=0$ on the left.
 G: 4**(x-1) | -3,4,-2,18 | -1,0.0625;0,0.25;1,1;2,4;3,16 | h0
 A: Rising curve through $(1,1)$ and $(2,4)$, hugging $y=0$ on the left
 
 # c8-r3 | Review 3 | expToLog
 Q: Write $16^{3/4}=8$ in logarithm form.
-S: $b^y=x$ becomes $\log_b x=y$. The base stays the base.
-S: Base $16$, exponent $\frac34$, result $8$.
+R: Exponential → log form. A log is "the exponent", so the exponent ends up alone on one side.
+S: Label the parts: base $=16$, exponent $=\frac34$, result $=8$.
+S: The rule: $b^y=x$ becomes $\log_b x=y$. || Read it as "the log base 16 of 8 is the power you raise 16 to in order to get 8."
+S: Plug in: $\log_{16}8=\frac34$.
+S: Sanity check: $16^{3/4}=(\sqrt[4]{16})^3=2^3=8$ ✓
 A: $\log_{16}8=\frac34$
 
 # c8-r4 | Review 4 | logApprox
 Q: Approximate to four decimals: $\log(21)$
-S: $\log$ with no base means base $10$. Use the LOG key.
-S: $\log(21)\approx1.322219$
+R: "log" with no base written means base $10$. The calculator's LOG key is base 10.
+S: Estimate first: $10^1=10$ and $10^2=100$. $21$ is between them, so the answer is between $1$ and $2$. || Estimating catches calculator typos.
+S: Calculator: LOG 21 = $1.322219\ldots$
+S: Round to 4 decimal places: look at the 5th digit ($1$). Less than 5, so round down: $1.3222$.
 A: $\approx1.3222$
 
 # c8-r5 | Review 5 | logApprox
 Q: Approximate to four decimals: $\log_4(13)$
-S: Change of base: $$\log_4 13=\frac{\ln13}{\ln4}$$
-S: $$\frac{2.564949}{1.386294}\approx1.850220$$
+R: Base $4$ isn't on the calculator → change of base formula.
+S: Change of base: $$\log_4 13=\frac{\ln13}{\ln4}$$ || You can also use $\frac{\log13}{\log4}$. Same answer, as long as top and bottom use the same kind of log.
+S: Estimate: $4^1=4$, $4^2=16$. $13$ is between, so the answer is between $1$ and $2$ (closer to 2).
+S: $\ln13\approx2.564949$ and $\ln4\approx1.386294$.
+S: Divide: $2.564949\div1.386294\approx1.850220$. Round: $1.8502$.
 A: $\approx1.8502$
 
 # c8-r6 | Review 6 | logApprox
 Q: Approximate to four decimals: $\log_{1/2}(6)$
-S: Change of base: $$\log_{1/2}6=\frac{\ln6}{\ln\frac12}$$
-S: $$\frac{1.791759}{-0.693147}\approx-2.584963$$
+R: Fraction base → change of base.
+S: $$\log_{1/2}6=\frac{\ln6}{\ln\frac12}$$
+S: $\ln6\approx1.791759$ and $\ln0.5\approx-0.693147$. || ln of a number less than 1 is negative.
+S: Divide: $1.791759\div(-0.693147)\approx-2.584963$.
+S: Does negative make sense? $(\frac12)^{-1}=2$, $(\frac12)^{-3}=8$. To get $6$ you need a power between $-2$ and $-3$ ✓
 A: $\approx-2.5850$
 
 # c8-r7 | Review 7 |
 Q: Simplify: $-\log_3\left(\dfrac{3}{9x}\right)$
-S: Simplify inside: $\frac{3}{9x}=\frac{1}{3x}$
-S: Quotient rule: $\log_3\frac{1}{3x}=\log_3 1-\log_3(3x)=0-\log_3(3x)$
-S: So $-\log_3\frac{1}{3x}=\log_3(3x)$
-S: Product rule: $\log_3 3+\log_3 x=1+\log_3x$
+R: Simplify the fraction inside first, then use the quotient and product rules.
+S: Reduce the fraction: $\frac{3}{9x}=\frac{1}{3x}$. || Divide top and bottom by 3.
+S: Quotient rule: $\log_3\frac{1}{3x}=\log_31-\log_3(3x)$.
+S: $\log_31=0$, because $3^0=1$. So it's $-\log_3(3x)$.
+S: Now apply the negative from the front: $-\big(-\log_3(3x)\big)=\log_3(3x)$. || Two negatives cancel.
+S: Product rule: $\log_3(3x)=\log_33+\log_3x$.
+S: $\log_33=1$, because $3^1=3$. Final: $1+\log_3x$.
 A: $1+\log_3 x$
 
 # c8-r8 | Review 8 | combineLogs
 Q: Write as a single log: $\frac12\log_b(x)+3\log_b(y)$
-S: Power rule (number in front becomes an exponent): $$\log_b x^{1/2}+\log_b y^3$$
-S: $x^{1/2}=\sqrt x$
-S: Product rule (adding logs = multiplying inside): $\log_b\left(y^3\sqrt x\right)$
+R: Numbers in front → power rule (they become exponents). Plus between logs → product rule (multiply inside).
+S: Power rule on the first: $\frac12\log_bx=\log_bx^{1/2}$. || The coefficient jumps up to become the exponent.
+S: $x^{1/2}$ is the same as $\sqrt x$. So $\log_b\sqrt x$.
+S: Power rule on the second: $3\log_by=\log_by^3$.
+S: Now $\log_b\sqrt x+\log_by^3$. Adding logs with the same base = log of the product: $\log_b(\sqrt x\cdot y^3)$.
 A: $\log_b\left(y^3\sqrt{x}\right)$
 
 # c8-r9 | Review 9 | logSumEq
 Q: Solve: $\log(x)+\log(x-21)=2$
-S: Product rule: $$\log\big(x(x-21)\big)=2$$
-S: Exponential form (base 10): $$x(x-21)=10^2=100$$
-S: $$x^2-21x-100=0 \;\Rightarrow\; (x-25)(x+4)=0$$
-S: $x=25$ or $x=-4$. You can't take the log of a negative, so reject $-4$.
+R: Two logs added → combine into one log, then switch to exponential form.
+S: Product rule: $\log\big(x(x-21)\big)=2$. || Adding logs = multiplying the insides.
+S: Exponential form: base $10$, exponent $2$: $x(x-21)=10^2=100$. || "log" means base 10, so $\log(\text{stuff})=2$ means stuff $=10^2$.
+S: Distribute and set to $0$: $x^2-21x-100=0$.
+S: Factor: numbers multiplying to $-100$ and adding to $-21$: $-25$ and $4$. So $(x-25)(x+4)=0$.
+S: $x=25$ or $x=-4$.
+S: Check $x=-4$: $\log(-4)$ is undefined (you can't take the log of a negative). Reject it. || Always check log answers in the original equation.
+S: Check $x=25$: $\log25+\log4=\log100=2$ ✓
 A: $x=25$
 
 # c8-r10 | Review 10 | logBaseEq
 Q: Solve: $\log_{1/2}(x)=-5$
-S: Exponential form: $$x=\left(\tfrac12\right)^{-5}$$
-S: A negative exponent flips the fraction: $(\frac12)^{-5}=2^5$
+R: One log equal to a number → rewrite in exponential form.
+S: $\log_bx=y$ means $x=b^y$. So $x=\left(\frac12\right)^{-5}$.
+S: Negative exponent → flip the fraction and make the exponent positive: $\left(\frac12\right)^{-5}=2^5$.
+S: $2^5=2\cdot2\cdot2\cdot2\cdot2=32$.
 A: $x=32$
 
 # c8-r11 | Review 11 | expSolve
 Q: Solve: $68=10+2^{x-3}$
-S: Isolate the exponential: subtract $10$. $$58=2^{x-3}$$
-S: Take ln of both sides and bring the exponent down: $$\ln58=(x-3)\ln2$$
-S: $$x-3=\frac{\ln58}{\ln2}\approx\frac{4.0604}{0.6931}\approx5.858$$
-S: Add $3$.
+R: $x$ is stuck in an exponent and $58$ isn't a nice power of 2 → isolate the power, then take ln.
+S: Isolate the exponential: subtract $10$. $58=2^{x-3}$. || Like isolating absolute value: get the power alone before doing anything else.
+S: Take ln of both sides: $\ln58=\ln\left(2^{x-3}\right)$.
+S: Power rule brings the exponent down in front: $\ln58=(x-3)\ln2$. || This is the whole point of taking ln: the variable comes out of the exponent.
+S: Divide by $\ln2$: $x-3=\frac{\ln58}{\ln2}\approx\frac{4.0604}{0.6931}\approx5.858$.
+S: Add $3$: $x\approx8.858$.
+S: Check: $2^{5.858}\approx58$, and $10+58=68$ ✓
 A: $x\approx8.858$
 
 # c8-r12 | Review 12 | compound
 Q: Use $A(t)=Pe^{rt}$. $\$2000$ is invested at $7.5\%$ compounded continuously. Find the value after $5$ years. How long until it doubles?
-S: $P=2000$, $r=0.075$, $t=5$: $$A=2000e^{0.075(5)}=2000e^{0.375}$$
-S: $e^{0.375}\approx1.45499$, so $A\approx\$2909.98$
-S: Doubling means $A=4000$: $$4000=2000e^{0.075t} \;\Rightarrow\; 2=e^{0.075t}$$
-S: Take ln: $\ln2=0.075t$, so $$t=\frac{\ln2}{0.075}\approx\frac{0.6931}{0.075}\approx9.24$$
+R: Two parts. Part 1: plug in and evaluate. Part 2: the unknown is $t$, which is in the exponent, so use ln.
+S: Identify: $P=2000$ (starting money), $r=0.075$ (rate as a decimal), $t=5$. || $7.5\%=7.5\div100=0.075$.
+S: Exponent: $rt=0.075\times5=0.375$. So $A=2000e^{0.375}$.
+S: Calculator: $e^{0.375}\approx1.45499$. Multiply: $2000\times1.45499\approx2909.98$.
+S: Doubling: double of $2000$ is $4000$. Set $4000=2000e^{0.075t}$.
+S: Divide both sides by $2000$: $2=e^{0.075t}$. || Isolate the $e$ part first.
+S: Take ln: $\ln2=0.075t$. || $\ln(e^{\text{stuff}})=\text{stuff}$. ln and $e$ cancel.
+S: Divide: $t=\frac{\ln2}{0.075}\approx\frac{0.6931}{0.075}\approx9.24$ years.
 A: About $\$2909.98$ after 5 years; doubles in about $9.24$ years
 
 # c8-a1 | After class 1 |
 Q: Find the inverse of $g(x)=(x-1)^2,\ x\ge1$
-S: $y=(x-1)^2$. Swap: $x=(y-1)^2$
-S: Square root both sides. Since $y\ge1$, $y-1\ge0$, so take the positive root: $\sqrt x=y-1$
-S: Add $1$: $y=\sqrt x+1$
+R: Inverse → swap and solve. The restriction $x\ge1$ tells you to keep only the positive square root.
+S: $y=(x-1)^2$. Swap: $x=(y-1)^2$.
+S: Square root both sides: $\sqrt x=y-1$. || Normally you'd write $\pm$. But the original inputs were $\ge1$, so the inverse's outputs $y$ are $\ge1$, which makes $y-1\ge0$. Only the positive root fits.
+S: Add $1$: $y=\sqrt x+1$.
+S: Domain of the inverse = range of the original. $(x-1)^2$ is never negative, so $x\ge0$.
+S: Check: $g(\sqrt x+1)=(\sqrt x+1-1)^2=(\sqrt x)^2=x$ ✓
 A: $g^{-1}(x)=\sqrt{x}+1,\ x\ge0$
 
 # c8-a2 | After class 2 | expToLog
 Q: Write $\log_x(31)=5$ in exponential form.
-S: $\log_b a=c$ means $b^c=a$. The base is $x$.
+R: Log → exponential. The base of the log becomes the base of the power.
+S: Label: base $=x$, the log's answer (the exponent) $=5$, the inside $=31$.
+S: $\log_bA=c$ means $b^c=A$.
+S: $x^5=31$.
 A: $x^5=31$
 
 # c8-a3 | After class 3 |
 Q: Graph $f(x)=\log_3(x)$
-S: Log base 3 is the inverse of $3^x$. Vertical asymptote $x=0$. It goes through $(1,0)$ and $(3,1)$.
-S: Table (pick $x$ values that are powers of 3):
+R: Log graph. Choose $x$ values that are powers of 3 so the outputs are whole numbers.
+S: Domain: $x>0$ (can only log positives). Vertical asymptote at $x=0$.
+S: Key point: $\log_31=0$, so it passes $(1,0)$. And $\log_33=1$, so $(3,1)$.
+S: Table: $\log_3\frac19=-2$ because $3^{-2}=\frac19$, and $\log_39=2$ because $3^2=9$.
 TB: x;f(x) | \frac19;-2 | \frac13;-1 | 1;0 | 3;1 | 9;2
+S: Plot and draw a curve that climbs slowly to the right and dives down along the y-axis on the left.
 G: Math.log(x)/Math.log(3) | -1,10,-3,3 | 0.1111,-2;0.3333,-1;1,0;3,1;9,2 | v0
 A: Slow-rising curve through $(1,0)$ and $(3,1)$, hugging $x=0$
 
 # c8-a4 | After class 4 |
 Q: Simplify: $\log\left(\dfrac{1}{10^5}\right)$
-S: $\frac{1}{10^5}=10^{-5}$
-S: $\log(10^{-5})=-5$ (log base 10 undoes $10^{\,}$)
+R: Base-10 log of a power of 10 → the answer is just the exponent.
+S: Rewrite: $\frac1{10^5}=10^{-5}$. || 1 over a power = negative exponent.
+S: $\log(10^{-5})$ asks "10 to what power gives $10^{-5}$?" Answer: $-5$.
 A: $-5$
 
 # c8-a5 | After class 5 |
 Q: Simplify: $\log(a)-4\log(a)$
-S: Like terms: $1\log a-4\log a=-3\log a$
-S: Power rule: $-3\log a=\log a^{-3}=\log\frac{1}{a^3}$
+R: Both terms are "something times $\log a$", so they are like terms.
+S: Think of $\log a$ as a box: $1\,\square-4\,\square=-3\,\square$. So $-3\log a$.
+S: Power rule to write it as one log: $-3\log a=\log a^{-3}$.
+S: $a^{-3}=\frac1{a^3}$.
 A: $-3\log(a)=\log\left(\dfrac{1}{a^3}\right)$
 
 # c8-a6 | After class 6 | composition
 Q: Let $f(x)=x-4$, $g(x)=x^2+2$, $h(x)=\frac1x$. Find (a) $\left(\frac fg\right)(x)$ (b) $(h\cdot g)(x)$ (c) $(g\circ f)(x)$ (d) $(h\circ f)(x)$ (e) $(f-g)(7)$ (f) $(h+f)(2)$ (g) $(h\circ g)(4)$ (h) $(g\circ f)(0)$
-S: (a) Divide: $\dfrac{x-4}{x^2+2}$. (b) Multiply: $\frac1x(x^2+2)=\dfrac{x^2+2}{x}$
-S: (c) Plug $f$ into $g$: $g(x-4)=(x-4)^2+2=x^2-8x+18$
-S: (d) Plug $f$ into $h$: $h(x-4)=\dfrac{1}{x-4}$
-S: (e) $f(7)=3$, $g(7)=51$, so $3-51=-48$
-S: (f) $h(2)=\frac12$, $f(2)=-2$, so $\frac12-2=-\frac32$
-S: (g) Inside first: $g(4)=18$, then $h(18)=\frac1{18}$
-S: (h) Inside first: $f(0)=-4$, then $g(-4)=16+2=18$
+R: Operations ($+,-,\cdot,\div$) combine outputs. Composition $\circ$ plugs one function into another, inside out.
+S: (a) Divide the functions: $\frac{f(x)}{g(x)}=\frac{x-4}{x^2+2}$.
+S: (b) Multiply: $h(x)\cdot g(x)=\frac1x\cdot(x^2+2)=\frac{x^2+2}{x}$.
+S: (c) $(g\circ f)(x)=g(f(x))$. Take $g$'s rule ($\text{input}^2+2$) and use $x-4$ as the input: $(x-4)^2+2$. || Read $g\circ f$ right to left: $f$ happens first.
+S: Expand: $(x-4)^2=x^2-8x+16$, plus $2$: $x^2-8x+18$.
+S: (d) $h(f(x))$: $h$'s rule is "1 over the input", input $x-4$: $\frac1{x-4}$.
+S: (e) $f(7)=7-4=3$. $g(7)=49+2=51$. Subtract: $3-51=-48$.
+S: (f) $h(2)=\frac12$. $f(2)=-2$. Add: $\frac12-2=-\frac32$.
+S: (g) Inside first: $g(4)=16+2=18$. Then $h(18)=\frac1{18}$.
+S: (h) Inside first: $f(0)=-4$. Then $g(-4)=(-4)^2+2=18$. || $(-4)^2=16$, positive.
 A: (a) $\frac{x-4}{x^2+2}$ (b) $\frac{x^2+2}{x}$ (c) $x^2-8x+18$ (d) $\frac1{x-4}$ (e) $-48$ (f) $-\frac32$ (g) $\frac1{18}$ (h) $18$
 T: For $(g\circ f)$, work from the inside out: do $f$ first, then put that result into $g$.
 
 # c8-a7 | After class 7 | lnEq
 Q: Solve: $\ln(x+7)=2.4$
-S: $\ln$ is log base $e$. Exponential form: $$e^{2.4}=x+7$$
-S: $e^{2.4}\approx11.0232$
-S: Subtract $7$.
+R: One ln equal to a number → exponential form with base $e$.
+S: $\ln$ means $\log_e$. So $\ln(x+7)=2.4$ means $x+7=e^{2.4}$.
+S: Calculator: $e^{2.4}\approx11.0232$.
+S: Subtract $7$: $x\approx4.0232$.
+S: Check: $\ln(11.0232)\approx2.4$ ✓
 A: $x\approx4.0232$
 
 # c8-a8 | After class 8 | sameBase
 Q: Solve: $3^{x+4}=\frac{1}{27}$
-S: Write both sides with base $3$: $27=3^3$, so $\frac1{27}=3^{-3}$
-S: Same base → set the exponents equal: $$x+4=-3$$
+R: Both sides can be written as powers of $3$ → set exponents equal. No ln needed.
+S: $27=3^3$, so $\frac1{27}=3^{-3}$.
+S: Now $3^{x+4}=3^{-3}$. Same base, so the exponents must match: $x+4=-3$. || If $3^a=3^b$, then $a=b$.
+S: Subtract $4$: $x=-7$.
+S: Check: $3^{-7+4}=3^{-3}=\frac1{27}$ ✓
 A: $x=-7$
 
 # c8-a9 | After class 9 | expSolve
 Q: Solve: $4^x=50$
-S: Take ln of both sides: $\ln4^x=\ln50$
-S: Bring the exponent down: $x\ln4=\ln50$
-S: $$x=\frac{\ln50}{\ln4}\approx\frac{3.9120}{1.3863}\approx2.8219$$
+R: $50$ isn't a power of $4$ → take ln of both sides.
+S: $\ln(4^x)=\ln50$.
+S: Power rule: $x\ln4=\ln50$.
+S: Divide by $\ln4$: $x=\frac{\ln50}{\ln4}\approx\frac{3.9120}{1.3863}\approx2.8219$.
+S: Sense check: $4^2=16$ and $4^3=64$; $50$ is between, so $x$ is between 2 and 3 ✓
 A: $x\approx2.8219$
 
 # c8-a10 | After class 10 |
 Q: Solve: $4^{x+7}=5^x$
-S: Take ln of both sides and bring exponents down: $$(x+7)\ln4=x\ln5$$
-S: Distribute: $x\ln4+7\ln4=x\ln5$
-S: Get the $x$ terms together: $7\ln4=x\ln5-x\ln4=x(\ln5-\ln4)$
-S: $$x=\frac{7\ln4}{\ln5-\ln4}\approx\frac{9.7041}{0.2231}\approx43.49$$
+R: Different bases with $x$ in both exponents → ln both sides, then gather the $x$ terms.
+S: Take ln: $\ln4^{x+7}=\ln5^x$.
+S: Power rule: $(x+7)\ln4=x\ln5$. || Keep the parentheses; the whole $x+7$ multiplies $\ln4$.
+S: Distribute: $x\ln4+7\ln4=x\ln5$.
+S: Move $x$ terms to one side: $7\ln4=x\ln5-x\ln4$.
+S: Factor out $x$: $7\ln4=x(\ln5-\ln4)$.
+S: Divide: $x=\frac{7\ln4}{\ln5-\ln4}$.
+S: Numbers: $7\ln4\approx9.7041$, $\ln5-\ln4\approx0.2231$. $x\approx43.49$.
 A: $x\approx43.49$
 </script>
 
@@ -1045,7 +1359,47 @@ function qroots(a,b,c,v='x'){
 
 /* ---------- generators ---------- */
 const GEN={};
-function reg(key,label,ch,fn){GEN[key]={label,ch,fn};}
+const PLANS={
+absEq:'Absolute value equation. Isolate the bars → split into inside $=c$ and inside $=-c$ → solve each.',
+absAbs:'Absolute value on both sides. The insides are either equal or opposites → solve both cases.',
+linIneq:'Solve like an equation. If you divide or multiply by a negative, flip the sign.',
+compoundIneq:'Three-part inequality. Do the same thing to all three parts until $x$ is alone in the middle.',
+absLess:'Less than → sandwich: $-c<\\text{inside}<c$. Isolate the bars first.',
+absGreater:'Greater than → split apart: inside $>c$ OR inside $<-c$. Isolate the bars first.',
+factorAC:'Trinomial with a number in front of $x^2$ → ac method: multiply $a\\cdot c$, find two numbers, split the middle, group.',
+factorTri:'Trinomial. GCF first. Then find two numbers that multiply to $c$ and add to $b$.',
+diffSquares:'Two terms with a minus, both perfect squares → $A^2-B^2=(A-B)(A+B)$. GCF first.',
+grouping:'Four terms → group in pairs, factor each pair, pull out the matching parentheses.',
+cubes:'Two perfect cubes → use the sum/difference of cubes formula (SOAP for the signs).',
+zeroProduct:'Get 0 on one side → factor → set each factor equal to 0.',
+domainRational:'Domain of a fraction → set the denominator $=0$; those values are excluded.',
+rationalSimp:'Factor the top completely, factor the bottom completely, cancel matching factors.',
+recipNumber:'Translate to $\\frac1x+kx=$ number → multiply by the LCD → solve the quadratic.',
+workRate:'Add the rates: $\\frac1a+\\frac1b=\\frac1t$, then solve for $t$.',
+mapScale:'Same scale → proportion with the same units in the same places → cross multiply.',
+simplifySqrt:'Split each piece into perfect square × leftover. Halve the exponents; remainders stay inside.',
+complexMult:'FOIL, then replace $i^2$ with $-1$, then combine real and imaginary parts.',
+cubeRootEq:'Undo the cube root by cubing both sides, then solve the linear equation.',
+fracExp:'Bottom of the exponent = root, top = power. Do the root first.',
+sqrtProp:'(chunk)$^2$ = number → square root both sides with $\\pm$ → solve.',
+completeSquare:'Lead coefficient 1 → constant to the right → add $(b/2)^2$ to both sides → factor → square root.',
+quadFormula:'Set $=0$, read $a,b,c$, compute $b^2-4ac$, plug into $x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$, simplify.',
+discriminant:'Only compute $b^2-4ac$. Its sign tells the number and type of solutions.',
+vertex:'Standard form → $x=-\\frac{b}{2a}$, then plug in for $y$. Vertex form → read $(h,k)$.',
+graphParabola:'Read the vertex $(h,k)$ and direction from $a$, make a table around the vertex, plot.',
+maxArea:'Maximize a quadratic → vertex. $x=-\\frac{b}{2a}$, then plug in.',
+inverseLinear:'Write $y=$, swap $x$ and $y$, solve for $y$.',
+expToLog:'$b^y=x \\iff \\log_b x=y$. The base stays the base; the exponent is what the log equals.',
+logApprox:'Base not 10 or $e$ → change of base: $\\frac{\\ln x}{\\ln b}$.',
+combineLogs:'Numbers in front become exponents (power rule). Plus → multiply inside, minus → divide.',
+logSumEq:'Combine the logs into one, rewrite in exponential form, solve, reject answers that make a log negative.',
+logBaseEq:'One log = number → exponential form $x=b^n$.',
+expSolve:'Variable in the exponent → isolate the power, take ln of both sides, bring the exponent down.',
+sameBase:'Rewrite both sides with the same base → set the exponents equal.',
+lnEq:'ln means base $e$. Rewrite as $e^c=$ inside, then solve.',
+compound:'Plug into $A=Pe^{rt}$ with $r$ as a decimal. For doubling, set $A=2P$ and take ln.',
+composition:'Composition works inside out: evaluate the inner function, then feed the result to the outer one.'};
+function reg(key,label,ch,fn){GEN[key]={label,ch,fn:()=>Object.assign({r:PLANS[key]||''},fn())};}
 
 reg('absEq','Absolute value equations',1,()=>{
   const a=R(1,4),b=nz(-9,9),c=R(2,12),k=pick([0,R(1,6),-R(1,6)]);
@@ -1496,7 +1850,8 @@ function table(rows){
   return html;
 }
 function renderStep(st){
-  if(typeof st==='string') return fmt(st);
+  if(typeof st==='string'){ const [main,why]=st.split(' || '); return fmt(main)+(why?`<div class="why"><span class="why-l">Why</span>${fmt(why)}</div>`:''); }
+  if(st.plan) return `<span class="plan-l">Plan</span>${fmt(st.plan)}`;
   if(st.tb) return table(st.tb);
   if(st.g) return plot(st.g);
   return '';
@@ -1505,12 +1860,14 @@ function renderStep(st){
 /* ---------- parse static data ---------- */
 const chapters=[]; let ch=null,cur=null;
 document.getElementById('data').textContent.split('\n').forEach(line=>{
-  if(line.startsWith('@ch ')){ const [n,title,sub]=line.slice(4).split(' | '); ch={n:n.trim(),title,sub,items:[]}; chapters.push(ch); return; }
-  if(line.startsWith('# ')){ const [id,label,gen]=line.slice(2).split('|').map(s=>s.trim()); cur={id,label,gen:gen||null,steps:[],q:'',a:'',tip:''}; ch.items.push(cur); return; }
+  if(line.startsWith('@ch ')){ const [n,title,sub]=line.slice(4).split(' | '); ch={n:n.trim(),title,sub,items:[],rules:[]}; chapters.push(ch); cur=null; return; }
+  if(line.startsWith('# ')){ const [id,label,gen]=line.slice(2).split('|').map(s=>s.trim()); cur={id,label,gen:gen||null,steps:[],q:'',a:'',tip:'',r:''}; ch.items.push(cur); return; }
+  if(line.startsWith('K: ')&&ch&&!cur){ ch.rules.push(line.slice(3)); return; }
+  if(line.startsWith('@')){ return; }
   if(!cur) return;
-  const m=line.match(/^(Q|S|A|T|G|TB): ?(.*)$/); if(!m) return;
+  const m=line.match(/^(Q|R|S|A|T|G|TB): ?(.*)$/); if(!m) return;
   const [,k,v]=m;
-  if(k==='Q') cur.q=v; else if(k==='S') cur.steps.push(v); else if(k==='A') cur.a=v; else if(k==='T') cur.tip=v;
+  if(k==='R') cur.r=v; else if(k==='Q') cur.q=v; else if(k==='S') cur.steps.push(v); else if(k==='A') cur.a=v; else if(k==='T') cur.tip=v;
   else if(k==='TB'){ cur.steps.push({tb:v.split('|').map(c=>c.trim().split(';'))}); }
   else if(k==='G'){ const [ex,box,pts,asym]=v.split('|').map(s=>s.trim()); const [xmin,xmax,ymin,ymax]=box.split(',').map(Number);
     cur.steps.push({g:{f:new Function('x','return '+ex),xmin,xmax,ymin,ymax,pts:(pts||'').split(';').filter(Boolean).map(p=>p.split(',').map(Number)),asym}}); }
@@ -1524,18 +1881,18 @@ function save(){ try{ localStorage.setItem(KEY,JSON.stringify(got)); }catch(e){}
 /* ---------- work panel ---------- */
 function workPanel(item){
   const el=document.createElement('div');
-  const steps=item.steps||[];
+  const steps=(item.r?[{plan:item.r}]:[]).concat(item.steps||[]);
   el.innerHTML=`<div class="prompt">${fmt(item.q)}</div><ol class="steps"></ol><div class="answer" hidden><span class="lbl">Answer</span>${fmt(item.a)}</div>${item.tip?`<div class="tip" hidden>${fmt(item.tip)}</div>`:''}<div class="controls"><button class="btn primary next"></button><button class="btn all">Show all</button><button class="btn ghost reset" hidden>Hide steps</button></div>`;
   const ol=el.querySelector('ol'),ans=el.querySelector('.answer'),tip=el.querySelector('.tip'),next=el.querySelector('.next'),all=el.querySelector('.all'),reset=el.querySelector('.reset');
   let shown=0;
   function label(){
-    if(shown<steps.length){ next.textContent=shown===0?`Show step 1 of ${steps.length}`:`Next step (${shown+1} of ${steps.length})`; next.disabled=false; }
+    if(shown<steps.length){ next.textContent=(shown===0&&steps[0].plan)?'Show the plan':shown===0?`Show step 1 of ${steps.length}`:`Next step (${shown+(steps[0].plan?0:1)} of ${steps.length-(steps[0].plan?1:0)})`; next.disabled=false; }
     else if(ans.hidden){ next.textContent='Show answer'; next.disabled=false; }
     else { next.textContent='Done'; next.disabled=true; }
     all.hidden=!ans.hidden; reset.hidden=shown===0&&ans.hidden;
   }
   function step(){
-    if(shown<steps.length){ const li=document.createElement('li'); li.innerHTML='<div>'+renderStep(steps[shown])+'</div>'; ol.appendChild(li); shown++; }
+    if(shown<steps.length){ const li=document.createElement('li'); if(steps[shown].plan) li.className='plan'; li.innerHTML='<div>'+renderStep(steps[shown])+'</div>'; ol.appendChild(li); shown++; }
     else { ans.hidden=false; if(tip) tip.hidden=false; }
     label();
   }
@@ -1558,7 +1915,7 @@ const dchip=document.createElement('a'); dchip.className='chip drill'; dchip.hre
 chapters.forEach(c=>{
   const chip=document.createElement('a'); chip.className='chip'; chip.href='#ch'+c.n; chip.innerHTML=`Ch ${c.n}<span class="ct"></span>`; chips.appendChild(chip); chipEls[c.n]=chip;
   const sec=document.createElement('section'); sec.className='chapter'; sec.id='ch'+c.n;
-  sec.innerHTML=`<div class="ch-head"><div><span class="n">Chapter ${c.n}</span><h2>${esc(c.title)}</h2></div><span class="prog" id="prog-${c.n}"></span></div><p class="ch-sub">${fmt(c.sub)}</p>`;
+  sec.innerHTML=`<div class="ch-head"><div><span class="n">Chapter ${c.n}</span><h2>${esc(c.title)}</h2></div><span class="prog" id="prog-${c.n}"></span></div><p class="ch-sub">${fmt(c.sub)}</p>`+(c.rules.length?`<details class="rules"><summary>Key rules for Chapter ${c.n}</summary><ul>${c.rules.map(r=>'<li>'+fmt(r)+'</li>').join('')}</ul></details>`:'');
   let lastGroup='';
   c.items.forEach(it=>{
     const grp=it.label.startsWith('Review')?'Review sheet':'After class';
