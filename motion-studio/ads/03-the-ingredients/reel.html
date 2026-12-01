@@ -1,0 +1,475 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Mikonos 03 - The Ingredients</title>
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/400.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/400-italic.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/600-italic.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/700.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/700-italic.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/montserrat/400.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/montserrat/500.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/montserrat/600.css">
+<script src="../kit/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+:root{--paper:#f7f3ea;--navy:#0b2147;--ink:#050d1f;--blue:#1b56a6;--lemon:#ffd84a;--gold:#f2c46d;--olive:#7fae3a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);color:var(--navy)}
+.serif{font-family:'Playfair Display',serif}
+.it{font-style:italic}
+.caps{font-family:'Montserrat',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.32em;font-size:22px}
+.scene{position:absolute;inset:0;visibility:hidden}
+.abs{position:absolute}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%,rgba(120,100,60,.10) 100%);pointer-events:none}
+#grain{position:absolute;left:-100px;top:-100px;width:1280px;height:2120px;mix-blend-mode:multiply;opacity:.6;pointer-events:none}
+#folio{position:absolute;left:90px;right:90px;top:84px;display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:19px}
+#folioRule{position:absolute;left:90px;right:90px;top:124px;height:1px;background:var(--navy);opacity:.35;transform-origin:left}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.line{display:block}
+/* title */
+#s1 .big{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;line-height:.92;color:var(--navy);white-space:nowrap}
+/* ingredient scenes */
+.label{position:absolute;left:90px}
+.label .no{color:var(--blue);font-size:24px}
+.label .word{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:250px;line-height:1;color:var(--navy);white-space:nowrap;margin-top:6px}
+.label .sub{color:var(--navy);opacity:.7;font-size:21px;margin-top:18px;display:flex;align-items:center;gap:22px}
+.label .sub i{display:block;width:70px;height:2px;background:var(--blue)}
+/* index */
+#idxHead{position:absolute;left:150px;top:168px}
+#idxHead .t{font-family:'Playfair Display',serif;font-style:italic;font-size:132px;line-height:1;white-space:nowrap}
+.row{position:absolute;left:150px;width:850px;height:300px}
+.row .num{color:var(--blue);font-size:21px}
+.row .name{position:absolute;top:38px;left:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:64px;line-height:1.05;white-space:nowrap;color:var(--navy)}
+.row .price{position:absolute;top:44px;right:0;font-family:'Playfair Display',serif;font-weight:400;font-size:58px;line-height:1.05;color:var(--blue)}
+.row .desc{position:absolute;top:126px;left:0;width:800px;font-family:'Montserrat',sans-serif;font-weight:400;font-size:25px;line-height:1.42;color:var(--navy);opacity:.78}
+.row .tags{position:absolute;top:222px;left:0;display:flex;gap:30px;font-size:18px;letter-spacing:.26em;color:var(--navy)}
+.tag{display:flex;align-items:center;gap:12px}
+.dot{width:18px;height:18px;border-radius:50%;display:block}
+.d-lemon{background:var(--lemon);box-shadow:inset 0 0 0 2px #e2b416}
+.d-garlic{background:#fbf6ec;box-shadow:inset 0 0 0 2px #b58aa6}
+.d-oil{background:#d9a92a;box-shadow:inset 0 0 0 2px #a97c0c}
+.row .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--navy);opacity:.22;transform-origin:left}
+/* CTA */
+#cta{position:absolute;left:0;right:0;top:470px;text-align:center}
+#cta .l{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:128px;line-height:1.08;white-space:nowrap;color:var(--navy)}
+#cta .ao{font-size:220px;color:var(--blue);font-weight:700;line-height:1.1}
+/* end card */
+#wordmark{position:absolute;left:0;right:0;top:760px;text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:150px;line-height:1;letter-spacing:.14em;padding-left:.14em;color:var(--navy);white-space:nowrap}
+</style></head>
+<body><div id="stage">
+<div id="vignette"></div>
+
+<!-- persistent folio -->
+<div id="folio" class="caps"><span>Mikonos</span><span>The Ingredients Issue</span></div>
+<div id="folioRule"></div>
+
+<!-- S1 title -->
+<div id="s1" class="scene">
+  <div class="abs caps" id="s1kick" style="left:90px;top:440px;color:var(--blue);font-size:22px">A study in three parts</div>
+  <div class="abs" style="left:78px;top:500px">
+    <span class="mask"><span class="line big" id="t1a" style="font-size:300px">Three</span></span>
+    <span class="mask"><span class="line big" id="t1b" style="font-size:150px;margin-left:110px">ingredients.</span></span>
+  </div>
+  <div class="abs" style="left:78px;top:1020px">
+    <span class="mask"><span class="line big" id="t2a" style="font-size:300px;color:var(--blue)">Four</span></span>
+    <span class="mask"><span class="line big" id="t2b" style="font-size:150px;margin-left:110px;color:var(--blue)">specials.</span></span>
+  </div>
+  <div class="abs" id="s1rule" style="left:90px;top:1500px;width:900px;height:2px;background:var(--navy);transform-origin:left"></div>
+  <div class="abs caps" id="s1foot" style="left:90px;top:1530px;font-size:19px;opacity:.7">Lemon &nbsp;&middot;&nbsp; Garlic &nbsp;&middot;&nbsp; Olive oil</div>
+</div>
+
+<!-- S2 lemon -->
+<div id="s2" class="scene">
+  <svg id="lemonSvg" class="abs" style="left:140px;top:280px" width="800" height="800" viewBox="0 0 800 800">
+    <defs>
+      <radialGradient id="gLemon" cx="38%" cy="34%" r="75%">
+        <stop offset="0" stop-color="#fff2a6"/><stop offset=".35" stop-color="#ffde55"/><stop offset=".8" stop-color="#f4c21c"/><stop offset="1" stop-color="#d9a40c"/>
+      </radialGradient>
+      <radialGradient id="gSeg" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff4bd"/><stop offset=".7" stop-color="#ffe470"/><stop offset="1" stop-color="#ffd84a"/>
+      </radialGradient>
+      <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc94f"/><stop offset="1" stop-color="#4f7e22"/></linearGradient>
+      <clipPath id="cWhole"><rect id="cWholeRect" x="-350" y="-800" width="3000" height="2400" transform="rotate(-32 400 400)"/></clipPath>
+      <clipPath id="cWheel"><rect id="cWheelRect" x="-2650" y="-800" width="2300" height="2400" transform="rotate(-32 400 400)"/></clipPath>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#6b5a2a" flood-opacity=".22"/></filter>
+    </defs>
+    <g id="lemonRig" transform-origin="400 400">
+      <!-- fanned thin slices behind -->
+      <g id="sliceL" opacity="0"><g transform="translate(400 400) scale(.34 1)"><circle r="250" fill="#f2c21b"/><circle r="237" fill="#fff6d6"/><g class="segs"></g></g></g>
+      <g id="sliceR" opacity="0"><g transform="translate(400 400) scale(.34 1)"><circle r="250" fill="#f2c21b"/><circle r="237" fill="#fff6d6"/><g class="segs"></g></g></g>
+      <g filter="url(#soft)">
+        <g clip-path="url(#cWhole)" id="wholeG">
+          <path id="leaf" d="M612 318 C 650 230 740 205 790 222 C 760 290 690 330 612 318 Z" fill="url(#gLeaf)"/>
+          <path d="M612 318 C 670 280 730 245 788 223" stroke="#3f6b19" stroke-width="3" fill="none" opacity=".6"/>
+          <path id="lemonBody" d="M72 400 Q 90 378 118 370 C 150 248 280 186 400 186 C 520 186 650 248 682 370 Q 710 378 728 400 Q 710 422 682 430 C 650 552 520 614 400 614 C 280 614 150 552 118 430 Q 90 422 72 400 Z" fill="url(#gLemon)"/>
+          <g id="dimples" opacity=".22"></g>
+          <ellipse cx="300" cy="290" rx="120" ry="44" fill="#fff" opacity=".45" transform="rotate(-18 300 290)"/>
+          <ellipse cx="250" cy="318" rx="34" ry="12" fill="#fff" opacity=".6" transform="rotate(-18 250 318)"/>
+        </g>
+        <g clip-path="url(#cWheel)" id="wheelG">
+          <g id="wheel" transform-origin="400 400">
+            <circle cx="400" cy="400" r="262" fill="#efbd12"/>
+            <circle cx="400" cy="400" r="250" fill="#ffd84a"/>
+            <circle cx="400" cy="400" r="238" fill="#fff6d6"/>
+            <g transform="translate(400 400)"><g class="segs"></g></g>
+            <circle cx="400" cy="400" r="20" fill="#fff6d6"/>
+            <g id="seeds"></g>
+            <ellipse cx="320" cy="260" rx="110" ry="30" fill="#fff" opacity=".28" transform="rotate(-30 320 260)"/>
+          </g>
+        </g>
+      </g>
+      <line id="blade" x1="400" y1="-400" x2="400" y2="1200" stroke="#ffffff" stroke-width="6" opacity="0" transform="rotate(-32 400 400)"/>
+      <g id="juice"></g>
+    </g>
+  </svg>
+  <div class="label" id="lab2" style="top:1180px">
+    <div class="caps no" id="n2">No. I &nbsp;&mdash;&nbsp; The Brightness</div>
+    <span class="mask"><span class="line word" id="w2">Lemon.</span></span>
+    <div class="caps sub" id="sb2"><i></i>Sliced, squeezed, finished</div>
+  </div>
+</div>
+
+<!-- S3 garlic -->
+<div id="s3" class="scene">
+  <svg id="garlicSvg" class="abs" style="left:140px;top:270px" width="800" height="820" viewBox="0 0 800 820">
+    <defs>
+      <radialGradient id="gGar" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#faf5ea"/><stop offset="1" stop-color="#e6d8c0"/></radialGradient>
+      <linearGradient id="gStripe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b58aa6" stop-opacity="0"/><stop offset="1" stop-color="#9c6688" stop-opacity=".55"/></linearGradient>
+      <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#6b5a2a" flood-opacity=".2"/></filter>
+    </defs>
+    <g id="garlicRig"><g id="garlicSquash">
+      <g filter="url(#soft2)">
+        <path d="M384 120 C 380 60 392 20 400 4 C 410 24 420 64 416 120 Z" fill="#efe4cf" stroke="#cdb894" stroke-width="3"/>
+        <path id="bulb" d="M400 110 C 418 210 560 250 620 360 C 700 500 620 660 400 668 C 180 660 100 500 180 360 C 240 250 382 210 400 110 Z" fill="url(#gGar)" stroke="#cdb894" stroke-width="3"/>
+        <path d="M400 110 C 418 210 560 250 620 360 C 700 500 620 660 400 668 C 180 660 100 500 180 360 C 240 250 382 210 400 110 Z" fill="url(#gStripe)" opacity=".28"/>
+      </g>
+      <g fill="none" stroke-linecap="round" id="cloveLines">
+        <path class="draw" d="M398 160 C 330 260 230 360 236 520 C 240 600 300 650 360 664" stroke="#c8b08a" stroke-width="4"/>
+        <path class="draw" d="M402 160 C 470 260 570 360 564 520 C 560 600 500 650 440 664" stroke="#c8b08a" stroke-width="4"/>
+        <path class="draw" d="M399 170 C 360 300 330 440 352 600 C 358 640 380 662 398 668" stroke="#c8b08a" stroke-width="4"/>
+        <path class="draw" d="M401 170 C 440 300 470 440 448 600 C 442 640 420 662 402 668" stroke="#c8b08a" stroke-width="4"/>
+        <path class="draw" d="M300 520 C 300 580 330 630 350 650" stroke="#a7799a" stroke-width="3" opacity=".6"/>
+        <path class="draw" d="M500 520 C 500 580 470 630 450 650" stroke="#a7799a" stroke-width="3" opacity=".6"/>
+        <path class="draw" d="M200 440 C 200 520 240 590 290 630" stroke="#a7799a" stroke-width="3" opacity=".45"/>
+        <path class="draw" d="M600 440 C 600 520 560 590 510 630" stroke="#a7799a" stroke-width="3" opacity=".45"/>
+      </g>
+      <g fill="none" stroke="#b49b74" stroke-width="3" stroke-linecap="round" id="roots">
+        <path class="draw" d="M390 668 C 380 700 360 716 344 740"/>
+        <path class="draw" d="M396 670 C 394 710 386 730 380 760"/>
+        <path class="draw" d="M402 670 C 404 710 412 732 418 758"/>
+        <path class="draw" d="M408 668 C 420 700 440 716 456 738"/>
+        <path class="draw" d="M384 666 C 366 690 340 696 318 712"/>
+        <path class="draw" d="M416 666 C 434 690 460 696 482 712"/>
+      </g>
+      <ellipse cx="300" cy="330" rx="60" ry="22" fill="#fff" opacity=".7" transform="rotate(-40 300 330)"/>
+    </g></g>
+    <g id="clove">
+      <path d="M640 560 C 700 580 720 660 690 720 C 660 730 620 700 618 640 C 616 600 626 572 640 560 Z" fill="url(#gGar)" stroke="#cdb894" stroke-width="3"/>
+      <path d="M640 560 C 636 548 640 536 648 528" stroke="#cdb894" stroke-width="3" fill="none"/>
+      <path d="M650 590 C 668 620 674 660 668 700" stroke="#a7799a" stroke-width="2.5" fill="none" opacity=".5"/>
+    </g>
+  </svg>
+  <div class="label" id="lab3" style="top:1180px">
+    <div class="caps no" id="n3">No. II &nbsp;&mdash;&nbsp; The Depth</div>
+    <span class="mask"><span class="line word" id="w3">Garlic.</span></span>
+    <div class="caps sub" id="sb3"><i></i>Crushed, warmed, never shy</div>
+  </div>
+</div>
+
+<!-- S4 olive oil (label on top, the pour fills the page) -->
+<div id="s4" class="scene">
+  <div class="label" id="lab4" style="top:200px">
+    <div class="caps no" id="n4">No. III &nbsp;&mdash;&nbsp; The Gold</div>
+    <span class="mask"><span class="line word" id="w4" style="font-size:210px">Olive oil.</span></span>
+    <div class="caps sub" id="sb4"><i></i>Poured over everything</div>
+  </div>
+  <svg id="olives" class="abs" style="left:640px;top:1330px" width="380" height="300" viewBox="0 0 380 300">
+    <defs><radialGradient id="gOl" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#cfe08a"/><stop offset=".55" stop-color="#8db843"/><stop offset="1" stop-color="#5b8526"/></radialGradient></defs>
+    <path d="M20 60 C 120 70 220 110 340 230" stroke="#6b5a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M110 74 C 120 20 170 0 210 6 C 190 50 150 74 110 74 Z" fill="#7fae3a"/>
+    <path d="M200 116 C 250 90 300 100 330 120 C 290 150 240 146 200 116 Z" fill="#5f8f2a"/>
+    <path d="M60 64 C 40 100 50 140 80 150 C 70 110 72 86 60 64 Z" fill="#6f9e32"/>
+    <ellipse cx="170" cy="190" rx="48" ry="64" fill="url(#gOl)" transform="rotate(-25 170 190)"/>
+    <ellipse cx="156" cy="168" rx="12" ry="20" fill="#fff" opacity=".5" transform="rotate(-25 156 168)"/>
+    <ellipse cx="276" cy="232" rx="42" ry="56" fill="url(#gOl)" transform="rotate(20 276 232)"/>
+    <ellipse cx="266" cy="214" rx="10" ry="17" fill="#fff" opacity=".5" transform="rotate(20 266 214)"/>
+  </svg>
+</div>
+
+<!-- the oil ribbon lives above scenes 4 and 5 -->
+<svg id="oilSvg" class="abs" style="left:0;top:0;visibility:hidden" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="gOil" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="100" y2="1600">
+      <stop offset="0" stop-color="#e9b730"/><stop offset=".35" stop-color="#d49a12"/><stop offset=".6" stop-color="#f0c84e"/><stop offset="1" stop-color="#c58a0a"/>
+    </linearGradient>
+    <filter id="oilShadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#8a6a10" flood-opacity=".28"/></filter>
+  </defs>
+  <g id="oilG" filter="url(#oilShadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="stream" d="M980 126 C 980 300 978 470 970 640" stroke="url(#gOil)" stroke-width="16"/>
+    <path id="ribbon" d="M970 640 C 960 820 760 900 540 880 C 340 860 180 900 160 1040 C 140 1180 320 1220 520 1200 C 700 1182 780 1260 700 1340 C 620 1420 300 1380 180 1440 C 120 1470 100 1520 100 1600" stroke="url(#gOil)" stroke-width="30"/>
+    <path id="streamHi" d="M980 126 C 980 300 978 470 970 640" stroke="#fff8dc" stroke-width="4" opacity=".85" transform="translate(-4 0)"/>
+    <path id="ribbonHi" d="M970 640 C 960 820 760 900 540 880 C 340 860 180 900 160 1040 C 140 1180 320 1220 520 1200 C 700 1182 780 1260 700 1340 C 620 1420 300 1380 180 1440 C 120 1470 100 1520 100 1600" stroke="#fffbe6" stroke-width="6" opacity=".75" transform="translate(-5 -6)"/>
+  </g>
+  <ellipse id="drop" cx="970" cy="640" rx="13" ry="17" fill="#e0a81d" opacity="0"/>
+  <!-- index rule that the ribbon becomes -->
+  <path id="ruleUp" d="M100 1600 L 100 470" stroke="#d49a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path id="ruleDn" d="M100 1600 L 100 1760" stroke="#d49a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g id="ruleDots"></g>
+</svg>
+
+<!-- S5 index -->
+<div id="s5" class="scene">
+  <div id="idxHead">
+    <div class="caps" id="ih1" style="color:var(--blue);font-size:21px">The Index &nbsp;&middot;&nbsp; Four Specials</div>
+    <span class="mask"><span class="line t" id="ih2">The Specials.</span></span>
+  </div>
+  <div class="row" id="r1" style="top:470px">
+    <div class="caps num">No. 01</div>
+    <div class="name">Kolokythakia Tiganita</div><div class="price">$15</div>
+    <div class="desc">Golden crispy Greek zucchini chips, served with homemade tzatziki sauce.</div>
+    <div class="tags caps"><span class="tag"><b class="dot d-garlic"></b>Garlic, in the tzatziki</span></div>
+    <div class="rule"></div>
+  </div>
+  <div class="row" id="r2" style="top:790px">
+    <div class="caps num">No. 02</div>
+    <div class="name">Greek Grilled Chicken</div><div class="price">$28</div>
+    <div class="desc">Tender grilled chicken breast, grilled seasonal vegetables, traditional Greek lemon potatoes.</div>
+    <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon, in the potatoes</span></div>
+    <div class="rule"></div>
+  </div>
+  <div class="row" id="r3" style="top:1110px">
+    <div class="caps num">No. 03</div>
+    <div class="name">Garídes Lemonátes</div><div class="price">$30</div>
+    <div class="desc">Shrimp saut&eacute;ed in a lemon, garlic, olive oil and white wine sauce, served over pasta.</div>
+    <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon</span><span class="tag"><b class="dot d-garlic"></b>Garlic</span><span class="tag"><b class="dot d-oil"></b>Olive oil</span></div>
+    <div class="rule"></div>
+  </div>
+  <div class="row" id="r4" style="top:1430px">
+    <div class="caps num">No. 04</div>
+    <div class="name">Salmon &amp; Shrimp</div><div class="price">$35</div>
+    <div class="desc">Lemon butter garlic salmon and shrimp, over fluffy rice with fresh mixed vegetables.</div>
+    <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon</span><span class="tag"><b class="dot d-garlic"></b>Garlic</span></div>
+  </div>
+</div>
+
+<!-- S6 CTA -->
+<div id="s6" class="scene">
+  <div class="abs caps" id="ps" style="left:0;right:0;top:380px;text-align:center;color:var(--blue);font-size:22px">P.S.</div>
+  <div id="cta">
+    <span class="mask"><span class="line l" id="c1">Come try</span></span>
+    <span class="mask"><span class="line l" id="c2">our specials</span></span>
+    <span class="mask"><span class="line l" id="c3">before it&rsquo;s</span></span>
+    <span class="mask" style="padding-bottom:.02em"><span class="line l ao" id="c4">all out!!</span></span>
+  </div>
+  <svg class="abs" style="left:190px;top:1190px" width="700" height="80" viewBox="0 0 700 80">
+    <path id="swash" d="M10 50 C 150 20 300 70 420 40 C 520 16 610 30 690 44" stroke="#ffd84a" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </svg>
+  <svg id="ctaLemon" class="abs" style="left:440px;top:1360px" width="200" height="200" viewBox="-110 -110 220 220">
+    <circle r="100" fill="#efbd12"/><circle r="95" fill="#ffd84a"/><circle r="90" fill="#fff6d6"/><g class="segs small"></g><circle r="9" fill="#fff6d6"/>
+  </svg>
+</div>
+
+<!-- S7 end card -->
+<div id="s7" class="scene">
+  <svg class="abs" id="keyTop" style="left:90px;top:520px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
+  <svg class="abs" id="endLemon" style="left:470px;top:600px" width="140" height="140" viewBox="-110 -110 220 220">
+    <circle r="100" fill="#efbd12"/><circle r="95" fill="#ffd84a"/><circle r="90" fill="#fff6d6"/><g class="segs small"></g><circle r="9" fill="#fff6d6"/>
+  </svg>
+  <div id="wordmark">MIKONOS</div>
+  <div class="abs caps" id="e1" style="left:0;right:0;top:950px;text-align:center;font-size:23px;color:var(--blue)">Greek Restaurant &nbsp;&middot;&nbsp; Ewing, NJ</div>
+  <div class="abs" id="eRule" style="left:390px;width:300px;top:1040px;height:2px;background:var(--navy);opacity:.5"></div>
+  <div class="abs" id="e2" style="left:0;right:0;top:1090px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:500;font-size:42px;letter-spacing:.04em;color:var(--navy)">mikonosrestaurant.us</div>
+  <div class="abs serif it" id="e3" style="left:0;right:0;top:1160px;text-align:center;font-size:60px;color:var(--blue)">(609) 883-9333</div>
+  <svg class="abs" id="keyBot" style="left:90px;top:1300px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
+</div>
+
+<canvas id="grain" width="640" height="1060"></canvas>
+</div>
+
+<script>
+// ---------- seeded PRNG ----------
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(20261201);
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+
+// ---------- paper grain (seeded, static texture; offset per frame) ----------
+(function(){const c=document.getElementById('grain'),x=c.getContext('2d'),W=c.width,H=c.height,img=x.createImageData(W,H),r=mulberry32(77);
+ for(let i=0;i<W*H;i++){const n=r(),v=222+Math.floor(n*33);const fib=r()<0.004?175:v;img.data[i*4]=fib;img.data[i*4+1]=fib-4;img.data[i*4+2]=fib-12;img.data[i*4+3]=255}
+ x.putImageData(img,0,0)})();
+
+// ---------- lemon segments ----------
+function buildSegs(g,rIn,rOut,n,lines){
+  for(let i=0;i<n;i++){const a0=(i/n)*Math.PI*2,a1=((i+1)/n)*Math.PI*2,am=(a0+a1)/2;
+    const p=(a,r)=>`${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`;
+    el('path',{d:`M${p(am,rIn)} L${p(a0,rOut)} A${rOut} ${rOut} 0 0 1 ${p(a1,rOut)} Z`,fill:'url(#gSeg)',stroke:'#fff6d6','stroke-width':rOut>150?9:4,'stroke-linejoin':'round'},g);
+    if(lines){for(let k=0;k<4;k++){const a=a0+(a1-a0)*(0.25+0.5*R());const r1=rIn+30+R()*60,r2=rOut-20-R()*40;
+      el('path',{d:`M${p(a,r1)} L${p(a+(R()-.5)*0.04,r2)}`,stroke:'#fffbe2','stroke-width':3,'stroke-linecap':'round',opacity:.7},g)}}
+  }}
+document.querySelectorAll('#wheel .segs').forEach(g=>buildSegs(g,18,228,10,true));
+document.querySelectorAll('#sliceL .segs,#sliceR .segs').forEach(g=>buildSegs(g,18,228,10,false));
+document.querySelectorAll('.segs.small').forEach(g=>buildSegs(g,6,84,10,false));
+// seeds
+(function(){const g=document.getElementById('seeds');[[30,120],[150,96],[260,130]].forEach(([deg,r])=>{const a=deg*Math.PI/180;
+  el('ellipse',{cx:400+Math.cos(a)*r,cy:400+Math.sin(a)*r,rx:9,ry:17,fill:'#f3e7b8',stroke:'#e1cb84','stroke-width':2,transform:`rotate(${deg+90} ${400+Math.cos(a)*r} ${400+Math.sin(a)*r})`},g)})})();
+// rind dimples
+(function(){const g=document.getElementById('dimples');for(let i=0;i<120;i++){const a=R()*Math.PI*2,rr=Math.sqrt(R());const cx=400+Math.cos(a)*rr*290,cy=400+Math.sin(a)*rr*195;
+  el('circle',{cx,cy,r:1.5+R()*2.5,fill:'#b8860b'},g)}})();
+// juice droplets
+const juice=[];(function(){const g=document.getElementById('juice');for(let i=0;i<14;i++){const c=el('circle',{cx:400,cy:400,r:5+R()*8,fill:i%3?'#ffd84a':'#fff1a0'},g);juice.push({c,ang:(-32+ (R()<.5?90:-90))*Math.PI/180+(R()-.5)*1.1,d:140+R()*220,off:(R()-.5)*500})}})();
+// greek key strips
+document.querySelectorAll('.key').forEach(p=>{let d='M0 40 ';for(let x=0;x<900;x+=44){d+=`L${x+4} 40 L${x+4} 4 L${x+40} 4 L${x+40} 32 L${x+16} 32 L${x+16} 16 L${x+28} 16 L${x+28} 24 `;d+=`M${x+40} 40 `}p.setAttribute('d',d.replace(/M(\d+) 40 $/,''));});
+
+// ---------- helpers ----------
+function prepDraw(sel){document.querySelectorAll(sel).forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=`${L} ${L}`;p.style.strokeDashoffset=L;p._L=L})}
+prepDraw('#cloveLines .draw');prepDraw('#roots .draw');prepDraw('#stream');prepDraw('#ribbon');prepDraw('#streamHi');prepDraw('#ribbonHi');prepDraw('#ruleUp');prepDraw('#ruleDn');prepDraw('#swash');prepDraw('.key');
+const F=n=>n/30;  // frames -> seconds
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+const show=(id,f)=>tl.set(id,{visibility:'visible'},F(f));
+const hide=(id,f)=>tl.set(id,{visibility:'hidden'},F(f));
+const ls=(t,f,from='.4em',dur=24)=>tl.fromTo(t,{letterSpacing:from},{letterSpacing:'-0.01em',duration:F(dur),ease:'expo.out'},F(f));
+const rise=(t,f,dur=16)=>tl.fromTo(t,{yPercent:110},{yPercent:0,duration:F(dur),ease:'expo.out'},F(f));
+const wipeL=(t,f,dur=18)=>tl.fromTo(t,{clipPath:'inset(-20% 100% -20% 0%)'},{clipPath:'inset(-20% 0% -20% 0%)',duration:F(dur),ease:'expo.inOut'},F(f));
+const fade=(t,f,dur=12,y=20)=>tl.fromTo(t,{opacity:0,y},{opacity:1,y:0,duration:F(dur)},F(f));
+// scene wipe in from bottom
+const wipeIn=(id,f,dur=12)=>{show(id,f);tl.fromTo(id,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:F(dur),ease:'expo.inOut'},F(f-4))};
+const wipeOut=(id,f,dur=12)=>{tl.to(id,{clipPath:'inset(0% 0% 100% 0%)',duration:F(dur),ease:'expo.inOut'},F(f-4));hide(id,f+dur)};
+
+// ---------- folio ----------
+tl.fromTo('#folioRule',{scaleX:0},{scaleX:1,duration:F(30),ease:'expo.inOut'},0);
+tl.fromTo('#folio',{opacity:0},{opacity:1,duration:F(14)},F(4));
+tl.to(['#folio','#folioRule'],{opacity:0,duration:F(10)},F(400));
+
+// ---------- S1 title (beats 0-3) ----------
+show('#s1',0);
+tl.fromTo('#s1kick',{opacity:0,x:-30},{opacity:1,x:0,duration:F(14)},0);
+rise('#t1a',0,18); ls('#t1a',0,'.35em',26);
+rise('#t1b',5,18); ls('#t1b',5,'.5em',26);
+rise('#t2a',30,18); ls('#t2a',30,'.35em',26);
+rise('#t2b',35,18); ls('#t2b',35,'.5em',26);
+tl.fromTo('#s1rule',{scaleX:0},{scaleX:1,duration:F(26),ease:'expo.inOut'},F(30));
+fade('#s1foot',40,14,10);
+tl.to('#s1 .big',{x:-14,duration:F(60),ease:'none'},F(0));
+wipeOut('#s1',60,12);
+
+// ---------- S2 lemon (beats 4-7) ----------
+wipeIn('#s2',60,12);
+tl.fromTo('#lemonRig',{rotation:-140,scale:.45,x:520,y:-80,transformOrigin:'400px 400px'},{rotation:-10,scale:1,x:0,y:0,duration:F(24),ease:'back.out(1.25)'},F(60));
+tl.to('#lemonRig',{rotation:-4,duration:F(26),ease:'sine.inOut'},F(84));
+tl.fromTo('#n2',{opacity:0},{opacity:1,duration:F(10)},F(62));
+rise('#w2',63,18); ls('#w2',63,'.35em',28);
+fade('#sb2',70,12,10);
+// the slice on beat 6 (f90): blade sweeps across, whole lemon gives way to the wheel
+tl.set('#blade',{opacity:1},F(86));
+const SL={w:-380};
+tl.to(SL,{w:1180,duration:F(8),ease:'power2.inOut',onUpdate:()=>{
+  document.getElementById('cWholeRect').setAttribute('x',SL.w);document.getElementById('cWheelRect').setAttribute('x',SL.w-2300);
+  const b=document.getElementById('blade');b.setAttribute('x1',SL.w);b.setAttribute('x2',SL.w)}},F(86));
+tl.to('#blade',{opacity:0,duration:F(4)},F(94));
+tl.fromTo('#wheel',{rotation:0,svgOrigin:'400 400'},{rotation:32,duration:F(34),ease:'power2.out',svgOrigin:'400 400'},F(90));
+tl.fromTo('#lemonRig',{scale:1},{scale:1.04,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(90));
+tl.fromTo('#sliceL',{opacity:0,x:0},{opacity:1,x:-250,duration:F(20),ease:'expo.out'},F(92));
+tl.fromTo('#sliceR',{opacity:0,x:0},{opacity:1,x:250,duration:F(20),ease:'expo.out'},F(94));
+juice.forEach((j,i)=>{const o={t:0};tl.fromTo(o,{t:0},{t:1,duration:F(18+i%5),ease:'power2.out',onUpdate:()=>{
+  const ca=Math.cos(-32*Math.PI/180+Math.PI/2),sa=Math.sin(-32*Math.PI/180+Math.PI/2);
+  const bx=400+ca*j.off*0.6,by=400+sa*j.off*0.6;
+  j.c.setAttribute('cx',bx+Math.cos(j.ang)*j.d*o.t);j.c.setAttribute('cy',by+Math.sin(j.ang)*j.d*o.t+60*o.t*o.t);
+  j.c.setAttribute('opacity',o.t<=0?0:(1-o.t)) }},F(90+(i%4)))});
+wipeOut('#s2',120,12);
+
+// ---------- S3 garlic (beats 8-10) ----------
+wipeIn('#s3',120,12);
+const GA={y:-760,r:24,sx:1,sy:1},CL={o:0,x:-200,y:-120,r:-60};
+const gUp=()=>{document.getElementById('garlicRig').setAttribute('transform',`translate(0 ${GA.y.toFixed(2)}) rotate(${GA.r.toFixed(3)} 400 450)`);
+  document.getElementById('garlicSquash').setAttribute('transform',`translate(400 668) scale(${GA.sx.toFixed(4)} ${GA.sy.toFixed(4)}) translate(-400 -668)`);
+  const c=document.getElementById('clove');c.setAttribute('transform',`translate(${CL.x.toFixed(2)} ${CL.y.toFixed(2)}) rotate(${CL.r.toFixed(3)} 660 640)`);c.setAttribute('opacity',CL.o.toFixed(3))};
+gUp();
+tl.fromTo(GA,{y:-760,r:24},{y:0,r:0,duration:F(22),ease:'back.out(1.3)',onUpdate:gUp},F(118));
+tl.fromTo(GA,{sx:1,sy:1},{sx:1.05,sy:.94,duration:F(4),yoyo:true,repeat:1,ease:'power2.out',onUpdate:gUp,immediateRender:false},F(138));
+tl.fromTo(CL,{o:0,x:-200,y:-120,r:-60},{o:1,x:40,y:20,r:14,duration:F(20),ease:'back.out(1.6)',onUpdate:gUp,immediateRender:false},F(135));
+tl.to('#cloveLines .draw',{strokeDashoffset:0,duration:F(20),stagger:F(1.5),ease:'power2.inOut'},F(126));
+tl.to('#roots .draw',{strokeDashoffset:0,duration:F(14),stagger:F(1),ease:'power2.out'},F(132));
+tl.fromTo('#n3',{opacity:0},{opacity:1,duration:F(10)},F(122));
+rise('#w3',123,18); ls('#w3',123,'.35em',28);
+fade('#sb3',130,12,10);
+wipeOut('#s3',165,12);
+
+// ---------- S4 olive oil (beats 11-14) ----------
+wipeIn('#s4',165,12);
+show('#oilSvg',165);
+tl.to(['#stream','#streamHi'],{strokeDashoffset:0,duration:F(14),ease:'power2.in'},F(163));
+tl.fromTo('#drop',{opacity:0,attr:{cy:126}},{opacity:1,attr:{cy:640},duration:F(14),ease:'power2.in'},F(163));
+tl.to('#drop',{opacity:0,duration:F(3)},F(178));
+tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:0,duration:F(40),ease:'power1.inOut'},F(176));
+tl.fromTo('#n4',{opacity:0},{opacity:1,duration:F(10)},F(167));
+rise('#w4',168,18); ls('#w4',168,'.35em',28);
+fade('#sb4',176,12,10);
+tl.fromTo('#olives',{opacity:0,scale:.6,rotation:-20,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:F(20),ease:'back.out(1.6)'},F(196));
+// highlight shimmer along the ribbon (gloss travels)
+tl.fromTo('#ribbonHi',{opacity:.35},{opacity:.85,duration:F(10),yoyo:true,repeat:3,ease:'sine.inOut'},F(180));
+wipeOut('#s4',225,12);
+
+// ---------- S5 index (beats 15-22) ----------
+// the ribbon pours itself into the index rule
+tl.to(['#stream','#streamHi'],{strokeDashoffset:()=>-document.getElementById('stream')._L,duration:F(14),ease:'power2.in'},F(221));
+tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:()=>-document.getElementById('ribbon')._L,duration:F(26),ease:'power2.inOut'},F(225));
+tl.to('#ruleUp',{strokeDashoffset:0,duration:F(30),ease:'power2.inOut'},F(232));
+tl.to('#ruleDn',{strokeDashoffset:0,duration:F(20),ease:'power2.out'},F(240));
+wipeIn('#s5',225,12);
+tl.fromTo('#ih1',{opacity:0,x:-20},{opacity:1,x:0,duration:F(12)},F(225));
+rise('#ih2',226,18); ls('#ih2',226,'.35em',28);
+const dots=document.getElementById('ruleDots');
+['#r1','#r2','#r3','#r4'].forEach((id,i)=>{
+  const f=240+i*15, top=470+i*320;
+  const d=el('circle',{cx:100,cy:top+14,r:12,fill:'#f7f3ea',stroke:'#d49a12','stroke-width':4},dots);
+  tl.fromTo(d,{scale:0,svgOrigin:`100 ${top+14}`},{scale:1,duration:F(12),ease:'back.out(3)',svgOrigin:`100 ${top+14}`},F(f));
+  wipeL(id+' .num',f,14);
+  wipeL(id+' .name',f+1,20); ls(id+' .name',f+1,'.3em',26);
+  tl.fromTo(id+' .price',{opacity:0,y:30},{opacity:1,y:0,duration:F(14),ease:'expo.out'},F(f+5));
+  tl.fromTo(id+' .desc',{clipPath:'inset(0% 0% 100% 0%)',y:14},{clipPath:'inset(0% 0% -10% 0%)',y:0,duration:F(16),ease:'expo.out'},F(f+5));
+  tl.fromTo(id+' .tag',{opacity:0,x:-16},{opacity:1,x:0,duration:F(12),stagger:F(3)},F(f+9));
+  if(document.querySelector(id+' .rule')) tl.fromTo(id+' .rule',{scaleX:0},{scaleX:1,duration:F(24),ease:'expo.inOut'},F(f+4));
+});
+// beat 21: the three ingredients light up across the index
+[['.d-lemon',315],['.d-garlic',318],['.d-oil',321]].forEach(([c,f])=>{
+  tl.fromTo('#s5 '+c,{scale:1},{scale:1.7,duration:F(5),yoyo:true,repeat:1,ease:'power2.out'},F(f));
+});
+tl.to('#oilSvg',{opacity:0,duration:F(10)},F(341));
+hide('#oilSvg',352);
+wipeOut('#s5',345,12);
+
+// ---------- S6 CTA (beats 23-26) ----------
+wipeIn('#s6',345,12);
+fade('#ps',345,10,10);
+rise('#c1',345,18); ls('#c1',345,'.3em',26);
+rise('#c2',350,18); ls('#c2',350,'.3em',26);
+rise('#c3',355,18); ls('#c3',355,'.3em',26);
+rise('#c4',375,16); ls('#c4',375,'.25em',22);
+tl.fromTo('#c4',{scale:1.08,transformOrigin:'50% 70%'},{scale:1,duration:F(20),ease:'expo.out'},F(375));
+tl.to('#swash',{strokeDashoffset:0,duration:F(16),ease:'power2.inOut'},F(380));
+tl.fromTo('#ctaLemon',{opacity:0,rotation:-90,scale:.4,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(22),ease:'back.out(1.6)'},F(384));
+tl.to('#ctaLemon',{rotation:30,duration:F(20),ease:'none'},F(406));
+wipeOut('#s6',405,12);
+
+// ---------- S7 end card (beats 27-29) ----------
+wipeIn('#s7',405,12);
+tl.to('#s7 .key',{strokeDashoffset:0,duration:F(26),ease:'power2.inOut'},F(405));
+tl.fromTo('#endLemon',{opacity:0,rotation:-120,scale:.3,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(20),ease:'back.out(1.7)'},F(406));
+tl.fromTo('#wordmark',{letterSpacing:'.6em',paddingLeft:'.6em',opacity:0},{letterSpacing:'.14em',paddingLeft:'.14em',opacity:1,duration:F(24),ease:'expo.out'},F(405));
+fade('#e1',412,12,12);
+tl.fromTo('#eRule',{scaleX:0},{scaleX:1,duration:F(16),ease:'expo.inOut'},F(414));
+fade('#e2',416,12,16);
+fade('#e3',420,12,16);
+tl.to('#endLemon',{rotation:20,duration:F(24),ease:'none'},F(426));
+
+window.TOTAL=450;
+const grain=document.getElementById('grain');
+window.seek=f=>{
+  tl.seek(f/30,false);
+  // film grain: deterministic per-frame offset (changes every 2 frames)
+  const r=mulberry32(1000+Math.floor(f/2));
+  grain.style.transform=`translate(${Math.floor(r()*100)-50}px,${Math.floor(r()*100)-50}px)`;
+};
+seek(0);
+</script>
+</body></html>
