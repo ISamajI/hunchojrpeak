@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--navy:#0b2147;--blue:#1b56a6;--white:#f7f3ea;--flame:#ff8a1f;--flame2:#e8410f;--gold:#f2c46d}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;color:var(--white)}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#173a78 0%,var(--navy) 60%,#06142c 100%)}
+.key{position:absolute;left:0;right:0;height:70px;opacity:.9}
+.shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px;opacity:0}
+.eyebrow{font-weight:600;letter-spacing:.32em;font-size:40px;color:var(--gold);text-transform:uppercase}
+.huge{font-weight:800;font-size:178px;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+.big{font-weight:800;font-size:118px;line-height:.98;letter-spacing:-.01em;text-transform:uppercase}
+.price{display:inline-block;margin-top:46px;font-weight:800;font-size:110px;color:var(--navy);background:var(--gold);padding:10px 48px 18px;border-radius:24px}
+.desc{margin-top:50px;font-size:52px;line-height:1.35;font-weight:500;color:#dfe7f5;max-width:880px}
+.num{font-family:'Liberation Serif',serif;font-style:italic;font-size:64px;color:var(--gold);margin-bottom:24px}
+.flamey{background:linear-gradient(180deg,#ffd27a 0%,var(--flame) 45%,var(--flame2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark{font-family:'Liberation Serif',serif;font-size:150px;letter-spacing:.12em;color:var(--white)}
+.foot{font-size:42px;font-weight:600;letter-spacing:.04em;color:#cfd9ec;margin-top:26px}
+.arch{position:absolute;left:50%;top:50%;width:900px;height:1240px;margin:-640px 0 0 -450px;border:6px solid rgba(242,196,109,.55);border-radius:450px 450px 28px 28px}
+.olive{position:absolute}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--flame2),var(--flame),var(--gold))}
+</style></head><body><div id="stage">
+<div class="bg"></div>
+<div class="arch" id="arch"></div>
+<svg class="key" id="keyTop" style="top:60px" viewBox="0 0 1080 70" preserveAspectRatio="none"></svg>
+<svg class="key" id="keyBot" style="bottom:60px" viewBox="0 0 1080 70" preserveAspectRatio="none"></svg>
+
+<div class="shot" id="s0">
+  <div class="eyebrow" id="s0e">Mikonos · Ewing, NJ</div>
+  <div class="big" id="s0a" style="margin-top:50px">Come try our</div>
+  <div class="huge flamey" id="s0b" style="margin-top:10px">Specials</div>
+</div>
+<div class="shot" id="s1"><div class="num">No. 1</div><div class="big">Mikonos<br>Steak<br>Riganati</div><div class="price">$45</div>
+  <div class="desc">NY strip grilled with Greek oregano, sea salt &amp; olive oil. Served with grilled shrimp &amp; lemon potatoes.</div></div>
+<div class="shot" id="s2"><div class="num">No. 2</div><div class="big">Glossa<br>Lemonati</div><div class="price">$28</div>
+  <div class="desc">Tender flounder broiled with lemon, garlic &amp; extra-virgin olive oil, over spanaki with fresh herbs.</div></div>
+<div class="shot" id="s3"><div class="num">No. 3</div><div class="big">Mikonos<br>Combo<br>for 2</div><div class="price">$38</div>
+  <div class="desc">Beef &amp; lamb gyro, chicken &amp; pork souvlaki skewers, lemon potatoes, warm pita &amp; house tzatziki.</div></div>
+<div class="shot" id="s4"><div class="num">Sweet finish</div><div class="big">Desserts</div><div class="price">$10</div>
+  <div class="desc">Pumpkin cheesecake<br>Gluten-free flourless chocolate cake</div></div>
+<div class="shot" id="s5">
+  <div class="big" id="s5a">Before it's</div>
+  <div class="huge flamey" id="s5b" style="font-size:230px;margin-top:6px">all out!!</div>
+</div>
+<div class="shot" id="s6">
+  <div class="eyebrow">While they last</div>
+  <div class="wordmark" style="margin-top:40px">MIKONOS</div>
+  <div style="width:520px;height:4px;background:var(--gold);margin:30px auto 0" id="s6line"></div>
+  <div class="foot" style="margin-top:44px">mikonosrestaurant.us</div>
+  <div class="foot">(609) 883-9333</div>
+</div>
+<svg class="olive" id="olive" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;pointer-events:none"></svg>
+<div class="bar" id="bar"></div>
+</div>
+<script>
+const FPS=30, TOTAL=480;
+// Greek key strip
+function keyPath(){let d='',u=70,y=8;for(let x=0;x<1080+u;x+=u){d+=`M${x} ${y+54} V${y} H${x+u-10} V${y+44} H${x+20} V${y+20} H${x+u-30} V${y+34} `}return d}
+['keyTop','keyBot'].forEach(id=>document.getElementById(id).innerHTML=`<path d="${keyPath()}" fill="none" stroke="#f2c46d" stroke-width="5" stroke-opacity=".8"/>`);
+// olive branches in corners
+function branch(x,y,rot,s){let leaves='';for(let i=0;i<6;i++){const t=i*34;leaves+=`<ellipse cx="${t}" cy="${i%2?-16:16}" rx="26" ry="10" transform="rotate(${i%2?-30:30} ${t} ${i%2?-16:16})" fill="#6f8f4e"/>`}
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-10 0 H200" stroke="#5a7340" stroke-width="5"/>${leaves}<circle cx="120" cy="22" r="11" fill="#2b3a1e"/><circle cx="60" cy="-22" r="10" fill="#2b3a1e"/></g>`}
+document.getElementById('olive').innerHTML=`<g id="ol1">${branch(70,250,20,1.1)}</g><g id="ol2">${branch(1010,1680,200,1.1)}</g>`;
+
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>1-Math.pow(1-clamp(t),3);
+const back=t=>{t=clamp(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+// shots [start,end]
+const S=[[0,90],[90,165],[165,240],[240,315],[315,375],[375,435],[435,480]];
+function shotAnim(i,f){const [a,b]=S[i],el=$('s'+i);
+  if(f<a-1||f>b+8){el.style.opacity=0;return}
+  const tin=ease((f-a)/12), tout=i==6?0:ease((f-(b-6))/10);
+  el.style.opacity=clamp(tin-tout);
+  const y=(1-tin)*80 - tout*80;
+  el.style.transform=`translateY(${y}px)`;
+  // stagger children
+  [...el.children].forEach((c,k)=>{const t=back((f-a-k*4)/14);c.style.transform=`translateY(${(1-t)*60}px) scale(${.9+.1*t})`;c.style.opacity=clamp((f-a-k*4)/8)});
+}
+window.seek=function(f){
+  for(let i=0;i<S.length;i++)shotAnim(i,f);
+  // intro slam on SPECIALS
+  const sl=back((f-14)/12); $('s0b').style.transform=`scale(${2.2-1.2*sl})`; $('s0b').style.opacity=clamp((f-12)/4);
+  // ALL OUT shake + pulse
+  const a=f-375; if(a>10&&a<60){const p=1+.04*Math.sin(a*.5);$('s5b').style.transform=`scale(${p}) rotate(${Math.sin(a*1.3)*1.2}deg)`}
+  $('arch').style.transform=`scale(${1+f/TOTAL*.06})`; $('arch').style.opacity=.6+.4*Math.sin(f/40);
+  $('ol1').setAttribute('transform',`rotate(${Math.sin(f/25)*3} 70 250)`);
+  $('ol2').setAttribute('transform',`rotate(${Math.sin(f/25+1)*3} 1010 1680)`);
+  $('keyTop').style.transform=`translateX(${-(f*1.5)%70}px)`; $('keyBot').style.transform=`translateX(${-70+(f*1.5)%70}px)`;
+  $('bar').style.width=(f/(TOTAL-1)*1080)+'px';
+  $('s6line').style.width=(520*ease((f-445)/20))+'px';
+}
+seek(0);
+</script></body></html>
