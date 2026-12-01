@@ -413,6 +413,8 @@ wipeOut('#s4',225,12);
 // the ribbon pours itself into the index rule
 tl.to(['#stream','#streamHi'],{strokeDashoffset:()=>-document.getElementById('stream')._L,duration:F(14),ease:'power2.in'},F(221));
 tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:()=>-document.getElementById('ribbon')._L,duration:F(26),ease:'power2.inOut'},F(225));
+tl.set(['#stream','#streamHi'],{opacity:0},F(236));
+tl.set(['#ribbon','#ribbonHi'],{opacity:0},F(252));
 tl.to('#ruleUp',{strokeDashoffset:0,duration:F(30),ease:'power2.inOut'},F(232));
 tl.to('#ruleDn',{strokeDashoffset:0,duration:F(20),ease:'power2.out'},F(240));
 wipeIn('#s5',225,12);

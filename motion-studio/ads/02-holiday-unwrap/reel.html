@@ -99,6 +99,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 
 <div id="header" class="abs serif foil">The Holiday Specials</div>
 
+<canvas id="fxb" width="1080" height="1920"></canvas>
 <div id="gifts"></div>
 
 <div id="dots" class="abs"><span></span><span></span><span></span><span></span></div>
@@ -391,7 +392,7 @@ T('#ePh',409,10,{opacity:0,y:50},{opacity:1,y:0,ease:'back.out(1.8)'});
 T('#eLoc',413,10,{opacity:0},{opacity:1});
 
 /* ---------- procedural layers ---------- */
-const bg=$('#bg').getContext('2d'), fx=$('#fx').getContext('2d');
+const bg=$('#bg').getContext('2d'), fx=$('#fx').getContext('2d'), fxb=$('#fxb').getContext('2d');
 const W=1080,H=1920;
 function mkSnow(n,seed,rmin,rmax,vmin,vmax,amin,amax){const r=mulberry32(seed);return Array.from({length:n},()=>({x:r()*W,y:r()*H,r:rmin+r()*(rmax-rmin),v:vmin+r()*(vmax-vmin),a:amin+r()*(amax-amin),ph:r()*6.28,sw:10+r()*40,fs:.3+r()*.8}))}
 const snowFar=mkSnow(220,7,1,2.2,30,55,.25,.5), snowMid=mkSnow(110,19,2.2,4,60,100,.5,.8), snowNear=mkSnow(34,41,5,9,150,230,.55,.85);
@@ -419,12 +420,12 @@ const CONF_COLS=['#f2c46d','#ffe9a8','#d9a94e','#c8102e','#f7f3ea','#b8842f'];
 function mkBurst(f0,x,y,n,seed,spread,vmin,vmax){const r=mulberry32(seed);return {f0,parts:Array.from({length:n},()=>{const a=-Math.PI/2+(r()-.5)*spread;const v=vmin+r()*(vmax-vmin);
   return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:8+r()*12,h:12+r()*16,c:CONF_COLS[Math.floor(r()*CONF_COLS.length)],spin:4+r()*10,rot:r()*6.28,rs:(r()-.5)*10,life:B_LIFE+r()*0.6,k:1.6+r()*1.2,circ:r()<.2}})}}
 const BURSTS=[]; let B_LIFE=1.0;
-POPS.forEach((p,i)=>BURSTS.push(mkBurst(p,540,1230,110,500+i,2.0,900,2300)));
+POPS.forEach((p,i)=>{const b=mkBurst(p,540,1230,110,500+i,2.0,900,2300);b.back=1;BURSTS.push(b)});
 B_LIFE=1.6; BURSTS.push(mkBurst(345,170,1130,70,900,1.2,1000,2200)); BURSTS.push(mkBurst(345,910,1130,70,901,1.2,1000,2200));
 BURSTS.push(mkBurst(405,540,760,90,950,2.6,700,1800));
 const G=1400;
-function drawConfetti(ctx,f){
-  for(const B of BURSTS){const t=(f-B.f0)/30; if(t<0||t>2.6) continue;
+function drawConfetti(ctx,f,back){
+  for(const B of BURSTS){if(!!B.back!==!!back) continue; const t=(f-B.f0)/30; if(t<0||t>2.6) continue;
     for(const p of B.parts){ if(t>p.life) continue; const k=p.k, e=1-Math.exp(-k*t);
       const x=p.x+p.vx/k*e + Math.sin(t*3+p.rot)*20*t;
       const y=p.y+(G/k)*t+(p.vy-G/k)*e/k;
@@ -441,7 +442,7 @@ const SPARKS=[];
   // title sweep sparkles at the big hit
   for(let k=0;k<9;k++) SPARKS.push({f0:45+k*1.6,x:180+k*90+(r()-.5)*40,y:700+((k%3)*120)+(r()-.5)*60,s:34+r()*30});
   SPARKS.push({f0:2,x:330,y:520,s:40},{f0:17,x:870,y:640,s:46},{f0:32,x:200,y:900,s:46});
-  POPS.forEach((p,i)=>{for(let k=0;k<5;k++)SPARKS.push({f0:p+2+k*3,x:200+r()*680,y:330+r()*600,s:24+r()*26})});
+  POPS.forEach((p,i)=>{for(let k=0;k<5;k++)SPARKS.push({f0:p+2+k*3,x:200+r()*680,y:330+r()*600,s:24+r()*26,back:1})});
   for(let k=0;k<4;k++) SPARKS.push({f0:315+k*1.5,x:220+k*210,y:640+(k%2)*60,s:34});
   for(let k=0;k<8;k++) SPARKS.push({f0:405+k*2,x:180+k*100,y:650+(r()-.5)*160,s:30+r()*34});
   SPARKS.push({f0:420,x:860,y:1400,s:40},{f0:430,x:220,y:1310,s:34});
@@ -450,7 +451,7 @@ function star(ctx,x,y,s,a){ctx.save();ctx.translate(x,y);ctx.globalAlpha=a;
   const g=ctx.createRadialGradient(0,0,0,0,0,s*.8);g.addColorStop(0,'rgba(255,246,214,.9)');g.addColorStop(1,'rgba(242,196,109,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,s*.8,0,6.283);ctx.fill();
   ctx.fillStyle='#fffbe8';ctx.beginPath();const w=s*.12;
   ctx.moveTo(0,-s);ctx.quadraticCurveTo(w,-w,s,0);ctx.quadraticCurveTo(w,w,0,s);ctx.quadraticCurveTo(-w,w,-s,0);ctx.quadraticCurveTo(-w,-w,0,-s);ctx.fill();ctx.restore();}
-function drawSparks(ctx,f){for(const s of SPARKS){const t=f-s.f0; if(t<0||t>14) continue; const u=t/14; const sc=Math.sin(Math.PI*u); star(ctx,s.x,s.y,s.s*sc,Math.min(1,sc*1.4));}ctx.globalAlpha=1;}
+function drawSparks(ctx,f,back){for(const s of SPARKS){if(!!s.back!==!!back) continue; const t=f-s.f0; if(t<0||t>14) continue; const u=t/14; const sc=Math.sin(Math.PI*u); star(ctx,s.x,s.y,s.s*sc,Math.min(1,sc*1.4));}ctx.globalAlpha=1;}
 
 // camera shake on hits (deterministic)
 const HITS=[[45,10,10],[345,14,18],[405,10,10]].concat(POPS.map(p=>[p,8,7])).concat([60,120,180,240].map(p=>[p,6,6]));
@@ -462,7 +463,8 @@ function seek(f){
   tl.seek(f/30,false);
   // backgrounds
   bg.clearRect(0,0,W,H); drawBokeh(bg,f); drawSnow(bg,snowFar,f,false); drawSnow(bg,snowMid,f,false);
-  fx.clearRect(0,0,W,H); drawSnow(fx,snowNear,f,true); drawConfetti(fx,f); drawSparks(fx,f);
+  fxb.clearRect(0,0,W,H); drawConfetti(fxb,f,1); drawSparks(fxb,f,1);
+  fx.clearRect(0,0,W,H); drawSnow(fx,snowNear,f,true); drawConfetti(fx,f,0); drawSparks(fx,f,0);
   // foil sheen: slow drift + fast sweep at hits
   let sweep=0; for(const h of [45,345,405]){const t=(f-h)/14; if(t>=0&&t<=1) sweep=t;}
   const base=(f*1.2)%100;
