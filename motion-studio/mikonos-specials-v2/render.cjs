@@ -7,5 +7,5 @@ fs.rmSync(__dirname+'/frames',{recursive:true,force:true});fs.mkdirSync(__dirnam
 const T=await p.evaluate(()=>TOTAL);
 for(let f=0;f<T;f++){await p.evaluate(f=>seek(f),f);await p.screenshot({path:`${__dirname}/frames/${String(f).padStart(4,'0')}.png`})}
 await b.close();
-execSync(`ffmpeg -y -framerate 30 -i ${__dirname}/frames/%04d.png -i ${__dirname}/beat.wav -c:v libx264 -c:a aac -b:a 192k -shortest -pix_fmt yuv420p -crf 18 -movflags +faststart ${__dirname}/../../outputs/mikonos-specials-reel-v2.mp4`,{stdio:'inherit'});
+execSync(`ffmpeg -y -framerate 30 -i ${__dirname}/frames/%04d.png -i ${__dirname}/greek.wav -c:v libx264 -c:a aac -b:a 192k -shortest -pix_fmt yuv420p -crf 18 -movflags +faststart ${__dirname}/../../outputs/mikonos-specials-reel-greek.mp4`,{stdio:'inherit'});
 fs.rmSync(__dirname+'/frames',{recursive:true,force:true});})();
