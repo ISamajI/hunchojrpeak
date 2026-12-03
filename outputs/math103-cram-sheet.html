@@ -1,0 +1,199 @@
+<title>Math 103 Cram Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: night-before cram, calm and confident
+   IDEA a stack of index cards a good tutor wrote for you
+   PICTURE the "see this, do this" decision board, full width at top
+   COLOUR ice ground, ink text, hot pink for traps and the one thing to remember
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT title row, decision board, then chapter cards in 2 columns (1 on phone), flashcards, traps, morning plan */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4fa);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dce8,#1d4d60);--soft:light-dark(#3b5a66,#a9cbd8);--pink:light-dark(#d4105e,#ff5c9a);--pinkbg:light-dark(#ffe3ee,#3a1426);--hl:light-dark(#fff4b8,#3d3a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:700}
+.lede{color:var(--soft);max-width:62ch;margin:10px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.one{background:var(--pink);color:#fff;border-radius:14px;padding:14px 18px;max-width:420px;font-weight:600}
+.one b{font-family:"Space Grotesk",sans-serif;font-size:20px;display:block}
+.board{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.row .see{font-weight:600}
+.row .arr{color:var(--pink);font-weight:700}
+.row .do{font-family:"Space Grotesk",sans-serif;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ch .tag{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.ch ul{margin:12px 0 0;padding-left:0;list-style:none}
+.ch li{padding:9px 0;border-top:1px solid var(--line)}
+.ch li:first-child{border-top:0}
+.m{font-family:"Space Grotesk",sans-serif;font-weight:700;background:var(--hl);padding:0 5px;border-radius:4px}
+.ex{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.fc{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:120px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:transform .15s}
+.fc:hover{border-color:var(--pink)}
+.fc:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.fc .q{font-weight:600}
+.fc .a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--pink)}
+.fc .h{font-size:13px;color:var(--soft)}
+.fc.on{background:var(--pinkbg)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.btn{font:600 15px Inter,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.score{color:var(--soft);font-size:15px}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;counter-reset:t}
+.trap{background:var(--pinkbg);border-radius:12px;padding:12px 14px}
+.trap b{color:var(--pink)}
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;max-width:760px}
+.plan .t{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.foot{color:var(--soft);font-size:14px}
+a{color:var(--pink)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}.row .arr{display:none}}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Math 103 Cram Sheet</h1>
+      <p class="lede">Short memory hooks for every chapter on the final. Read the board, say the hooks out loud, then flip the cards until you get them all.</p>
+    </div>
+    <div class="one"><b>If you remember one thing</b>Look at the problem's shape first. The shape tells you the method.</div>
+  </div>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Memory hooks by chapter</h2>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Flip cards</h2>
+  <div class="ctl">
+    <button class="btn" id="shuf" type="button">Shuffle</button>
+    <button class="btn alt" id="reset" type="button">Hide all answers</button>
+    <span class="score" id="score">Tap a card to see the answer.</span>
+  </div>
+  <div class="flip" id="flip"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Traps that cost points</h2>
+  <div class="traps" id="traps"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Tomorrow morning, 20 minutes</h2>
+  <div class="plan">
+    <span class="t">5 min</span><span>Read the "see this, do this" board out loud once.</span>
+    <span class="t">10 min</span><span>Flip cards. Any you miss, write the hook on paper once by hand.</span>
+    <span class="t">5 min</span><span>Read the traps list. Then stop. No new material.</span>
+    <span class="t">In the exam</span><span>Write the quadratic formula, log rules and SOAP in the margin before you start.</span>
+  </div>
+  <p class="foot" style="margin-top:20px">Want more reps? Open the full study guide for worked steps and unlimited practice problems.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>s;
+const BOARD=[
+ ["|x| = number or < > number","Bars alone first, then split"],
+ ["Polynomial to factor","GCF first, then count terms"],
+ ["Fraction with x on the bottom","Bottom ≠ 0, then factor and cancel"],
+ ["Equation with fractions","Multiply everything by the LCD"],
+ ["√ of a big number or variables","Pull out pairs"],
+ ["a^(m/n)","Power on top, root underground"],
+ ["√ of a negative","Pull out i first"],
+ ["(stuff)² = number","Square root both sides, use ±"],
+ ["ax² + bx + c = 0, won't factor","Quadratic formula"],
+ ["Find vertex / max / min","x = −b/2a, plug back in"],
+ ["x stuck in an exponent","Take ln of both sides"],
+ ["Find f⁻¹(x)","Swap x and y, solve for y"]
+];
+const CH=[
+ {n:"Ch 1",t:"Absolute value & inequalities",h:[
+  ["Bars alone first","Get |…| by itself before you split it.","|2x−1|+3 = 8 → |2x−1| = 5 first"],
+  ["Less thAND = sandwich","|x| < 5 → −5 < x < 5 (one piece, in between)",""],
+  ["GreatOR = split","|x| > 5 → x < −5 OR x > 5 (two pieces, outside)",""],
+  ["Negative flips","Multiply or divide by a negative → flip the sign.","−2x > 6 → x < −3"],
+  ["Negative right side","|…| = −3 or |…| < −3 → no solution. |…| > −3 → all reals.",""],
+  ["[ ] hugs, ( ) doesn't","[ ] for ≤ ≥, ( ) for < >, and ∞ always gets ( ).",""]]},
+ {n:"Ch 4",t:"Factoring",h:[
+  ["GCF first, always","Pull out the biggest common factor before anything else.",""],
+  ["Count the terms","2 → difference of squares or cubes. 3 → trinomial. 4 → grouping.",""],
+  ["Multiply to c, add to b","x² + bx + c: find two numbers.","x²−5x+6 → −2, −3 → (x−2)(x−3)"],
+  ["a² − b² = (a−b)(a+b)","Sum of squares a² + b² is prime.",""],
+  ["SOAP for cubes","a³ ± b³ = (a ± b)(a² ∓ ab + b²). Signs: Same, Opposite, Always Positive.",""],
+  ["Zero first, then factor","To solve, move everything to one side = 0, factor, set each factor = 0.",""]]},
+ {n:"Ch 5",t:"Rational expressions",h:[
+  ["Cancel factors, never terms","(x+2)/(x+5): nothing cancels. Factor first.",""],
+  ["Domain = bottom ≠ 0","Set the original denominator = 0. Those x values are banned.",""],
+  ["Keep, Change, Flip","Divide fractions: keep the first, change ÷ to ×, flip the second.",""],
+  ["Mirror twins = −1","(a−b)/(b−a) = −1",""],
+  ["LCD wipes out fractions","Multiply every term by the LCD. Then check banned values.",""],
+  ["Product over sum","Two workers together: t = ab/(a+b).","3 h and 6 h → 18/9 = 2 h"]]},
+ {n:"Ch 6",t:"Radicals & complex numbers",h:[
+  ["Pairs escape the √ jail","Square root: pairs come out. Cube root: triples come out.","√72 = √(36·2) = 6√2"],
+  ["Divide exponent by index","Quotient comes out, remainder stays in.","√(x⁷) = x³√x"],
+  ["Root is underground","a^(m/n): power m on top, root n on the bottom.","8^(2/3) = (∛8)² = 4"],
+  ["Pull out i first","√−n = i√n before doing anything else.","√−49 = 7i"],
+  ["i² = −1","i¹ = i, i² = −1, i³ = −i, i⁴ = 1. Divide the power by 4, use the remainder.",""],
+  ["Exponent before negative","−27^(1/3) = −(27^(1/3)) = −3",""]]},
+ {n:"Ch 7",t:"Quadratics & parabolas",h:[
+  ["Square shape → square root","(x−3)² = 16 → x−3 = ±4 → x = 7 or −1",""],
+  ["Factor if you can, formula if you can't","x = (−b ± √(b²−4ac)) / 2a. Sing it to \"Pop Goes the Weasel\".",""],
+  ["Discriminant b²−4ac","+ → 2 real. 0 → 1 real. − → 2 complex.",""],
+  ["Half it, square it, add it","Completing the square: (b/2)² goes on both sides.",""],
+  ["Vertex x = −b/2a","Plug that x back in to get y.",""],
+  ["h does the opposite","y = a(x−h)² + k → vertex (h, k). (x+2) means h = −2.",""],
+  ["Smile or frown","a > 0 smile, has a min. a < 0 frown, has a max.",""]]},
+ {n:"Ch 8",t:"Inverses, exponentials & logs",h:[
+  ["A log IS an exponent","log_b x = y ⇔ b^y = x. \"Base to the answer = inside.\"","log₂ 8 = 3 because 2³ = 8"],
+  ["Product +, quotient −, power to the front","log(MN) = log M + log N, log(M/N) = log M − log N, log Mᵖ = p log M",""],
+  ["Exponent stuck? ln it down","5^x = 20 → x ln5 = ln20 → x = ln20/ln5",""],
+  ["Base goes in the basement","log_b x = ln x / ln b",""],
+  ["No logs of negatives or 0","Check every answer in the original log.",""],
+  ["PERT","A = Pe^(rt). Doubling time t = ln2 / r.",""],
+  ["Inside out","(f∘g)(x) = f(g(x)): do g first.",""]]}
+];
+const FC=[
+ ["|x−2| < 4 is a ___","sandwich: −2 < x < 6"],["|x| > 3 is a ___","split: x < −3 or x > 3"],["|2x+1| = −5","no solution"],
+ ["First step of any factoring","pull out the GCF"],["x² + 9 factors as…","prime (sum of squares)"],["x³ − 8","(x−2)(x²+2x+4)"],
+ ["Divide fractions","keep, change, flip"],["(x−4)/(4−x)","−1"],["Work together, 4 h and 12 h","48/16 = 3 h"],
+ ["√50","5√2"],["16^(3/4)","(⁴√16)³ = 8"],["i³","−i"],["√−36","6i"],
+ ["Quadratic formula","x = (−b ± √(b²−4ac)) / 2a"],["b²−4ac < 0 means","2 complex solutions"],["Vertex of y = 2(x+1)² − 5","(−1, −5)"],["y = −x² + … opens","down, has a max"],
+ ["log₃ 81","4"],["log(A/B)","log A − log B"],["Solve eˣ = 7","x = ln 7"],["log₅ 30 on a calculator","ln30 / ln5"],["f⁻¹ step 1","swap x and y"],["Continuous interest","A = Pe^(rt)"]
+];
+const TRAPS=[
+ ["Forgot to flip","the inequality after dividing by a negative."],
+ ["Split before isolating","the absolute value. Bars alone first."],
+ ["Cancelled terms","instead of factors. Factor first, then cancel."],
+ ["Kept a banned answer","that makes a denominator 0 or a log of a negative."],
+ ["Dropped the ±","when square-rooting both sides."],
+ ["Wrong vertex sign","(x+3)² means h = −3."],
+ ["−b/2a with b negative","−(−6) = +6."],
+ ["log(A+B)","is NOT log A + log B. Only products split."]
+];
+const $=id=>document.getElementById(id);
+$('board').innerHTML=BOARD.map(([s,d])=>`<div class="row"><span class="see">${s}</span><span class="arr">→</span><span class="do">${d}</span></div>`).join('');
+$('cards').innerHTML=CH.map(c=>`<article class="ch"><span class="tag">${c.n}</span><h3>${c.t}</h3><ul>${c.h.map(([m,r,e])=>`<li><span class="m">${m}</span> ${r}${e?`<span class="ex">${e}</span>`:''}</li>`).join('')}</ul></article>`).join('');
+$('traps').innerHTML=TRAPS.map(([b,t])=>`<div class="trap"><b>${b}</b> ${t}</div>`).join('');
+let order=FC.map((_,i)=>i),seen=new Set();
+const draw=()=>{
+ $('flip').innerHTML=order.map(i=>`<button type="button" class="fc${seen.has(i)?' on':''}" data-i="${i}"><span class="q">${FC[i][0]}</span>${seen.has(i)?`<span class="a">${FC[i][1]}</span>`:'<span class="h">Say it, then tap</span>'}</button>`).join('');
+ $('score').textContent=seen.size?`${seen.size} of ${FC.length} checked`:'Tap a card to see the answer.';
+};
+$('flip').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;const i=+b.dataset.i;seen.has(i)?seen.delete(i):seen.add(i);draw();});
+$('shuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}seen.clear();draw();});
+$('reset').addEventListener('click',()=>{seen.clear();draw();});
+draw();
+}
+</script>
