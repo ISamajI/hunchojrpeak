@@ -55,6 +55,20 @@ h3{font-size:20px;font-weight:700}
 .plan .t{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
 .foot{color:var(--soft);font-size:14px}
 a{color:var(--pink)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.rc .w{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;line-height:1.2}
+.rc .c{font-size:13px;color:var(--soft);font-weight:600}
+.rc ol{margin:0;padding-left:22px}
+.rc ol li{padding:2px 0}
+.rc .ck{background:var(--hl);border-radius:8px;padding:8px 10px;font-size:15px}
+.rc .eg{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.rc .eg b{color:var(--ink)}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.pc div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:12px;padding:14px 16px}
+.pc b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
 @media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}.row .arr{display:none}}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}}
 </style>
@@ -68,15 +82,27 @@ a{color:var(--pink)}
     <div class="one"><b>If you remember one thing</b>Look at the problem's shape first. The shape tells you the method.</div>
   </div>
   <div class="board" id="board"></div>
+  <nav class="nav"><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
+</div></section>
+
+<section class="band" style="padding-top:0" id="recipes"><div class="wrap">
+  <h2>Read the question's first words, then follow the recipe</h2>
+  <p class="lede" style="margin:-4px 0 18px">The review always tells you what to do in its first words: Solve, Factor completely, Find the domain, Simplify. Find that phrase below, do the steps in order, then run the check. Every example is a real question from your review.</p>
+  <div class="recipes" id="rlist"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="close"><div class="wrap">
+  <h2>When you're stuck: how to get close and still score</h2>
+  <div class="pc" id="pclist"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Memory hooks by chapter</h2>
+  <h2 id="hooks">Memory hooks by chapter</h2>
   <div class="cards" id="cards"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Flip cards</h2>
+  <h2 id="cards">Flip cards</h2>
   <div class="ctl">
     <button class="btn" id="shuf" type="button">Shuffle</button>
     <button class="btn alt" id="reset" type="button">Hide all answers</button>
@@ -182,7 +208,46 @@ const TRAPS=[
  ["−b/2a with b negative","−(−6) = +6."],
  ["log(A+B)","is NOT log A + log B. Only products split."]
 ];
+const R=[
+ ["Solve |…| = number","Ch 1",["Get the bars alone: undo + and − first, then × and ÷.","If the right side is negative, stop: no solution.","Write two equations: inside = number, and inside = −number.","Solve each one."],"Plug both answers into the original. Both should work.","|½x + 3| − 4 = 4 → |½x + 3| = 8 → ½x + 3 = 8 or ½x + 3 = −8 → <b>x = 10 or x = −22</b>"],
+ ["Solve |A| = |B|","Ch 1",["Write A = B.","Write A = −B (put the B side in parentheses).","Solve both. If one has no x left and is false, it gives nothing."],"Plug in: both sides must give the same number.","|8x+11| = |8x+5| → 8x+11 = −(8x+5) → 16x = −16 → <b>x = −1</b>"],
+ ["Solve |…| &lt; or ≤ number","Ch 1",["Get the bars alone.","Sandwich: −number &lt; inside &lt; number.","Do the same thing to all three parts to get x alone in the middle.","Write it as [a, b] (brackets for ≤)."],"Pick a number inside your interval: it must work. Pick one outside: it must fail.","6 ≥ |2x−5| − 5 → |2x−5| ≤ 11 → −11 ≤ 2x−5 ≤ 11 → <b>[−3, 8]</b>"],
+ ["Solve |…| &gt; or ≥ number","Ch 1",["Get the bars alone.","Split: inside ≤ −number OR inside ≥ number.","Solve each piece.","Write (−∞, a] ∪ [b, ∞)."],"Test 0 or another easy number to see which side is right.","|3x−8| ≥ 9 → 3x−8 ≤ −9 or 3x−8 ≥ 9 → <b>x ≤ −⅓ or x ≥ 17/3</b>"],
+ ["Solve an inequality (no bars)","Ch 1",["Solve it like an equation.","If you × or ÷ by a negative, flip the sign.","For a ≤ stuff ≤ b, work on all three parts at once.","Give interval notation."],"Test a number from your answer in the original.","−2 &lt; 3x − 1 ≤ 5 → add 1: −1 &lt; 3x ≤ 6 → ÷3: <b>(−⅓, 2]</b>"],
+ ["Factor completely","Ch 4",["Pull out the GCF. If the first term is negative, pull out a negative too.","Count terms. 2: a²−b² or cubes. 3: two numbers that multiply to ac and add to b. 4: group in pairs.","Look at each factor again. Can any factor further? (c²−1 can, c²+1 can't.)","If nothing works, write \"prime\"."],"Multiply your factors back out. You must get the original.","−10u² + 30u − 20 → −10(u² − 3u + 2) → <b>−10(u−1)(u−2)</b>"],
+ ["Solve (x² in it, no fractions)","Ch 4",["Move everything to one side so it equals 0.","Factor.","Set each factor = 0 and solve."],"Plug each answer into the original equation.","y² − 6y = 16 → y² − 6y − 16 = 0 → (y−8)(y+2) = 0 → <b>y = 8 or y = −2</b>"],
+ ["Find the domain","Ch 5, 6",["Fraction: set the bottom = 0 and solve. Those x are not allowed.","Square root: set inside ≥ 0 and solve.","No fraction with x in the bottom and no root: all real numbers.","Write in interval notation, skipping the bad values."],"Plug a banned value in. You should get ÷0 or √negative.","(2x−14)/(x²−49): x² = 49 → x = ±7 → <b>(−∞,−7) ∪ (−7,7) ∪ (7,∞)</b>"],
+ ["Simplify (fractions with x)","Ch 5",["Factor every top and every bottom.","× or ÷: flip if dividing, then cancel matching factors.","+ or −: get a common bottom first, then combine the tops.","Look for mirror twins like (5−x) and (x−5): they cancel to −1."],"Plug x = 2 into the original and your answer on a calculator. Same number = right.","(9x²−9)/(3x²+2x−5) = 9(x−1)(x+1)/((3x+5)(x−1)) → <b>9(x+1)/(3x+5)</b>"],
+ ["Solve (fractions with x)","Ch 5",["Factor the bottoms. Write down the banned x values.","Multiply every term by the LCD. The fractions vanish.","Solve what's left (it might be a quadratic).","Cross out any answer that is banned."],"If every answer is banned, write \"no solution\".","4x/(x−4) = 3 + 16/(x−4) → 4x = 3(x−4) + 16 → x = 4, banned → <b>no solution</b>"],
+ ["Simplify a radical","Ch 6",["Split the number into perfect power × leftover (4, 9, 16, 36… or 8, 27, 64… for cube roots).","For each variable: exponent ÷ index. Quotient comes out, remainder stays in.","Fractional exponent a^(m/n): take the root n first, then the power m."],"Square your answer (or cube it). You should get back what was under the root.","√(18x⁵y³z⁴) = √(9·2) → <b>3x²yz²√(2xy)</b>"],
+ ["Simplify with i","Ch 6",["Turn every √−n into i√n first.","Treat i like a variable: distribute or FOIL.","Replace i² with −1.","Write as a + bi."],"Your answer should have no i² and no √ of a negative.","(4+i)(8+2i) = 32 + 8i + 8i + 2i² = 32 + 16i − 2 → <b>30 + 16i</b>"],
+ ["Solve a quadratic","Ch 7",["Shape (stuff)² = k? Square root both sides, write ±.","Otherwise move everything to one side = 0.","Write a = , b = , c = on your paper.","Plug into x = (−b ± √(b²−4ac)) / 2a. Negative under the root → use i."],"Calculator: plug the decimal of one answer into the original. Should be ≈ 0.","3x² − 4x + 1 = 0: a=3, b=−4, c=1 → (4 ± √4)/6 → <b>x = 1 or ⅓</b>"],
+ ["Complete the square","Ch 7",["Divide everything by a.","Move c to the right.","Take half of b, square it, add to both sides.","Write the left side as (x + half)², then square root with ±."],"Same answers as the quadratic formula, so you can check with it.","2x²+12x−36=0 → x²+6x=18 → +9 → (x+3)² = 27 → <b>x = −3 ± 3√3</b>"],
+ ["Use the discriminant","Ch 7",["Move to = 0 and read a, b, c.","Compute b² − 4ac.","Positive: 2 real. Zero: 1 real. Negative: 2 complex."],"Watch the signs: b² is never negative.","x² − 3x + 12 = 0 → 9 − 48 = −39 → <b>two complex solutions</b>"],
+ ["Vertex, max or min, a(x−h)²+k","Ch 7",["x = −b / 2a.","Plug that x into the function to get y.","Vertex = (x, y). a > 0 → min, a &lt; 0 → max. The max/min value is the y.","Vertex form: y = a(x − h)² + k with the vertex (h, k)."],"Expand your vertex form. It must match the original.","y = x² − 6x − 8: x = 6/2 = 3, y = 9 − 18 − 8 → <b>(3, −17)</b>"],
+ ["Graph a parabola","Ch 7",["Plot the vertex.","Plot x = vertex ± 1 and ± 2 (plug them in).","a > 0 opens up, a &lt; 0 opens down.","Draw a smooth U and label the vertex."],"Both sides should mirror each other.","h(x) = x² − 4: vertex (0, −4), points (±1, −3), (±2, 0)"],
+ ["Find the inverse","Ch 8",["Replace f(x) with y.","Swap x and y.","Solve for y.","Write f⁻¹(x) = …"],"Put 2 into f, then put that result into f⁻¹. You must get 2 back.","y = ¼x + 3 → x = ¼y + 3 → x − 3 = ¼y → <b>f⁻¹(x) = 4x − 12</b>"],
+ ["Log form ↔ exponential form","Ch 8",["The base stays the base.","The log equals the exponent.","log_b(x) = y ⇔ b^y = x."],"Read it out loud: \"16 to the ¾ is 8\".","16^(3/4) = 8 → <b>log₁₆ 8 = ¾</b>"],
+ ["Approximate to four decimals","Ch 8",["log with base 10 or ln: type it straight in.","Any other base: log(inside) ÷ log(base).","Round to 4 decimal places."],"Base ½ with inside > 1 gives a negative. Base 4 of 13 is between 1 and 2.","log₄ 13 = log 13 / log 4 → <b>≈ 1.8502</b>"],
+ ["Single log / expand a log","Ch 8",["Number in front → move it up as a power (½ means √).","+ between logs → multiply inside.","− between logs → divide inside."],"Expand your answer again. You should get the original.","½log x + 3log y → log √x + log y³ → <b>log(y³√x)</b>"],
+ ["Solve a log equation","Ch 8",["Combine into one log.","Rewrite in exponent form: base^(answer) = inside.","Solve.","Cross out any answer that makes a log's inside zero or negative."],"Plug each answer into every log in the original.","log x + log(x−21) = 2 → x(x−21) = 100 → x = 25 or −4 → <b>x = 25</b>"],
+ ["Solve with x in the exponent","Ch 8",["Get the power alone (undo + − first).","If both sides are the same base, set exponents equal.","Otherwise take ln of both sides and bring the exponent down.","Divide, then use the calculator."],"Plug the decimal back in. Both sides should nearly match.","68 = 10 + 2^(x−3) → 58 = 2^(x−3) → x − 3 = ln58/ln2 → <b>x ≈ 8.858</b>"],
+ ["Money: A = Pe^(rt)","Ch 8",["Write P, r (as a decimal), t.","Value after t years: plug in.","Doubling: 2P = Pe^(rt) → 2 = e^(rt) → t = ln 2 / r."],"Money should grow, and doubling time should be about 70 ÷ (rate in %).","$2000 at 7.5% for 5 yr → 2000e^(0.375) ≈ <b>$2909.98</b>, doubles in ln2/0.075 ≈ <b>9.24 yr</b>"]
+];
+const PC=[
+ ["Write the setup first","Before any math, write the formula with the numbers in it: a = 3, b = −4, c = 1, or x = −b/2a. Most graders give points for a correct setup, even with a wrong final answer."],
+ ["Show every line","An arithmetic slip on line 3 usually costs one point. A bare wrong answer costs them all."],
+ ["Plug your answer back in","Use the calculator. If both sides match, you are right. If not, look for a sign error and redo that line. This one habit catches most mistakes."],
+ ["Stuck? Do the first step anyway","Pull out the GCF, get the bars alone, move everything to = 0, write the banned values. The first step is on the answer key, so it earns points."],
+ ["Never leave it blank","Write the method name and its formula, e.g. \"quadratic formula: x = (−b ± √(b²−4ac))/2a\" with the numbers in it. That shows you knew what to do."],
+ ["Use the answer's shape","Vertex → a point (x, y). Inequality → interval notation. Solve → x = … (often two answers). Word problem → a sentence with units."],
+ ["Two answers are normal","Absolute value and quadratics usually have two answers. If you find one, look for the second. Logs and fractions sometimes lose one: cross it out and say why."],
+ ["Estimate first","log₄ 13 sits between 1 and 2 because 4¹ = 4 and 4² = 16. If your answer is way off that range, recheck."],
+ ["Easy ones first","Do every question you recognize, then circle back. Don't let one hard problem eat ten minutes."]
+];
 const $=id=>document.getElementById(id);
+$('rlist').innerHTML=R.map(([w,c,s,k,e])=>`<article class="rc"><span class="c">${c}</span><span class="w">${w}</span><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ck"><b>Check:</b> ${k}</div><div class="eg">${e}</div></article>`).join('');
+$('pclist').innerHTML=PC.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
 $('board').innerHTML=BOARD.map(([s,d])=>`<div class="row"><span class="see">${s}</span><span class="arr">→</span><span class="do">${d}</span></div>`).join('');
 $('cards').innerHTML=CH.map(c=>`<article class="ch"><span class="tag">${c.n}</span><h3>${c.t}</h3><ul>${c.h.map(([m,r,e])=>`<li><span class="m">${m}</span> ${r}${e?`<span class="ex">${e}</span>`:''}</li>`).join('')}</ul></article>`).join('');
 $('traps').innerHTML=TRAPS.map(([b,t])=>`<div class="trap"><b>${b}</b> ${t}</div>`).join('');
