@@ -69,6 +69,12 @@ a{color:var(--pink)}
 .pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
 .pc div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:12px;padding:14px 16px}
 .pc b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+.kid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kc .pic{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;line-height:1.15;margin:6px 0 8px}
+.kc ul{margin:0;padding-left:20px}
+.kc li{padding:3px 0}
+.kc .say{display:block;margin-top:10px;background:var(--hl);border-radius:8px;padding:8px 10px;font-weight:600}
 @media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}.row .arr{display:none}}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}}
 </style>
@@ -82,7 +88,61 @@ a{color:var(--pink)}
     <div class="one"><b>If you remember one thing</b>Look at the problem's shape first. The shape tells you the method.</div>
   </div>
   <div class="board" id="board"></div>
-  <nav class="nav"><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
+  <nav class="nav"><a href="#kid">Explain it like I'm 10</a><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
+</div></section>
+
+<section class="band" style="padding-top:0" id="kid"><div class="wrap">
+  <h2>Explain it like I'm 10</h2>
+  <p class="lede" style="margin:-4px 0 18px">Every chapter as a simple picture. If a rule ever feels confusing, come back to its picture.</p>
+  <div class="kid">
+    <article class="kc"><span class="tag" style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Ch 1</span><div class="pic">Absolute value is a distance machine</div><ul>
+      <li>|x| means how far x is from 0. Distance is never negative.</li>
+      <li>|x| = 5: who is 5 steps from 0? Two people: 5 and −5.</li>
+      <li>|x| = −3: you can't walk negative steps, so there's no solution.</li>
+      <li>Get the bars alone first, like taking the wrapping off a present before opening the box.</li>
+      <li>|x| &lt; 5 means closer than 5 steps: stuck in the middle. That's the sandwich.</li>
+      <li>|x| &gt; 5 means farther than 5 steps: out on either side. That's the split.</li>
+      <li>Multiply or divide by a negative and everything turns around, so &lt; becomes &gt;.</li>
+    </ul><span class="say">Say it: "Bars alone, then sandwich or split."</span></article>
+    <article class="kc"><span class="tag" style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Ch 4</span><div class="pic">Factoring is un-multiplying</div><ul>
+      <li>3 × 4 = 12, so factoring 12 means getting back to 3 × 4.</li>
+      <li>GCF first: if everyone in class has a backpack, take the backpacks out first. 3a² + 27ab + 54b² → 3(a² + 9ab + 18b²).</li>
+      <li>x² − 5x + 6: find two numbers that multiply to 6 and add to −5. They're −2 and −3, so (x − 2)(x − 3).</li>
+      <li>Multiply it back to check. You should get what you started with.</li>
+      <li>To solve: if two things multiply to 0, one of them has to be 0.</li>
+    </ul><span class="say">Say it: "Backpacks out, then count the terms."</span></article>
+    <article class="kc"><span class="tag" style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Ch 5</span><div class="pic">Fractions with x</div><ul>
+      <li>The bottom can never be 0. Sharing a pizza with zero people makes no sense.</li>
+      <li>Only cancel things that are multiplied. In (x + 2)/(x + 5) the x's are glued to the +2 and +5, so nothing cancels.</li>
+      <li>Dividing fractions: Keep, Change, Flip.</li>
+      <li>Fraction equation? Multiply everything by the bottom and the fractions disappear.</li>
+    </ul><span class="say">Say it: "No zero pizza. Factor, then cancel."</span></article>
+    <article class="kc"><span class="tag" style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Ch 6</span><div class="pic">Square roots are a jail</div><ul>
+      <li>Only pairs can escape √ jail. √72 = √(6·6·2): the pair of 6s escapes as one 6, the 2 stays inside. That's 6√2.</li>
+      <li>Cube roots (∛) need a group of 3 to escape.</li>
+      <li>i is the imaginary friend that lets you take √ of a negative: √−1 = i.</li>
+      <li>Remember: i × i = −1.</li>
+    </ul><span class="say">Say it: "Pairs escape. i times i is −1."</span></article>
+    <article class="kc"><span class="tag" style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Ch 7</span><div class="pic">Quadratics are smiles and frowns</div><ul>
+      <li>The graph of x² is a U shape.</li>
+      <li>+x² is a smile: it has a lowest point (min). −x² is a frown: it has a highest point (max).</li>
+      <li>The very bottom or top of the U is the vertex. Find it with x = −b ÷ 2a, then plug that x back in to get y.</li>
+      <li>The quadratic formula is a key that opens every lock: x = (−b ± √(b² − 4ac)) / 2a. Write a, b and c first, then plug them in.</li>
+      <li>The ± means two answers: one with +, one with −.</li>
+    </ul><span class="say">Say it: "Smile has a min, frown has a max."</span></article>
+    <article class="kc"><span class="tag" style="display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Ch 8</span><div class="pic">Logs ask a question, inverses undo</div><ul>
+      <li>log₂ 8 asks: how many 2s do I multiply to get 8? 2 × 2 × 2 = 8, so the answer is 3.</li>
+      <li>An inverse is the undo button. If f puts your shoes on, f⁻¹ takes them off. Swap x and y, then solve for y.</li>
+      <li>x stuck up in the exponent? ln is the ladder that brings it down.</li>
+      <li>Logs make hard math easy: × turns into +, ÷ turns into −, and a power climbs down to the front.</li>
+    </ul><span class="say">Say it: "A log is an exponent. ln is the ladder."</span></article>
+    <article class="kc" style="background:var(--pinkbg);border-color:transparent"><span class="tag" style="display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700">Every question</span><div class="pic">How to not get a zero</div><ul>
+      <li>Write the recipe first, even if you're not sure. Teachers give points for knowing it.</li>
+      <li>Show your steps, like a cooking video.</li>
+      <li>Plug your answer back in to check, like tasting your food before you serve it.</li>
+      <li>Never leave it blank. Write the first step you know.</li>
+    </ul><span class="say">Say it: "Recipe, steps, taste it, never blank."</span></article>
+  </div>
 </div></section>
 
 <section class="band" style="padding-top:0" id="recipes"><div class="wrap">
