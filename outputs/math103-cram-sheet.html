@@ -75,6 +75,17 @@ a{color:var(--pink)}
 .kc ul{margin:0;padding-left:20px}
 .kc li{padding:3px 0}
 .kc .say{display:block;margin-top:10px;background:var(--hl);border-radius:8px;padding:8px 10px;font-weight:600}
+.mapch{margin:22px 0 8px;font-size:20px}
+.mrow{display:grid;grid-template-columns:3.2em minmax(0,1.3fr) minmax(0,1.4fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.mrow .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--soft)}
+.mrow .p{font-weight:600;overflow-wrap:anywhere}
+.mrow .cl{color:var(--soft);font-size:15px}
+.chip{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap;font-size:14px}
+.rc .num{display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-right:6px}
+.rc{scroll-margin-top:16px}
+.rc:target{outline:3px solid var(--pink)}
+.back{font-size:14px;font-weight:600}
+@media(max-width:700px){.mrow{grid-template-columns:2.6em minmax(0,1fr)}.mrow .cl,.mrow .go{grid-column:2}}
 @media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}.row .arr{display:none}}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}}
 </style>
@@ -88,7 +99,7 @@ a{color:var(--pink)}
     <div class="one"><b>If you remember one thing</b>Look at the problem's shape first. The shape tells you the method.</div>
   </div>
   <div class="board" id="board"></div>
-  <nav class="nav"><a href="#kid">Explain it like I'm 10</a><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
+  <nav class="nav"><a href="#match">Which recipe for which question</a><a href="#kid">Explain it like I'm 10</a><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
 </div></section>
 
 <section class="band" style="padding-top:0" id="kid"><div class="wrap">
@@ -143,6 +154,12 @@ a{color:var(--pink)}
       <li>Never leave it blank. Write the first step you know.</li>
     </ul><span class="say">Say it: "Recipe, steps, taste it, never blank."</span></article>
   </div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="match"><div class="wrap">
+  <h2>Which recipe goes with which review question</h2>
+  <p class="lede" style="margin:-4px 0 6px">Find your review question number. Read the clue: it's what to look for in the problem. Tap the pink recipe button to jump to the steps. On the exam, look for the same clue and you'll know which recipe to use.</p>
+  <div id="maplist"></div>
 </div></section>
 
 <section class="band" style="padding-top:0" id="recipes"><div class="wrap">
@@ -292,7 +309,23 @@ const R=[
  ["Single log / expand a log","Ch 8",["Number in front → move it up as a power (½ means √).","+ between logs → multiply inside.","− between logs → divide inside."],"Expand your answer again. You should get the original.","½log x + 3log y → log √x + log y³ → <b>log(y³√x)</b>"],
  ["Solve a log equation","Ch 8",["Combine into one log.","Rewrite in exponent form: base^(answer) = inside.","Solve.","Cross out any answer that makes a log's inside zero or negative."],"Plug each answer into every log in the original.","log x + log(x−21) = 2 → x(x−21) = 100 → x = 25 or −4 → <b>x = 25</b>"],
  ["Solve with x in the exponent","Ch 8",["Get the power alone (undo + − first).","If both sides are the same base, set exponents equal.","Otherwise take ln of both sides and bring the exponent down.","Divide, then use the calculator."],"Plug the decimal back in. Both sides should nearly match.","68 = 10 + 2^(x−3) → 58 = 2^(x−3) → x − 3 = ln58/ln2 → <b>x ≈ 8.858</b>"],
- ["Money: A = Pe^(rt)","Ch 8",["Write P, r (as a decimal), t.","Value after t years: plug in.","Doubling: 2P = Pe^(rt) → 2 = e^(rt) → t = ln 2 / r."],"Money should grow, and doubling time should be about 70 ÷ (rate in %).","$2000 at 7.5% for 5 yr → 2000e^(0.375) ≈ <b>$2909.98</b>, doubles in ln2/0.075 ≈ <b>9.24 yr</b>"]
+ ["Money: A = Pe^(rt)","Ch 8",["Write P, r (as a decimal), t.","Value after t years: plug in.","Doubling: 2P = Pe^(rt) → 2 = e^(rt) → t = ln 2 / r."],"Money should grow, and doubling time should be about 70 ÷ (rate in %).","$2000 at 7.5% for 5 yr → 2000e^(0.375) ≈ <b>$2909.98</b>, doubles in ln2/0.075 ≈ <b>9.24 yr</b>"],
+ ["Solve with a root (√ or ∛ = number)","Ch 6",["Get the root alone on one side.","Square root: square both sides. Cube root: cube both sides.","Solve what's left.","Square roots only: an answer that doesn't work in the original gets crossed out."],"Plug your answer in. The root should give the number on the other side.","∛(2x+5) = −3 → 2x + 5 = −27 → 2x = −32 → <b>x = −16</b>"],
+ ["Graph an exponential or log","Ch 8",["Make a table: x = −1, 0, 1, 2, 3.","Plug each x in to get y (for logs, pick x values that are powers of the base: 1, 3, 9).","Plot the points and connect with a smooth curve.","Exponential: hugs the line y = 0 on one side. Log: hugs the line x = 0."],"An exponential never touches 0. A log only exists for x > 0.","f(x) = 4^(x−1): x=1 → 1, x=2 → 4, x=0 → ¼ → <b>rising curve through (1, 1) and (2, 4)</b>"]
+];
+const MAP=[
+ ["Ch 1 · Absolute value & inequalities",[
+  [1,"|½x + 3| − 4 = 4","Bars and an = sign",1],[2,"−5 = −8 + |2y − 3|","Bars and an = sign (get bars alone first)",1],[3,"|8x + 11| = |8x + 5|","Bars on BOTH sides",2],[4,"x + 8 > 42","Inequality, no bars",5],[5,"−2 &lt; 3x − 1 ≤ 5","Two inequality signs, no bars",5],[6,"−⅗x − 1 ≤ 8 or −⅔x ≥ 16","Inequality, no bars, the word \"or\"",5],[7,"|3x − 8| ≥ 9","Bars with > or ≥",4],[8,"6 ≥ |2x − 5| − 5","Bars with &lt; or ≤ (flip it around: |…| − 5 ≤ 6)",3],[9,"ADA normal range 9 to 33","Word problem with \"between\" = a ≤ x ≤ b",5]]],
+ ["Ch 4 · Factoring",[
+  [1,"17y + 3y² − 28","\"Factor completely\" (put in order first)",6],[2,"x² − 5x − 4","\"Factor completely\" (no numbers work → prime)",6],[3,"3a² + 27ab + 54b²","\"Factor completely\", GCF of 3",6],[4,"c⁴ − 1","\"Factor completely\", 2 terms with a minus",6],[5,"xy − 7x + 3y − 21","\"Factor completely\", 4 terms → grouping",6],[6,"49 + p²","\"Factor completely\", 2 terms with a PLUS → prime",6],[7,"−10u² + 30u − 20","\"Factor completely\", negative in front",6],[8,"(2x − 3)(x + 5) = 0","\"Solve\", already factored = 0",7],[9,"w² − 7w = 0","\"Solve\" with x²",7],[10,"y² − 6y = 16","\"Solve\" with x² (move 16 over first)",7],[11,"Rocket hits the ground","\"Hits the ground\" means height = 0",7]]],
+ ["Ch 5 · Rational expressions",[
+  [1,"h(x) = (2x − 14)/(x² − 49)","\"Find the domain\", x on the bottom",8],[2,"k(x) = (5x − 3)/7","\"Find the domain\", no x on the bottom → all reals",8],[3,"(9x² − 9)/(3x² + 2x − 5)","\"Simplify\", fraction with x",9],[4,"(2x − 5)/(25 − 4x²) · (2x² − x − 15)","\"Simplify\", × sign, mirror twins",9],[5,"x²/(x − 4) − (8x − 16)/(x − 4)","\"Simplify\", − sign, same bottom",9],[6,"4x/(x + 1) + x + 2/(x + 1)","\"Simplify\", + sign",9],[7,"3/(y² − 9) − 4/(y + 3) = 1","\"Solve\", fractions and an = sign",10],[8,"4x/(x − 4) = 3 + 16/(x − 4)","\"Solve\", fractions and an = sign",10],[9,"Reciprocal of a number + 3 times it = 13/2","\"Reciprocal\" = 1/x, so it's a fraction equation",10]]],
+ ["Ch 6 · Radicals & complex numbers",[
+  [2,"⁴√81","Root of a number",11],[3,"∛32","Root of a number",11],[4,"√(18x⁵y³z⁴)","Root with variables",11],[5,"∛(x⁶/125y³)","Root of a fraction",11],[6,"Domain of √(−2x − 4)","\"Find the domain\" with a √ → inside ≥ 0",8],[7,"−27^(1/3)","Fraction exponent",11],[8,"8^(2/3) · (25x⁴y⁶/z²)^(1/2)","Fraction exponents",11],[9,"3√2(√2 − √10)","Roots with parentheses → distribute",11],[10,"(2√5 − 3√x)(4√5 + √x)","Two parentheses with roots → FOIL",11],[11,"(3 − 5i) − (2 + 6i)","Has an i",12],[12,"(4 + i)(8 + 2i)","Has an i",12],[13,"√−16 · √−49","√ of a negative",12],[14,"∛(2x + 5) = −3","\"Solve\" with x inside a root",25]]],
+ ["Ch 7 · Quadratics & parabolas",[
+  [1,"(x + 3)² = 25","(stuff)² = number",13],[2,"2x² + 12x − 36 = 0","The words \"completing the square\"",14],[3,"x² − 3x = −12","The word \"discriminant\"",15],[4,"y(y − 2) = −1","\"Solve\" with x² → multiply out, = 0, factor",7],[5,"3x² − 4x + 1 = 0","The words \"quadratic formula\"",13],[6,"x(x + 6) = −11 − x","\"Solve\" with x², won't factor",13],[7,"(x + 7)² = −24","(stuff)² = negative → answer has i",13],[8,"x(x − 12) = −13","\"Solve\" with x², won't factor",13],[9,"Vertex of y = x² − 6x − 8","The word \"vertex\"",16],[10,"Graph h(x) = x² − 4","\"Graph\" with x²",17],[11,"f(x) = x² + 4x − 12: vertex form, intercepts, max/min","\"Vertex\", \"max or min\" (x-intercepts: set = 0, recipe 7)",16]]],
+ ["Ch 8 · Inverses, exponentials & logs",[
+  [1,"Inverse of f(x) = ¼x + 3","The word \"inverse\" or f⁻¹",18],[2,"Graph f(x) = 4^(x − 1)","\"Graph\" with x in the exponent",26],[3,"16^(3/4) = 8 in log form","\"Write in log form\"",19],[4,"log(21)","\"Approximate to four decimals\"",20],[5,"log₄(13)","\"Approximate\", odd base → ÷",20],[6,"log₁/₂(6)","\"Approximate\", odd base → ÷",20],[7,"−log₃(3/(9x))","\"Simplify\" a log with ÷ inside → expand",21],[8,"½log_b(x) + 3log_b(y)","\"Write as a single log\"",21],[9,"log(x) + log(x − 21) = 2","\"Solve\" with logs",22],[10,"log₁/₂(x) = −5","\"Solve\" with one log → exponent form",22],[11,"68 = 10 + 2^(x − 3)","\"Solve\" with x in the exponent",23],[12,"$2000 at 7.5% continuously","\"Compounded continuously\" or Pe^(rt)",24]]]
 ];
 const PC=[
  ["Write the setup first","Before any math, write the formula with the numbers in it: a = 3, b = −4, c = 1, or x = −b/2a. Most graders give points for a correct setup, even with a wrong final answer."],
@@ -306,7 +339,8 @@ const PC=[
  ["Easy ones first","Do every question you recognize, then circle back. Don't let one hard problem eat ten minutes."]
 ];
 const $=id=>document.getElementById(id);
-$('rlist').innerHTML=R.map(([w,c,s,k,e])=>`<article class="rc"><span class="c">${c}</span><span class="w">${w}</span><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ck"><b>Check:</b> ${k}</div><div class="eg">${e}</div></article>`).join('');
+$('maplist').innerHTML=MAP.map(([h,rows])=>`<h3 class="mapch">${h}</h3>`+rows.map(([n,p,c,r])=>`<div class="mrow"><span class="n">#${n}</span><span class="p">${p}</span><span class="cl">${c}</span><span class="go"><a class="chip" href="#r${r}">Recipe ${r}: ${R[r-1][0]}</a></span></div>`).join('')).join('');
+$('rlist').innerHTML=R.map(([w,c,s,k,e],i)=>`<article class="rc" id="r${i+1}"><span class="c"><span class="num">Recipe ${i+1}</span>${c} · <a class="back" href="#match">back to questions</a></span><span class="w">${w}</span><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ck"><b>Check:</b> ${k}</div><div class="eg">${e}</div></article>`).join('');
 $('pclist').innerHTML=PC.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
 $('board').innerHTML=BOARD.map(([s,d])=>`<div class="row"><span class="see">${s}</span><span class="arr">→</span><span class="do">${d}</span></div>`).join('');
 $('cards').innerHTML=CH.map(c=>`<article class="ch"><span class="tag">${c.n}</span><h3>${c.t}</h3><ul>${c.h.map(([m,r,e])=>`<li><span class="m">${m}</span> ${r}${e?`<span class="ex">${e}</span>`:''}</li>`).join('')}</ul></article>`).join('');
