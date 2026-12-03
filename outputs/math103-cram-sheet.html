@@ -85,6 +85,16 @@ a{color:var(--pink)}
 .rc{scroll-margin-top:16px}
 .rc:target{outline:3px solid var(--pink)}
 .back{font-size:14px;font-weight:600}
+.prac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.pq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.pq .top2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pq .qq{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.pq summary{cursor:pointer;font-weight:700;color:var(--pink);min-height:44px;display:flex;align-items:center}
+.pq ol{margin:4px 0 0;padding-left:22px}
+.pq ol li{padding:4px 0}
+.pq .why{display:block;color:var(--soft);font-size:15px}
+.pq .ans{margin-top:8px;background:var(--pinkbg);border-radius:8px;padding:8px 10px;font-weight:700}
+.pq .chk{margin-top:6px;background:var(--hl);border-radius:8px;padding:8px 10px;font-size:15px}
 @media(max-width:700px){.mrow{grid-template-columns:2.6em minmax(0,1fr)}.mrow .cl,.mrow .go{grid-column:2}}
 @media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}.row .arr{display:none}}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}}
@@ -99,7 +109,7 @@ a{color:var(--pink)}
     <div class="one"><b>If you remember one thing</b>Look at the problem's shape first. The shape tells you the method.</div>
   </div>
   <div class="board" id="board"></div>
-  <nav class="nav"><a href="#match">Which recipe for which question</a><a href="#kid">Explain it like I'm 10</a><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
+  <nav class="nav"><a href="#match">Which recipe for which question</a><a href="#practice">New practice, step by step</a><a href="#kid">Explain it like I'm 10</a><a href="#recipes">Exactly what to do</a><a href="#close">Getting close when stuck</a><a href="#hooks">Memory hooks</a><a href="#cards">Flip cards</a></nav>
 </div></section>
 
 <section class="band" style="padding-top:0" id="kid"><div class="wrap">
@@ -166,6 +176,12 @@ a{color:var(--pink)}
   <h2>Read the question's first words, then follow the recipe</h2>
   <p class="lede" style="margin:-4px 0 18px">The review always tells you what to do in its first words: Solve, Factor completely, Find the domain, Simplify. Find that phrase below, do the steps in order, then run the check. Every example is a real question from your review.</p>
   <div class="recipes" id="rlist"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="practice"><div class="wrap">
+  <h2>New practice questions, step by step</h2>
+  <p class="lede" style="margin:-4px 0 18px">These are new problems, not the ones from the review. Try each one on paper first. Then tap "Show the steps" and compare line by line. Each step tells you what to do and why. The pink button says which recipe it uses.</p>
+  <div class="prac" id="praclist"></div>
 </div></section>
 
 <section class="band" style="padding-top:0" id="close"><div class="wrap">
@@ -342,6 +358,49 @@ const $=id=>document.getElementById(id);
 $('maplist').innerHTML=MAP.map(([h,rows])=>`<h3 class="mapch">${h}</h3>`+rows.map(([n,p,c,r])=>`<div class="mrow"><span class="n">#${n}</span><span class="p">${p}</span><span class="cl">${c}</span><span class="go"><a class="chip" href="#r${r}">Recipe ${r}: ${R[r-1][0]}</a></span></div>`).join('')).join('');
 $('rlist').innerHTML=R.map(([w,c,s,k,e],i)=>`<article class="rc" id="r${i+1}"><span class="c"><span class="num">Recipe ${i+1}</span>${c} · <a class="back" href="#match">back to questions</a></span><span class="w">${w}</span><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ck"><b>Check:</b> ${k}</div><div class="eg">${e}</div></article>`).join('');
 $('pclist').innerHTML=PC.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+const P=[
+ ["Ch 1",1,"Solve: |2x − 4| + 1 = 9",[["|2x − 4| = 8","Subtract 1 to get the bars alone."],["8 is positive, so keep going.","A negative here would mean no solution."],["2x − 4 = 8 or 2x − 4 = −8","Split into the + and − versions."],["2x = 12 → x = 6, and 2x = −4 → x = −2","Add 4, then divide by 2."]],"x = 6 or x = −2","|2(6) − 4| + 1 = 8 + 1 = 9 ✓ and |2(−2) − 4| + 1 = 8 + 1 = 9 ✓"],
+ ["Ch 1",2,"Solve: |x + 5| = |2x − 1|",[["x + 5 = 2x − 1","Version 1: the insides are equal."],["6 = x","Subtract x from both sides, add 1."],["x + 5 = −(2x − 1) = −2x + 1","Version 2: one inside is the opposite of the other."],["3x = −4 → x = −⁴⁄₃","Add 2x, subtract 5, divide by 3."]],"x = 6 or x = −⁴⁄₃","x = 6: |11| = |11| ✓"],
+ ["Ch 1",3,"Solve: |x − 3| + 2 &lt; 7",[["|x − 3| &lt; 5","Subtract 2 to get the bars alone."],["−5 &lt; x − 3 &lt; 5","&lt; means sandwich."],["−2 &lt; x &lt; 8","Add 3 to all three parts."]],"(−2, 8)","Try x = 0 (inside): |−3| + 2 = 5 &lt; 7 ✓. Try x = 10 (outside): 9 &lt; 7 ✗. Good."],
+ ["Ch 1",4,"Solve: |2x + 1| &gt; 7",[["Bars are already alone.","Nothing to move."],["2x + 1 &lt; −7 or 2x + 1 &gt; 7","&gt; means split."],["2x &lt; −8 → x &lt; −4, and 2x &gt; 6 → x &gt; 3","Subtract 1, divide by 2 (positive, so no flip)."]],"(−∞, −4) ∪ (3, ∞)","Try x = 0: |1| = 1, not &gt; 7, and 0 is not in the answer ✓"],
+ ["Ch 1",5,"Solve: −4x + 3 ≥ 15",[["−4x ≥ 12","Subtract 3."],["x ≤ −3","Divide by −4. Negative, so FLIP ≥ to ≤."]],"(−∞, −3]","Try x = −4: 16 + 3 = 19 ≥ 15 ✓"],
+ ["Ch 1",5,"Solve: −3 ≤ 2x + 1 &lt; 9",[["−4 ≤ 2x &lt; 8","Subtract 1 from all three parts."],["−2 ≤ x &lt; 4","Divide all three parts by 2."]],"[−2, 4)","≤ gets a bracket [, &lt; gets a parenthesis )."],
+ ["Ch 4",6,"Factor completely: 2x² + 7x + 3",[["No GCF (2, 7, 3 share nothing).","Always check first."],["a·c = 2·3 = 6. Need two numbers: multiply to 6, add to 7 → 6 and 1.","The ac method."],["2x² + 6x + 1x + 3","Split 7x into 6x + 1x."],["2x(x + 3) + 1(x + 3)","Group in pairs, pull out each GCF."],["(2x + 1)(x + 3)","The (x + 3) matches, so pull it out."]],"(2x + 1)(x + 3)","FOIL: 2x² + 6x + x + 3 = 2x² + 7x + 3 ✓"],
+ ["Ch 4",6,"Factor completely: 5x² − 45",[["5(x² − 9)","GCF is 5."],["x² − 9 = x² − 3²","2 terms with a minus: difference of squares."],["5(x − 3)(x + 3)","a² − b² = (a − b)(a + b)."]],"5(x − 3)(x + 3)","5(x² − 9) = 5x² − 45 ✓"],
+ ["Ch 4",6,"Factor completely: x³ + 2x² − 9x − 18",[["4 terms, so group: (x³ + 2x²) + (−9x − 18)","Pairs."],["x²(x + 2) − 9(x + 2)","Pull −9 out of the second pair so the parentheses match."],["(x + 2)(x² − 9)","Pull out (x + 2)."],["(x + 2)(x − 3)(x + 3)","x² − 9 still factors. \"Completely\" means keep going."]],"(x + 2)(x − 3)(x + 3)","Plug x = 1 into both: 1 + 2 − 9 − 18 = −24, and 3·(−2)·4 = −24 ✓"],
+ ["Ch 4",7,"Solve: x² + 2x = 15",[["x² + 2x − 15 = 0","Move everything to one side."],["Multiply to −15, add to 2 → 5 and −3.","Find the two numbers."],["(x + 5)(x − 3) = 0","Factor."],["x + 5 = 0 or x − 3 = 0","One of them must be 0."]],"x = −5 or x = 3","3² + 2(3) = 15 ✓ and 25 − 10 = 15 ✓"],
+ ["Ch 5",8,"Find the domain: f(x) = (x + 1)/(x² − 5x + 6)",[["x² − 5x + 6 = 0","Set the bottom = 0."],["(x − 2)(x − 3) = 0 → x = 2, x = 3","Factor and solve. These are banned."],["Write every number except 2 and 3.","Break the number line at each banned value."]],"(−∞, 2) ∪ (2, 3) ∪ (3, ∞)","x = 2: bottom = 4 − 10 + 6 = 0 ✓ banned"],
+ ["Ch 6",8,"Find the domain: g(x) = √(3x − 6)",[["3x − 6 ≥ 0","A square root needs inside ≥ 0."],["3x ≥ 6 → x ≥ 2","Add 6, divide by 3."]],"[2, ∞)","x = 2: √0 = 0 works. x = 1: √−3 doesn't ✓"],
+ ["Ch 5",9,"Simplify: (x² − 16)/(x² + x − 12)",[["Top: (x − 4)(x + 4)","Difference of squares."],["Bottom: (x + 4)(x − 3)","Multiply to −12, add to 1 → 4 and −3."],["Cancel (x + 4)","It's a factor on top and bottom."]],"(x − 4)/(x − 3)","x = 5: original 9/18 = ½, answer 1/2 ✓"],
+ ["Ch 5",9,"Simplify: 3/(x − 2) + 5/(x + 2)",[["LCD = (x − 2)(x + 2)","Different bottoms, so build a common one."],["3(x + 2)/LCD + 5(x − 2)/LCD","Multiply each top by what its bottom is missing."],["(3x + 6 + 5x − 10)/LCD = (8x − 4)/LCD","Combine the tops."],["4(2x − 1)/((x − 2)(x + 2))","Factor the top. Nothing cancels."]],"4(2x − 1) / ((x − 2)(x + 2))","x = 3: 3/1 + 5/5 = 4, and 4·5/(1·5) = 4 ✓"],
+ ["Ch 5",10,"Solve: 2/x + 1/3 = 1",[["Banned: x = 0","x is on a bottom."],["LCD = 3x. Multiply every term: 6 + x = 3x","The fractions disappear."],["6 = 2x → x = 3","Subtract x, divide by 2."],["3 isn't banned, so keep it.",""]],"x = 3","2/3 + 1/3 = 1 ✓"],
+ ["Ch 5",10,"Solve: x/(x − 3) = 3/(x − 3) + 2",[["Banned: x = 3","Bottom would be 0."],["Multiply every term by (x − 3): x = 3 + 2(x − 3)","Don't forget the 2 gets multiplied too."],["x = 3 + 2x − 6 → x = 2x − 3 → x = 3","Solve."],["x = 3 is banned. Cross it out.","Nothing is left."]],"No solution","Plugging in 3 gives 3/0, which is impossible ✓"],
+ ["Ch 6",11,"Simplify: √(50x³y⁴)",[["50 = 25 · 2","25 is a perfect square."],["x³ = x² · x, y⁴ = (y²)²","Exponent ÷ 2: x³ → 1 out, 1 left. y⁴ → 2 out, 0 left."],["Out: 5, x, y². In: 2, x","Pairs escape the jail."]],"5xy²√(2x)","(5xy²)² · 2x = 25x²y⁴ · 2x = 50x³y⁴ ✓"],
+ ["Ch 6",11,"Simplify: 27^(2/3)",[["Bottom 3 = cube root, top 2 = square","The root is underground."],["∛27 = 3","Root first: smaller numbers."],["3² = 9","Then the power."]],"9","9^(3/2) = 27 ✓"],
+ ["Ch 6",11,"Simplify: (√3 + 2)(√3 − 5)",[["F: √3·√3 = 3","√a · √a = a."],["O + I: −5√3 + 2√3 = −3√3","Combine like radicals."],["L: 2·(−5) = −10",""],["3 − 3√3 − 10","Add the plain numbers."]],"−7 − 3√3","Calculator: (1.732 + 2)(1.732 − 5) ≈ −12.2, and −7 − 5.2 ≈ −12.2 ✓"],
+ ["Ch 6",12,"Simplify: (2 + 3i)(1 − 4i)",[["FOIL: 2 − 8i + 3i − 12i²","Treat i like x."],["−12i² = −12(−1) = +12","Swap i² for −1."],["2 + 12 − 5i","Combine numbers and i's."]],"14 − 5i","No i² left, written as a + bi ✓"],
+ ["Ch 6",12,"Simplify: √−25 · √−9",[["√−25 = 5i, √−9 = 3i","Pull out i FIRST."],["5i · 3i = 15i²","Multiply."],["15(−1)","i² = −1."]],"−15","Trap: √(−25·−9) = √225 = 15 is WRONG. Pull out i first."],
+ ["Ch 6",25,"Solve: √(x + 3) = 5",[["Root is already alone.",""],["x + 3 = 25","Square both sides."],["x = 22","Subtract 3."]],"x = 22","√25 = 5 ✓"],
+ ["Ch 7",13,"Solve: (x − 1)² = 18",[["x − 1 = ±√18","Square root both sides. Don't forget ±."],["√18 = √(9·2) = 3√2","Simplify the root."],["x = 1 ± 3√2","Add 1."]],"x = 1 ± 3√2","1 + 3√2 ≈ 5.24 → (4.24)² ≈ 18 ✓"],
+ ["Ch 7",13,"Solve: x² + 4x − 3 = 0",[["a = 1, b = 4, c = −3","Write these first. Doesn't factor."],["b² − 4ac = 16 − 4(1)(−3) = 16 + 12 = 28","Do the inside of the root by itself."],["x = (−4 ± √28)/2","Plug into the formula."],["√28 = 2√7 → (−4 ± 2√7)/2","Simplify the root."],["−2 ± √7","Divide every term by 2."]],"x = −2 ± √7","−2 + 2.646 = 0.646 → 0.417 + 2.583 − 3 ≈ 0 ✓"],
+ ["Ch 7",13,"Solve: x² − 2x + 5 = 0",[["a = 1, b = −2, c = 5",""],["b² − 4ac = 4 − 20 = −16","Negative, so the answer has i."],["x = (2 ± √−16)/2 = (2 ± 4i)/2","−b = +2. √−16 = 4i."],["1 ± 2i","Divide each term by 2."]],"x = 1 ± 2i","Two complex answers, matching a negative discriminant ✓"],
+ ["Ch 7",14,"Solve by completing the square: x² − 8x + 3 = 0",[["x² − 8x = −3","a is already 1. Move c over."],["Half of −8 is −4. (−4)² = 16","Half it, square it."],["x² − 8x + 16 = 13","Add 16 to BOTH sides."],["(x − 4)² = 13","The left side is (x + half)²."],["x − 4 = ±√13","Square root with ±."]],"x = 4 ± √13","Quadratic formula gives (8 ± √52)/2 = 4 ± √13 ✓"],
+ ["Ch 7",15,"How many and what type of solutions: 2x² + 3x − 5 = 0",[["a = 2, b = 3, c = −5",""],["b² − 4ac = 9 − 4(2)(−5) = 9 + 40 = 49","Minus a negative becomes plus."],["49 > 0","Positive."]],"Two real solutions","49 is a perfect square, so it even factors: (2x + 5)(x − 1)"],
+ ["Ch 7",16,"y = 2x² − 8x + 1: vertex, max or min, vertex form",[["x = −b/2a = 8/4 = 2","−(−8) = +8."],["y = 2(4) − 8(2) + 1 = −7","Plug x = 2 back in."],["a = 2 > 0 → smile → minimum value −7",""],["y = 2(x − 2)² − 7","a stays, h = 2, k = −7."]],"Vertex (2, −7), minimum −7, y = 2(x − 2)² − 7","2(x² − 4x + 4) − 7 = 2x² − 8x + 1 ✓"],
+ ["Ch 7",17,"Graph: y = −(x − 1)² + 4",[["Vertex (1, 4)","h does the opposite: (x − 1) → h = 1. k = 4."],["a = −1 → frown, opens down",""],["x = 0 → 3, x = 2 → 3","One step each side."],["x = −1 → 0, x = 3 → 0","Two steps each side. These are the x-intercepts."]],"Upside-down U, top at (1, 4), crossing the x-axis at −1 and 3","Both sides mirror each other ✓"],
+ ["Ch 8",18,"Find the inverse: f(x) = (x − 5)/2",[["y = (x − 5)/2","Replace f(x) with y."],["x = (y − 5)/2","Swap x and y."],["2x = y − 5 → y = 2x + 5","Multiply by 2, add 5."]],"f⁻¹(x) = 2x + 5","f(3) = −1, then f⁻¹(−1) = 3 ✓ back where you started"],
+ ["Ch 8",19,"Write 5³ = 125 in log form. Write log₂(1/8) = −3 in exponential form.",[["Base 5 stays the base. Exponent 3 is the answer.",""],["log₅ 125 = 3",""],["Base 2, answer −3, inside 1/8",""],["2^(−3) = 1/8",""]],"log₅ 125 = 3 and 2⁻³ = 1/8","2³ = 8, so 2⁻³ = 1/8 ✓"],
+ ["Ch 8",20,"Approximate to four decimals: log₆ 20",[["Base 6 isn't on the calculator.","Change of base."],["log 20 ÷ log 6 (or ln 20 ÷ ln 6)","Base goes in the basement."],["2.9957 ÷ 1.7918",""]],"≈ 1.6720","6¹ = 6 and 6² = 36, so the answer is between 1 and 2 ✓"],
+ ["Ch 8",21,"Write as a single log: 2 log x − log y + 3 log z",[["log x² − log y + log z³","Numbers in front become powers."],["log x² + log z³ = log(x²z³)","+ means multiply."],["− log y → divide by y","− means divide."]],"log(x²z³ / y)","Expand it again and you get the original ✓"],
+ ["Ch 8",21,"Expand: log₃(9x² / y)",[["log₃ 9 + log₃ x² − log₃ y","Multiply → +, divide → −."],["log₃ 9 = 2","3² = 9."],["log₃ x² = 2 log₃ x","Power to the front."]],"2 + 2 log₃ x − log₃ y",""],
+ ["Ch 8",22,"Solve: log₂ x + log₂(x − 2) = 3",[["log₂[x(x − 2)] = 3","Combine: + means multiply."],["x(x − 2) = 2³ = 8","Exponent form."],["x² − 2x − 8 = 0 → (x − 4)(x + 2) = 0","Quadratic: = 0, factor."],["x = 4 or x = −2",""],["x = −2 makes log₂(−2). Cross it out.","No logs of negatives."]],"x = 4","log₂ 4 + log₂ 2 = 2 + 1 = 3 ✓"],
+ ["Ch 8",22,"Solve: ln(x − 1) = 3",[["ln means base e",""],["x − 1 = e³","Exponent form."],["x = e³ + 1","Add 1."]],"x = e³ + 1 ≈ 21.0855","ln(20.0855) ≈ 3 ✓"],
+ ["Ch 8",23,"Solve: 3 · 5ˣ = 60",[["5ˣ = 20","Divide by 3. Get the power alone first."],["ln 5ˣ = ln 20","Take ln of both sides."],["x ln 5 = ln 20","Exponent climbs down."],["x = ln 20 / ln 5 = 2.9957 / 1.6094","Divide."]],"x ≈ 1.8614","5¹·⁸⁶ ≈ 20, and 3 · 20 = 60 ✓"],
+ ["Ch 8",23,"Solve: 2^(x + 1) = 16",[["16 = 2⁴","Same base! No ln needed."],["x + 1 = 4","Set the exponents equal."]],"x = 3","2⁴ = 16 ✓"],
+ ["Ch 8",24,"$5000 invested at 4% compounded continuously. Value after 10 years? Doubling time?",[["P = 5000, r = 0.04, t = 10","4% as a decimal."],["A = 5000e^(0.04·10) = 5000e^0.4","Plug in."],["e^0.4 ≈ 1.49182 → A ≈ 7459.12","Calculator."],["Doubling: t = ln 2 / 0.04 ≈ 0.6931 / 0.04",""]],"≈ $7459.12 after 10 years. Doubles in about 17.33 years.","Rule of 70: 70 ÷ 4 ≈ 17.5 ✓"],
+ ["Ch 8",26,"Graph: y = 2ˣ",[["Table: x = −1, 0, 1, 2, 3",""],["y = ½, 1, 2, 4, 8","Plug each in."],["Plot and connect with a smooth curve.",""],["Left side hugs y = 0 but never touches it.",""]],"Rising curve through (0, 1), (1, 2), (2, 4)","Its inverse, log₂ x, goes through (1, 0), (2, 1), (4, 2): swap the points."]
+];
+$('praclist').innerHTML=P.map(([c,r,q,s,a,k])=>`<article class="pq"><div class="top2"><span class="c" style="font-size:13px;color:var(--soft);font-weight:600">${c}</span><a class="chip" href="#r${r}">Recipe ${r}</a></div><div class="qq">${q}</div><details><summary>Show the steps</summary><ol>${s.map(([d,w])=>`<li>${d}${w?`<span class="why">${w}</span>`:''}</li>`).join('')}</ol><div class="ans">Answer: ${a}</div>${k?`<div class="chk"><b>Check:</b> ${k}</div>`:''}</details></article>`).join('');
 $('board').innerHTML=BOARD.map(([s,d])=>`<div class="row"><span class="see">${s}</span><span class="arr">→</span><span class="do">${d}</span></div>`).join('');
 $('cards').innerHTML=CH.map(c=>`<article class="ch"><span class="tag">${c.n}</span><h3>${c.t}</h3><ul>${c.h.map(([m,r,e])=>`<li><span class="m">${m}</span> ${r}${e?`<span class="ex">${e}</span>`:''}</li>`).join('')}</ul></article>`).join('');
 $('traps').innerHTML=TRAPS.map(([b,t])=>`<div class="trap"><b>${b}</b> ${t}</div>`).join('');
