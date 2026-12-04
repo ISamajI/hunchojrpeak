@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Get Ronnie Started</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly course syllabus with a professor's margin notes
+   IDEA a pre-flight checklist: ten minutes of boxes to tick before take-off
+   PICTURE the ten-minute flight plan, a long bar of steps that fills as Ronnie ticks them
+   COLOUR navy #0b1433 ground up top, signal yellow #f7e463 for progress, teal and blue support, red for warnings
+   TYPE Red Hat Display 800 + Red Hat Text, Red Hat Mono for commands
+   LAYOUT navy band with title and flight plan; then steps, each with its note in a right margin; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f24);--ink:light-dark(#0b1433,#e9ecf8);--mute:light-dark(#4a5373,#a4abc6);--line:light-dark(#dfe3f0,#232b4d);--card:light-dark(#f4f6fc,#121a38);--navy:#0b1433;--yel:#f7e463;--teal:#4fc1c6;--blue:light-dark(#3b4fd8,#8494ff);--red:#e8452c;--note:light-dark(#fff8c9,#2a2a14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);font-weight:600}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:14px}
+h3{font-size:21px;font-weight:800}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#fff}
+.hero p{color:#c9cff0;max-width:62ch;font-size:17px}
+.hero .who{color:var(--yel);font-weight:600;margin:0 0 10px}
+.dial{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:baseline;margin:28px 0 14px}
+.big{font:800 clamp(44px,7vw,76px)/1 "Red Hat Display",sans-serif;color:var(--yel)}
+.dial span{color:#c9cff0}
+.plan{display:flex;gap:4px;height:84px}
+.seg{flex:var(--m) 1 0;background:#1b2550;border-radius:6px;position:relative;overflow:hidden;color:#fff;text-decoration:none;padding:10px 10px;font-weight:600;font-size:13px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s}
+.seg b{font:800 15px "Red Hat Display",sans-serif}
+.seg.done{background:var(--yel);color:var(--navy)}
+.seg:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.legend{display:flex;justify-content:space-between;color:#8d95bd;font-size:13px;margin-top:8px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:20px 40px;padding:30px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.head{display:flex;gap:14px;align-items:flex-start}
+.tick{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font:800 18px "Red Hat Display",sans-serif;color:var(--mute)}
+.tick[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.tick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mins{color:var(--mute);font-size:14px;font-weight:600;margin-top:4px}
+.body{margin-left:58px;margin-top:12px}
+.body ol,.body ul{padding-left:20px;margin:10px 0}
+.body li{margin:6px 0}
+.cmd{position:relative;margin:12px 0}
+.cmd pre{margin:0;background:var(--navy);color:#e9ecf8;border-radius:10px;padding:14px 92px 14px 16px;font:500 14px/1.55 "Red Hat Mono",monospace;overflow-x:auto;white-space:pre}
+.cmd button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:var(--yel);color:var(--navy);font:600 14px "Red Hat Text",sans-serif;cursor:pointer}
+.cmd button:focus-visible{outline:3px solid var(--teal)}
+code{font:500 .92em "Red Hat Mono",monospace;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px 6px 4px 0;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.warn{border-left:4px solid var(--red);padding:6px 0 6px 12px;margin:12px 0}
+aside{background:var(--note);border-radius:12px;padding:16px 18px;font-size:15px;align-self:start}
+aside h4{margin:0 0 6px;font:800 15px "Red Hat Display",sans-serif}
+aside p{margin:0 0 8px}
+aside p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:18px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td kbd,kbd{font:500 13px "Red Hat Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.done-band{background:var(--navy);color:#fff}
+.done-band p{color:#c9cff0;max-width:62ch}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.body{margin-left:0}.plan{height:auto;flex-wrap:wrap}.seg{flex:1 1 30%;min-height:64px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.seg{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<p class="who">Project Get Ronnie Started on Claude</p>
+<h1>Ronnie, your Mac is ten minutes from being a web developer's machine</h1>
+<p>Click the links, paste the commands, tick the boxes. The professor's notes on the right explain what you just did. Read them later if you're in a hurry; they're the stuff people normally learn the hard way.</p>
+<div class="dial"><div class="big" id="pct">0%</div><span id="left">8 steps, about 11 minutes to go</span></div>
+<nav class="plan" id="plan" aria-label="Setup steps"></nav>
+<div class="legend"><span>Start</span><span>Ready to build</span></div>
+</div>
+</header>
+
+<div class="nav"><a href="#setup">Setup</a><a href="#first-project">First project</a><a href="#cheats">Cheat sheet</a><a href="#tips">Professor's tips</a><a href="#links">All links</a><a href="#week-one">Week one</a></div>
+
+<main class="band"><div class="wrap" id="setup">
+<h2>The setup</h2>
+<p class="foot">Your ticks are saved in this browser, so you can close the page and come back.</p>
+<div id="steps"></div>
+</div></main>
+
+<section class="band" style="background:var(--card)" id="first-project"><div class="wrap">
+<h2>Your first project in five minutes</h2>
+<div class="step" style="border:0;padding-top:0">
+<div>
+<p>In Terminal, make a home for all your code, create a GitHub repo, and open Claude inside it:</p>
+<div class="cmd"><pre>mkdir -p ~/code &amp;&amp; cd ~/code
+gh repo create my-first-site --private --clone
+cd my-first-site
+claude</pre><button type="button">Copy</button></div>
+<p>Then type these to Claude, one at a time:</p>
+<ol>
+<li><code>/init</code> - Claude writes a <code>CLAUDE.md</code> file describing the project.</li>
+<li><em>"Build me a one-page personal site with a hero, three project cards and a contact section. Plain HTML and CSS, no frameworks. Ask me 3 questions first."</em></li>
+<li><em>"Open it in Chrome so I can see it."</em></li>
+<li><em>"Looks good. Commit this and push it to GitHub."</em></li>
+</ol>
+<p>Want it live on the internet? Sign in at <a href="https://vercel.com/signup" target="_blank" rel="noopener">vercel.com</a> with GitHub, click <b>Add New → Project</b>, pick <code>my-first-site</code>, click <b>Deploy</b>. Every push after that updates the site automatically.</p>
+</div>
+<aside><h4>Professor's note: the loop</h4>
+<p>Every project is this loop: <b>ask → look → correct → commit</b>. Small asks, look at the result every time, commit when it works.</p>
+<p>A commit is a save point. If Claude breaks something later, you can always go back to the last one that worked. Commit often.</p></aside>
+</div>
+</div></section>
+
+<section class="band" id="cheats"><div class="wrap">
+<h2>Claude Code cheat sheet</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type this</th><th>What it does</th><th>When to use it</th></tr></thead>
+<tbody id="cheat"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" style="background:var(--card)" id="tips"><div class="wrap">
+<h2>Professor's tips: what the $5 million buys you</h2>
+<div class="grid" id="tipgrid"></div>
+</div></section>
+
+<section class="band" id="links"><div class="wrap">
+<h2>Every link in one place</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tool</th><th>What it's for</th><th>Get it</th></tr></thead>
+<tbody id="linktable"></tbody>
+</table></div>
+</div></section>
+
+<section class="band done-band" id="week-one"><div class="wrap">
+<h2>Week one: five projects that teach you everything</h2>
+<p>Do them in order. Each one adds one new skill. Write what you learned in Obsidian's <code>raw</code> folder the same day.</p>
+<div class="grid" id="projects" style="margin-top:20px"></div>
+<p class="foot" style="color:#8d95bd;margin-top:28px">Made by Henry for Ronnie, December 2026. Links checked against each tool's official site; if a button moves, the link still goes to the right download page.</p>
+</div></section>
+
+<script>
+{
+const steps=[
+{id:"accounts",t:"Make your accounts",short:"Accounts",m:2,body:`
+<p>Two accounts, both free to start. Use the same email for both.</p>
+<a class="btn" href="https://claude.ai/signup" target="_blank" rel="noopener">Sign up for Claude</a>
+<a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">Sign up for GitHub</a>
+<p>Then upgrade Claude to <b>Pro</b> or <b>Max</b> at <a href="https://claude.ai/upgrade" target="_blank" rel="noopener">claude.ai/upgrade</a>. Claude Code, the coding agent, needs a paid plan.</p>
+<p>On GitHub, turn on two-factor sign-in: <a href="https://github.com/settings/security" target="_blank" rel="noopener">Settings → Password and authentication</a>.</p>`,
+note:`<h4>Professor's note: what these are</h4><p><b>Claude</b> is the brain. <b>GitHub</b> is where your code lives online: a backup, a history of every change, and the thing websites deploy from.</p><p>Your GitHub username shows up on everything you build. Pick a professional one.</p>`},
+{id:"app",t:"Download the Claude app",short:"Claude app",m:1,body:`
+<a class="btn" href="https://claude.ai/download" target="_blank" rel="noopener">Download Claude for Mac</a>
+<ol><li>Open the downloaded <code>.dmg</code> and drag Claude into <b>Applications</b>.</li><li>Open it and sign in.</li><li>Right-click its Dock icon → <b>Options → Keep in Dock</b>.</li></ol>`,
+note:`<h4>Professor's note: chat vs. Code</h4><p>The app is for thinking: planning, questions, writing, screenshots. <b>Claude Code</b> (step 5) is the agent that edits files and runs commands on your Mac.</p><p>Rule of thumb: talk it out in the app, build it in Code.</p>`},
+{id:"brew",t:"Open Terminal and install Homebrew",short:"Homebrew",m:3,body:`
+<p>Press <kbd>⌘ Space</kbd>, type <b>Terminal</b>, press Return. Paste this and press Return:</p>
+<div class="cmd"><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre><button type="button">Copy</button></div>
+<p class="warn">It asks for your Mac password. <b>Nothing appears while you type</b>; that's normal. Type it and press Return. It may also install Apple's developer tools; click Install if a box pops up.</p>
+<p>When it finishes it prints <b>Next steps</b> with two commands. Copy and run those too, then run this to check:</p>
+<div class="cmd"><pre>brew --version</pre><button type="button">Copy</button></div>
+<p>Official page: <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></p>`,
+note:`<h4>Professor's note: the Terminal</h4><p>Terminal is just a text way of telling your Mac what to do. You'll mostly use it to start Claude Code, and then Claude types the commands for you.</p><p><b>Homebrew</b> is an app store for developer tools. One line installs anything, and <code>brew upgrade</code> updates everything at once.</p>`},
+{id:"tools",t:"Install the whole toolkit in one paste",short:"Toolkit",m:2,body:`
+<div class="cmd"><pre>brew install git gh node
+brew install --cask visual-studio-code obsidian google-chrome github rectangle</pre><button type="button">Copy</button></div>
+<p>That gives you Git, the GitHub CLI, Node.js, VS Code, Obsidian, Chrome, GitHub Desktop and Rectangle (window snapping). If one says "already installed", that's fine.</p>
+<p>Rather click than paste? Each one has a normal download in <a href="#links">All links</a>.</p>`,
+note:`<h4>Professor's note: the professional stack</h4><p><b>Git</b> tracks changes. <b>Node.js</b> runs modern web tools (React, Next.js, Vite). <b>VS Code</b> is where you read the code Claude writes. <b>Chrome</b> has the best developer tools: right-click any page → Inspect.</p><p>Rectangle: <kbd>⌃⌥←</kbd> and <kbd>⌃⌥→</kbd> put Claude on one half of the screen and your site on the other.</p>`},
+{id:"code",t:"Install Claude Code",short:"Claude Code",m:1,body:`
+<div class="cmd"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre><button type="button">Copy</button></div>
+<p>It shows no progress while it downloads; give it a minute. Then <b>open a new Terminal window</b> (<kbd>⌘ N</kbd>) and check it:</p>
+<div class="cmd"><pre>claude --version</pre><button type="button">Copy</button></div>
+<p>Run <code>claude</code> once. It opens your browser to sign in with your Claude account. Docs: <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>.</p>`,
+note:`<h4>Professor's note: why a new window</h4><p>A Terminal window reads its settings when it opens. New tools only show up in windows opened after the install. If anything says "command not found" right after installing, open a new window first.</p><p>This installer updates Claude Code by itself, so you never have to.</p>`},
+{id:"github",t:"Sign in to GitHub from your Mac",short:"GitHub login",m:1,body:`
+<div class="cmd"><pre>gh auth login</pre><button type="button">Copy</button></div>
+<p>Use the arrow keys and Return to choose: <b>GitHub.com → HTTPS → Yes → Login with a web browser</b>. Copy the 8-character code it shows, press Return, paste the code in the browser.</p>
+<p>Then tell Git who you are (put your real name and your GitHub email in the quotes):</p>
+<div class="cmd"><pre>gh auth setup-git
+git config --global user.name "Ronnie"
+git config --global user.email "you@example.com"</pre><button type="button">Copy</button></div>`,
+note:`<h4>Professor's note: never paste passwords</h4><p>This browser sign-in means you never store a GitHub password or token in a file. Claude Code uses the same login to push code and open pull requests for you.</p><p>Never paste a password or API key into a chat with any AI. If a tool needs a key, put it in a <code>.env</code> file and ask Claude to keep it out of Git.</p>`},
+{id:"obsidian",t:"Set up your Obsidian brain",short:"Obsidian",m:1,body:`
+<p>Open <b>Obsidian</b> (installed in step 4, or <a href="https://obsidian.md/download" target="_blank" rel="noopener">download it here</a>). Click <b>Create new vault</b>, name it <b>Ronnie Brain</b>, save it in <b>Documents</b>.</p>
+<p>Make three folders, the same system Henry uses:</p>
+<ul><li><b>raw</b> - daily notes, one per day, messy is fine</li><li><b>wiki</b> - cleaned-up reference notes, one idea each</li><li><b>outputs</b> - finished things: sites, guides, videos</li></ul>
+<p>Link notes by typing <code>[[</code> and a note's name. Turn on <b>Settings → Core plugins → Daily notes</b> and set its folder to <code>raw</code>.</p>`,
+note:`<h4>Professor's note: your second brain</h4><p>Obsidian notes are plain text files in a folder, so Claude Code can read and write them. Try: <code>cd ~/Documents/"Ronnie Brain" &amp;&amp; claude</code>, then <em>"Turn today's raw note into a wiki note."</em></p><p>Keep notes atomic: one idea per note, linked to others. In a year it becomes a map of everything you know.</p>`},
+{id:"agents",t:"Plug in the agents",short:"Agents",m:1,body:`
+<ol>
+<li>In the Claude app: <b>Settings → Connectors</b>. Connect <b>GitHub</b> and <b>Google Drive</b> so Claude can read your repos and docs.</li>
+<li>In Claude Code, type <code>/plugin</code> to browse plugins (ready-made skills and agents) and install what fits your work.</li>
+<li>Henry runs a team of agents (planner, builder, reviewer). Ask him for his plugin pack and he'll add it with you.</li>
+<li>Try Claude Code in the browser too: <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a> runs on your GitHub repos from any computer or your phone.</li>
+</ol>`,
+note:`<h4>Professor's note: agents, skills, connectors</h4><p>A <b>connector</b> gives Claude access to an app. A <b>skill</b> is a saved recipe for a task. An <b>agent</b> (subagent) is a specialist Claude hands work to.</p><p>Start with plain Claude Code for a week. Add agents when you notice yourself typing the same instructions twice.</p>`}
+];
+const cheats=[
+["claude","Starts Claude Code in the current folder","Always cd into your project first"],
+["claude -c","Continues your last conversation","Picking up where you left off"],
+["/init","Writes CLAUDE.md, Claude's notes about the project","First time in any project"],
+["Shift+Tab","Cycles modes: normal, auto-accept edits, plan","Plan mode before any big change"],
+["Esc","Stops Claude mid-task","It's heading the wrong way"],
+["Esc Esc","Rewinds to an earlier message","Undo a bad turn and try again"],
+["@filename","Points Claude at a specific file","\"Fix the button in @index.html\""],
+["/clear","Starts a fresh conversation","Every new task"],
+["/compact","Shrinks a long conversation","Long sessions that slow down"],
+["/model","Switches the model","Hard problems vs. quick edits"],
+["/plugin","Browse and install plugins","Adding skills and agents"],
+["Drag a screenshot in","Claude sees the image","\"Make it look like this\""],
+["!command","Runs a shell command yourself","Quick git status or ls"]
+];
+const tips=[
+["Ask for a plan first","Start big jobs with \"Make a plan, don't write code yet.\" Read it, fix it, then say \"go\". Ten seconds of reading saves an hour of undoing."],
+["Context beats cleverness","Say who it's for, what it should feel like, and what done looks like. \"A site for my barber shop, dark and gold, bookings button on top\" beats \"make a website\"."],
+["Show, don't describe","Drag in a screenshot of a site you like, or paste the exact error message. Claude reads images and errors better than your summary of them."],
+["One task per conversation","Use /clear between tasks. Long mixed conversations make Claude slower and sloppier."],
+["Make Claude check its work","End asks with \"then open it in Chrome and check it on a phone size\" or \"run the tests\". Agents that can verify, do better work."],
+["CLAUDE.md is your memory","Put your rules in it: \"Use Tailwind. Mobile first. Always commit after a feature works.\" Claude reads it at the start of every session."],
+["Read the diff","Before you commit, skim what changed in VS Code's Source Control tab. You learn the code faster than any course, and you catch mistakes."],
+["Stuck? Ask why","\"Explain this file like I'm new to it\" and \"why did that break?\" are the fastest teacher you'll ever have. Ask follow-ups."],
+["Branches are free","\"Make a new branch for this\" before experiments. If it goes badly, switch back and nothing is lost."],
+["Keep secrets out","API keys go in .env, never in chat or GitHub. Ask Claude to add .env to .gitignore in every project."]
+];
+const links=[
+["Claude (web)","Chat, projects, account","https://claude.ai","claude.ai"],
+["Claude for Mac","Desktop app","https://claude.ai/download","claude.ai/download"],
+["Claude Code docs","The coding agent","https://code.claude.com/docs/en/quickstart","code.claude.com"],
+["Claude Code on the web","Agent in the browser","https://claude.ai/code","claude.ai/code"],
+["Anthropic Academy","Free official courses","https://anthropic.skilljar.com","anthropic.skilljar.com"],
+["GitHub","Code hosting","https://github.com/signup","github.com"],
+["GitHub Desktop","Git with buttons","https://desktop.github.com","desktop.github.com"],
+["GitHub CLI","gh command","https://cli.github.com","cli.github.com"],
+["Homebrew","Mac package manager","https://brew.sh","brew.sh"],
+["VS Code","Code editor","https://code.visualstudio.com/download","code.visualstudio.com"],
+["Node.js","Runs web tooling","https://nodejs.org","nodejs.org"],
+["Obsidian","Notes and second brain","https://obsidian.md/download","obsidian.md"],
+["Google Chrome","Browser with dev tools","https://www.google.com/chrome/","google.com/chrome"],
+["Rectangle","Window snapping","https://rectangleapp.com","rectangleapp.com"],
+["Vercel","Put sites online","https://vercel.com/signup","vercel.com"],
+["MDN Web Docs","HTML, CSS, JS reference","https://developer.mozilla.org","developer.mozilla.org"]
+];
+const projects=[
+["1. Personal site","HTML and CSS, commit and push, deploy on Vercel."],
+["2. Make it responsive","Phone layouts, Chrome's device toolbar, plan mode."],
+["3. A small app","A to-do or budget tracker with JavaScript. Learn to read errors."],
+["4. Next.js site","\"Create a Next.js app with Tailwind.\" Pages, components, npm."],
+["5. A real client","A one-page site for a local business you know. Ship it, get feedback, iterate."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let done={};
+try{done=JSON.parse(localStorage.getItem("ronnie-setup")||"{}")}catch(e){done={}}
+const save=()=>{try{localStorage.setItem("ronnie-setup",JSON.stringify(done))}catch(e){}};
+const stepsEl=document.getElementById("steps");
+stepsEl.innerHTML=steps.map((s,i)=>`<section class="step" id="${s.id}"><div><div class="head"><button type="button" class="tick" data-id="${s.id}" aria-pressed="false" aria-label="Mark step ${i+1} done">${i+1}</button><div><h3>${s.t}</h3><div class="mins">About ${s.m} min</div></div></div><div class="body">${s.body}</div></div><aside>${s.note}</aside></section>`).join("");
+const plan=document.getElementById("plan");
+plan.innerHTML=steps.map((s,i)=>`<a class="seg" href="#${s.id}" style="--m:${s.m}" data-id="${s.id}"><b>${i+1}</b>${s.short}</a>`).join("");
+const total=steps.reduce((a,s)=>a+s.m,0);
+const render=()=>{
+let left=0,n=0;
+for(const s of steps){const d=!!done[s.id];if(d)n++;else left+=s.m;
+document.querySelector(`.tick[data-id="${s.id}"]`).setAttribute("aria-pressed",d);
+document.querySelector(`.tick[data-id="${s.id}"]`).textContent=d?"✓":steps.indexOf(s)+1;
+document.querySelector(`.seg[data-id="${s.id}"]`).classList.toggle("done",d)}
+document.getElementById("pct").textContent=Math.round((total-left)/total*100)+"%";
+const r=steps.length-n;
+document.getElementById("left").textContent=r?`${r} step${r>1?"s":""}, about ${left} minute${left>1?"s":""} to go`:"All set, Ronnie. Go build something.";
+};
+stepsEl.addEventListener("click",e=>{const b=e.target.closest(".tick");if(!b)return;done[b.dataset.id]=!done[b.dataset.id];save();render()});
+document.addEventListener("click",async e=>{const b=e.target.closest(".cmd button");if(!b)return;const txt=b.parentElement.querySelector("pre").textContent;try{await navigator.clipboard.writeText(txt);b.textContent="Copied"}catch(err){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector("pre"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Press ⌘C"}setTimeout(()=>b.textContent="Copy",1800)});
+document.getElementById("cheat").innerHTML=cheats.map(c=>`<tr><td data-l="Type"><code>${esc(c[0])}</code></td><td data-l="Does">${esc(c[1])}</td><td data-l="Use when">${esc(c[2])}</td></tr>`).join("");
+document.getElementById("tipgrid").innerHTML=tips.map(t=>`<div class="card"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("");
+document.getElementById("linktable").innerHTML=links.map(l=>`<tr><td data-l="Tool"><b>${esc(l[0])}</b></td><td data-l="For">${esc(l[1])}</td><td data-l="Get it"><a href="${l[2]}" target="_blank" rel="noopener">${esc(l[3])}</a></td></tr>`).join("");
+document.getElementById("projects").innerHTML=projects.map(p=>`<div class="card" style="background:#1b2550;color:#fff"><h3>${esc(p[0])}</h3><p style="color:#c9cff0">${esc(p[1])}</p></div>`).join("");
+render();
+}
+</script>
+</body>
+</html>
