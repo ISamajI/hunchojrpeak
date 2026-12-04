@@ -53,6 +53,7 @@ h3{font-size:21px;font-weight:800}
 .body li{margin:6px 0}
 .cmd{position:relative;margin:12px 0}
 .cmd pre{margin:0;background:var(--navy);color:#e9ecf8;border-radius:10px;padding:14px 92px 14px 16px;font:500 14px/1.55 "Red Hat Mono",monospace;overflow-x:auto;white-space:pre}
+.cmd pre.prose{white-space:pre-wrap;font-size:14px}
 .cmd button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:var(--yel);color:var(--navy);font:600 14px "Red Hat Text",sans-serif;cursor:pointer}
 .cmd button:focus-visible{outline:3px solid var(--teal)}
 code{font:500 .92em "Red Hat Mono",monospace;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
@@ -84,8 +85,8 @@ td kbd,kbd{font:500 13px "Red Hat Mono",monospace;background:var(--card);border:
 <header class="band hero">
 <div class="wrap">
 <p class="who">Project Get Ronnie Started on Claude</p>
-<h1>Ronnie, your Mac is ten minutes from being a web developer's machine</h1>
-<p>Click the links, paste the commands, tick the boxes. The professor's notes on the right explain what you just did. Read them later if you're in a hurry; they're the stuff people normally learn the hard way.</p>
+<h1>Ronnie, your Mac is twelve minutes from being a web developer's machine</h1>
+<p>Click the links, paste the commands, tick the boxes. The professor's note beside each step explains what you just did. Read them later if you're in a hurry; they're the stuff people normally learn the hard way.</p>
 <div class="dial"><div class="big" id="pct">0%</div><span id="left">8 steps, about 11 minutes to go</span></div>
 <nav class="plan" id="plan" aria-label="Setup steps"></nav>
 <div class="legend"><span>Start</span><span>Ready to build</span></div>
@@ -109,11 +110,12 @@ td kbd,kbd{font:500 13px "Red Hat Mono",monospace;background:var(--card);border:
 gh repo create my-first-site --private --clone
 cd my-first-site
 claude</pre><button type="button">Copy</button></div>
-<p>Then type these to Claude, one at a time:</p>
+<p>Paste this starter prompt to Claude. It sets up the base project Henry built for you: the files, a <code>CLAUDE.md</code> with house rules, and a first page.</p>
+<div class="cmd"><pre class="prose">Set up this folder as my starter web project. Create index.html, styles.css, script.js, a README.md, a .gitignore that ignores .env and .DS_Store, and a CLAUDE.md with these rules: plain HTML, CSS and JavaScript with no frameworks; mobile first; I'm new to coding, so explain every change in plain English; commit after each feature works; never commit passwords or API keys. Make the page a personal site with a hero, three project cards and a contact section. Then open it in Chrome.</pre><button type="button">Copy</button></div>
+<p>After that, keep going one ask at a time:</p>
 <ol>
-<li><code>/init</code> - Claude writes a <code>CLAUDE.md</code> file describing the project.</li>
-<li><em>"Build me a one-page personal site with a hero, three project cards and a contact section. Plain HTML and CSS, no frameworks. Ask me 3 questions first."</em></li>
-<li><em>"Open it in Chrome so I can see it."</em></li>
+<li><em>"Change the colours to black and gold and put my name in the hero. Ask me 3 questions first."</em></li>
+<li><em>"Check it at phone size and fix anything that looks off."</em></li>
 <li><em>"Looks good. Commit this and push it to GitHub."</em></li>
 </ol>
 <p>Want it live on the internet? Sign in at <a href="https://vercel.com/signup" target="_blank" rel="noopener">vercel.com</a> with GitHub, click <b>Add New → Project</b>, pick <code>my-first-site</code>, click <b>Deploy</b>. Every push after that updates the site automatically.</p>
@@ -164,12 +166,12 @@ const steps=[
 note:`<h4>Professor's note: what these are</h4><p><b>Claude</b> is the brain. <b>GitHub</b> is where your code lives online: a backup, a history of every change, and the thing websites deploy from.</p><p>Your GitHub username shows up on everything you build. Pick a professional one.</p>`},
 {id:"app",t:"Download the Claude app",short:"Claude app",m:1,body:`
 <a class="btn" href="https://claude.ai/download" target="_blank" rel="noopener">Download Claude for Mac</a>
-<ol><li>Open the downloaded <code>.dmg</code> and drag Claude into <b>Applications</b>.</li><li>Open it and sign in.</li><li>Right-click its Dock icon → <b>Options → Keep in Dock</b>.</li></ol>`,
+<ol><li>Open the downloaded <code>.dmg</code> and drag Claude into <b>Applications</b>.</li><li>Open it. If your Mac asks <b>"Are you sure you want to open it?"</b>, click <b>Open</b>; that's normal the first time you open any downloaded app.</li><li>Sign in.</li><li>Right-click its Dock icon → <b>Options → Keep in Dock</b>.</li></ol>`,
 note:`<h4>Professor's note: chat vs. Code</h4><p>The app is for thinking: planning, questions, writing, screenshots. <b>Claude Code</b> (step 5) is the agent that edits files and runs commands on your Mac.</p><p>Rule of thumb: talk it out in the app, build it in Code.</p>`},
 {id:"brew",t:"Open Terminal and install Homebrew",short:"Homebrew",m:3,body:`
 <p>Press <kbd>⌘ Space</kbd>, type <b>Terminal</b>, press Return. Paste this and press Return:</p>
 <div class="cmd"><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre><button type="button">Copy</button></div>
-<p class="warn">It asks for your Mac password. <b>Nothing appears while you type</b>; that's normal. Type it and press Return. It may also install Apple's developer tools; click Install if a box pops up.</p>
+<p class="warn">It asks for your Mac password (your Mac account must be an admin, which it is on a personal MacBook). <b>Nothing appears while you type</b>; that's normal. Type it and press Return. It may also install Apple's developer tools; click Install if a box pops up.</p>
 <p>When it finishes it prints <b>Next steps</b> with two commands. Copy and run those too, then run this to check:</p>
 <div class="cmd"><pre>brew --version</pre><button type="button">Copy</button></div>
 <p>Official page: <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></p>`,
@@ -184,7 +186,7 @@ note:`<h4>Professor's note: the professional stack</h4><p><b>Git</b> tracks chan
 <div class="cmd"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre><button type="button">Copy</button></div>
 <p>It shows no progress while it downloads; give it a minute. Then <b>open a new Terminal window</b> (<kbd>⌘ N</kbd>) and check it:</p>
 <div class="cmd"><pre>claude --version</pre><button type="button">Copy</button></div>
-<p>Run <code>claude</code> once. It opens your browser to sign in with your Claude account. Docs: <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>.</p>`,
+<p>Run <code>claude</code> once. Pick a colour theme, then choose <b>Claude account with subscription</b>; your browser opens to sign in. Back in Terminal, say yes to trusting the folder. Docs: <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>.</p>`,
 note:`<h4>Professor's note: why a new window</h4><p>A Terminal window reads its settings when it opens. New tools only show up in windows opened after the install. If anything says "command not found" right after installing, open a new window first.</p><p>This installer updates Claude Code by itself, so you never have to.</p>`},
 {id:"github",t:"Sign in to GitHub from your Mac",short:"GitHub login",m:1,body:`
 <div class="cmd"><pre>gh auth login</pre><button type="button">Copy</button></div>
@@ -198,7 +200,7 @@ note:`<h4>Professor's note: never paste passwords</h4><p>This browser sign-in me
 <p>Open <b>Obsidian</b> (installed in step 4, or <a href="https://obsidian.md/download" target="_blank" rel="noopener">download it here</a>). Click <b>Create new vault</b>, name it <b>Ronnie Brain</b>, save it in <b>Documents</b>.</p>
 <p>Make three folders, the same system Henry uses:</p>
 <ul><li><b>raw</b> - daily notes, one per day, messy is fine</li><li><b>wiki</b> - cleaned-up reference notes, one idea each</li><li><b>outputs</b> - finished things: sites, guides, videos</li></ul>
-<p>Link notes by typing <code>[[</code> and a note's name. Turn on <b>Settings → Core plugins → Daily notes</b> and set its folder to <code>raw</code>.</p>`,
+<p>Link notes by typing <code>[[</code> and a note's name. Open <b>Settings → Core plugins</b>, check <b>Daily notes</b> is on, click its gear icon and set <b>New file location</b> to <code>raw</code>.</p>`,
 note:`<h4>Professor's note: your second brain</h4><p>Obsidian notes are plain text files in a folder, so Claude Code can read and write them. Try: <code>cd ~/Documents/"Ronnie Brain" &amp;&amp; claude</code>, then <em>"Turn today's raw note into a wiki note."</em></p><p>Keep notes atomic: one idea per note, linked to others. In a year it becomes a map of everything you know.</p>`},
 {id:"agents",t:"Plug in the agents",short:"Agents",m:1,body:`
 <ol>
@@ -241,7 +243,7 @@ const links=[
 ["Claude for Mac","Desktop app","https://claude.ai/download","claude.ai/download"],
 ["Claude Code docs","The coding agent","https://code.claude.com/docs/en/quickstart","code.claude.com"],
 ["Claude Code on the web","Agent in the browser","https://claude.ai/code","claude.ai/code"],
-["Anthropic Academy","Free official courses","https://anthropic.skilljar.com","anthropic.skilljar.com"],
+["Claude Academy","Free official courses","https://academy.claude.com","academy.claude.com"],
 ["GitHub","Code hosting","https://github.com/signup","github.com"],
 ["GitHub Desktop","Git with buttons","https://desktop.github.com","desktop.github.com"],
 ["GitHub CLI","gh command","https://cli.github.com","cli.github.com"],

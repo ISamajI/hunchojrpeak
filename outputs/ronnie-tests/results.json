@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "name": "Every link is HTTPS and goes to the official site",
+  "pass": true,
+  "detail": "24 links, 0 off-list "
+ },
+ {
+  "n": 2,
+  "name": "No outside scripts, trackers, iframes or direct file downloads",
+  "pass": true,
+  "detail": "0 found; only Google Fonts CSS loads from outside"
+ },
+ {
+  "n": 3,
+  "name": "No phone numbers, personal emails or keys in the page",
+  "pass": true,
+  "detail": "clean (placeholder you@example.com only)"
+ },
+ {
+  "n": 4,
+  "name": "Guide loads with zero script errors",
+  "pass": true,
+  "detail": "0 errors; 0 blocked requests (fonts in this sandbox only)"
+ },
+ {
+  "n": 5,
+  "name": "No sideways scrolling on phone, tablet or laptop",
+  "pass": true,
+  "detail": "320, 390, 768, 1280px all fit"
+ },
+ {
+  "n": 6,
+  "name": "All 8 ticks reach 100% and survive a reload",
+  "pass": true,
+  "detail": "100%, \"All set, Ronnie. Go build something.\", after reload 100%"
+ },
+ {
+  "n": 7,
+  "name": "Every Copy button copies the exact command",
+  "pass": true,
+  "detail": "9 of 9 copy exactly"
+ },
+ {
+  "n": 8,
+  "name": "Readable in light and dark mode",
+  "pass": true,
+  "detail": "light: rgb(11, 20, 51) on rgb(255, 255, 255); dark: rgb(233, 236, 248) on rgb(10, 15, 36)"
+ },
+ {
+  "n": 9,
+  "name": "Buttons labelled, links open safely in a new tab, tap targets big enough",
+  "pass": true,
+  "detail": "all pass"
+ },
+ {
+  "n": 10,
+  "name": "Base project works: loads, phone menu, contact form, no overflow",
+  "pass": true,
+  "detail": "errors 0, width 390px, menu true, form \"Thanks, Ronnie! I'll get back to you soon.\", year 2026"
+ }
+]
