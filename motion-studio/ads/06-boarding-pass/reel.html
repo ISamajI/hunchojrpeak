@@ -89,7 +89,6 @@ svg{display:block}
 #pane{position:absolute;left:26px;top:26px;width:698px;height:828px;border-radius:44%/36%;overflow:hidden;background:#8e959c}
 .slide{position:absolute;inset:0;transform-origin:50% 50%}
 .slide img{position:absolute;display:block}
-.slide svg{position:absolute;left:0;top:0;width:698px;height:828px}
 #shade{position:absolute;left:0;top:0;width:698px;height:828px;background:repeating-linear-gradient(180deg,#f1ece0 0 46px,#e2dccd 46px 50px);}
 #shade::after{content:'';position:absolute;left:309px;bottom:22px;width:80px;height:16px;border-radius:8px;background:#b9b09b}
 #pill{position:absolute;left:50%;top:850px;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-family:'Space Grotesk';font-weight:700;font-size:28px;letter-spacing:6px;padding:12px 30px;border-radius:40px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -266,16 +265,7 @@ svg{display:block}
   <div id="win"><div id="pane">
     <div class="slide" id="sl0"><img src="../kit/photos/zucchini-chips.jpg" style="width:880px;height:1173px;left:-109px;top:-231px"></div>
     <div class="slide" id="sl1"><img src="../kit/photos/chicken.jpg" style="width:980px;height:1307px;left:-141px;top:-239px"></div>
-    <div class="slide" id="sl2"><svg viewBox="0 0 698 828"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3c8cd"/><stop offset=".5" stop-color="#9aa1a8"/><stop offset="1" stop-color="#b4bac0"/></linearGradient>
-<radialGradient id="sauce"><stop offset="0" stop-color="#f6d77a"/><stop offset="1" stop-color="#e9b94d"/></radialGradient></defs>
-<rect width="698" height="828" fill="url(#steel)"/>
-<ellipse cx="356" cy="434" rx="318" ry="376" fill="#000" opacity=".14"/>
-<ellipse cx="349" cy="420" rx="318" ry="376" fill="#fbfaf6"/><ellipse cx="349" cy="420" rx="250" ry="300" fill="#f3f1ea"/>
-<g id="pastaG"></g>
-<g id="shrimpG"></g>
-<g fill="#ffd84a" stroke="#e6b92e" stroke-width="4"><path d="M150 610 A70 70 0 0 1 270 650 Z"/><path d="M500 210 A70 70 0 0 1 560 330 Z"/></g>
-<g fill="#fff6c0"><path d="M168 612 A52 52 0 0 1 254 642 Z"/><path d="M508 228 A52 52 0 0 1 550 316 Z"/></g>
-<g id="herbG" fill="#4f8a2b"></g><g id="spiceG" fill="#d0422a"></g></svg></div>
+    <div class="slide" id="sl2"><img src="../kit/photos/garides-lemonates.jpg" style="width:1000px;height:1319px;left:-141px;top:-140px"></div>
     <div class="slide" id="sl3"><img src="../kit/photos/salmon-shrimp.jpg" style="width:880px;height:1173px;left:-170px;top:-172px"></div>
     <div id="shade"></div>
   </div><div id="pill">01 / 04</div></div>
@@ -345,18 +335,6 @@ const cells=[];
  h='';for(let j=0;j<3;j++)h+='<div class="cell"><span></span></div>';$('#priceF').innerHTML=h;
  $('#nameF').querySelectorAll('span').forEach((el,j)=>cells.push({el,j,T:PAD.map(n=>n[j]),seed:Math.floor(R()*1000),off:j*0.45}));
  $('#priceF').querySelectorAll('span').forEach((el,j)=>cells.push({el,j,T:PRICES.map(n=>n[j]),seed:Math.floor(R()*1000),off:5+j*1.5,price:true}));
- // illustrated Garides Lemonates plate (seeded)
- const r=mulberry(21);let p='';
- for(let k=0;k<160;k++){const a=r()*6.283,rad=Math.sqrt(r())*200,cx=349+Math.cos(a)*rad*0.95,cy=430+Math.sin(a)*rad*1.1;const L=60+r()*90,ang=r()*360;
-   p+=`<path d="M${-L/2} 0 C${-L/4} -18 ${L/4} 18 ${L/2} 0" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${ang.toFixed(0)})" stroke="${['#f3d27a','#eec562','#f7dd8f'][k%3]}" stroke-width="11" fill="none" stroke-linecap="round"/>`}
- $('#pastaG').innerHTML=p;
- const SH=[[250,320,-20],[440,290,40],[300,480,10],[470,460,-60],[370,600,80],[220,450,140],[360,370,200]];let s='';
- SH.forEach(([x,y,a])=>{s+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(1.25)"><path d="M-46 -6 A46 46 0 1 1 30 34" stroke="#f08a5d" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-46 -6 A46 46 0 1 1 30 34" stroke="#ffb38a" stroke-width="10" fill="none" stroke-linecap="round" transform="translate(-3 -4)"/>`+
-   [0,1,2,3].map(q=>{const t=-200+q*60,rr=46;const xx=Math.cos(t*Math.PI/180)*rr,yy=Math.sin(t*Math.PI/180)*rr;return `<line x1="${(xx*0.62).toFixed(1)}" y1="${(yy*0.62).toFixed(1)}" x2="${(xx*1.36).toFixed(1)}" y2="${(yy*1.36).toFixed(1)}" stroke="#d9663a" stroke-width="4"/>`}).join('')+
-   `<path d="M30 34 l26 10 l-10 -26 z" fill="#e2552c"/></g>`});
- $('#shrimpG').innerHTML=s;
- let hb='';for(let k=0;k<60;k++){const a=r()*6.283,rad=r()*230;hb+=`<circle cx="${(349+Math.cos(a)*rad).toFixed(1)}" cy="${(430+Math.sin(a)*rad*1.15).toFixed(1)}" r="${(3+r()*5).toFixed(1)}"/>`}$('#herbG').innerHTML=hb;
- let sp='';for(let k=0;k<50;k++){const a=r()*6.283,rad=270+r()*30;sp+=`<circle cx="${(349+Math.cos(a)*rad*0.95).toFixed(1)}" cy="${(420+Math.sin(a)*rad*1.17).toFixed(1)}" r="${(1.5+r()*3).toFixed(1)}"/>`}$('#spiceG').innerHTML=sp;
 })();
 function curDish(f){let d=-1;for(let i=0;i<4;i++)if(f>=DS[i])d=i;return d}
 function flaps(f){

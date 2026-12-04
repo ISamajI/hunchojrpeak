@@ -260,8 +260,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 <div id="p3" class="scene plate">
   <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
   <div class="frame"><div class="ph">
-    <svg id="garidesArt" width="900" height="1000" viewBox="0 0 900 1000"></svg>
-    <div class="pill caps">Illustration</div>
+    <img src="../kit/photos/garides-lemonates.jpg" style="object-position:50% 44%;transform-origin:50% 44%" data-z="1.38" data-p="0.07">
   </div></div>
   <div class="ptext">
     <div class="topline"><span class="caps num">No. 03 <em>/ 04</em></span><span class="price">$30</span></div>
@@ -350,43 +349,6 @@ const juice=[];(function(){const g=document.getElementById('juice');for(let i=0;
 // greek key strips
 document.querySelectorAll('.key').forEach(p=>{let d='M0 40 ';for(let x=0;x<900;x+=44){d+=`L${x+4} 40 L${x+4} 4 L${x+40} 4 L${x+40} 32 L${x+16} 32 L${x+16} 16 L${x+28} 16 L${x+28} 24 `;d+=`M${x+40} 40 `}p.setAttribute('d',d.replace(/M(\d+) 40 $/,''));});
 
-// ---------- Garides Lemonates illustrated plate ----------
-(function(){const S=document.getElementById('garidesArt'),r=mulberry32(4242);
-  el('rect',{x:0,y:0,width:900,height:1000,fill:'#1b56a6'},S);
-  // fine Greek-key inner border
-  const kd=[];for(let x=40;x<860;x+=40){kd.push(`M${x} 44 L${x} 30 L${x+32} 30 L${x+32} 52 L${x+12} 52 L${x+12} 40 L${x+22} 40`)}
-  el('path',{d:kd.join(' '),stroke:'#f7f3ea','stroke-width':3,fill:'none',opacity:.55},S);
-  el('path',{d:kd.join(' '),stroke:'#f7f3ea','stroke-width':3,fill:'none',opacity:.55,transform:'translate(0 918)'},S);
-  const C=el('g',{transform:'translate(450 500)'},S);
-  el('circle',{r:392,fill:'#0b2147',opacity:.35,transform:'translate(0 18)'},C);
-  el('circle',{r:390,fill:'#fbfaf6'},C);
-  el('circle',{r:300,fill:'#f1eee6'},C);
-  el('circle',{r:296,fill:'#fbfaf6'},C);
-  el('ellipse',{rx:250,ry:236,fill:'#f6e3a2',opacity:.75},C);   // sauce
-  for(let k=0;k<26;k++){const a=r()*6.28,d=r()*220;el('ellipse',{cx:Math.cos(a)*d,cy:Math.sin(a)*d,rx:8+r()*14,ry:5+r()*8,fill:'#e7b93a',opacity:.45},C)} // oil beads
-  // pasta nest
-  for(let k=0;k<70;k++){const a=r()*6.28,d=r()*170,x0=Math.cos(a)*d,y0=Math.sin(a)*d,a2=a+1.2+r()*2,d2=r()*190;
-    const x1=Math.cos(a2)*d2,y1=Math.sin(a2)*d2,cx=(x0+x1)/2+(r()-.5)*220,cy=(y0+y1)/2+(r()-.5)*220,dd=`M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
-    el('path',{d:dd,stroke:'#d9b45c','stroke-width':11,fill:'none','stroke-linecap':'round'},C);
-    el('path',{d:dd,stroke:'#f6dc96','stroke-width':7,fill:'none','stroke-linecap':'round'},C)}
-  // lemon wheels
-  [[-205,-150,62],[200,175,54]].forEach(([x,y,R])=>{const g=el('g',{transform:`translate(${x} ${y})`},C);
-    el('circle',{r:R,fill:'#efbd12'},g);el('circle',{r:R-5,fill:'#ffd84a'},g);el('circle',{r:R-10,fill:'#fff6d6'},g);
-    const sg=el('g',{},g);buildSegs(sg,4,R-14,8,false)});
-  // shrimp
-  for(let k=0;k<6;k++){const a=k/6*6.28+.3,d=k%2?95:150;const g=el('g',{class:'shrimpG'},C);
-    const gi=el('g',{transform:`translate(${(Math.cos(a)*d).toFixed(1)} ${(Math.sin(a)*d).toFixed(1)}) rotate(${(a*57.3+90).toFixed(1)})`},g);
-    const body='M-46 -6 A48 48 0 1 1 22 40';
-    el('path',{d:body,stroke:'#c9502c','stroke-width':40,fill:'none','stroke-linecap':'round'},gi);
-    el('path',{d:body,stroke:'#f2875a','stroke-width':33,fill:'none','stroke-linecap':'round'},gi);
-    el('path',{d:body,stroke:'#ffd2b8','stroke-width':33,fill:'none','stroke-dasharray':'3 15',opacity:.55},gi);
-    el('path',{d:'M-48 -10 A44 44 0 0 1 -20 -46',stroke:'#ffe2cf','stroke-width':7,fill:'none','stroke-linecap':'round',opacity:.8},gi);
-    el('path',{d:'M18 36 L 2 74 L 26 60 L 44 76 L 36 38 Z',fill:'#e2603a'},gi)}
-  // garlic slivers + parsley
-  for(let k=0;k<14;k++){const a=r()*6.28,d=40+r()*200;el('ellipse',{cx:Math.cos(a)*d,cy:Math.sin(a)*d,rx:9,ry:6,fill:'#fffaf0',stroke:'#e6d6b8','stroke-width':2,transform:`rotate(${r()*180} ${Math.cos(a)*d} ${Math.sin(a)*d})`},C)}
-  for(let k=0;k<60;k++){const a=r()*6.28,d=r()*250;el('circle',{cx:Math.cos(a)*d,cy:Math.sin(a)*d,r:3+r()*5,fill:k%3?'#4f8a2a':'#7fae3a'},C)}
-  el('ellipse',{cx:-160,cy:-250,rx:120,ry:26,fill:'#fff',opacity:.6,transform:'rotate(-35 -160 -250)'},C);
-})();
 // ---------- helpers ----------
 function prepDraw(sel){document.querySelectorAll(sel).forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=`${L} ${L}`;p.style.strokeDashoffset=L;p._L=L})}
 prepDraw('#cloveLines .draw');prepDraw('#roots .draw');prepDraw('#stream');prepDraw('#ribbon');prepDraw('#streamHi');prepDraw('#ribbonHi');prepDraw('#swash');prepDraw('.key');
@@ -487,7 +449,7 @@ document.querySelectorAll('.gframe rect').forEach(r=>{const Lr=2*(932+1032);r.st
   const dir=i%2?'inset(100% 0% 0% 0%)':'inset(0% 100% 0% 0%)';
   tl.fromTo(id+' .frame',{clipPath:dir,y:40},{clipPath:'inset(0% 0% 0% 0%)',y:0,duration:F(14),ease:'expo.inOut'},F(b-2));
   const img=document.querySelector(id+' img');
-  if(img){const z=+img.dataset.z;tl.fromTo(img,{scale:z+0.12},{scale:z,duration:F(52),ease:'power2.out'},F(b-2));}
+  if(img){const z=+img.dataset.z,pz=+(img.dataset.p||0.12);tl.fromTo(img,{scale:z+pz},{scale:z,duration:F(52),ease:'power2.out'},F(b-2));}
   else{tl.fromTo('#garidesArt',{scale:1.12,transformOrigin:'50% 50%'},{scale:1,duration:F(52),ease:'power2.out'},F(b-2));
        tl.fromTo('#garidesArt .shrimpG',{opacity:0,scale:.6,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:F(12),stagger:F(2),ease:'back.out(2)'},F(b+4));}
   tl.to(id+' .gframe rect',{strokeDashoffset:0,duration:F(22),ease:'power2.inOut'},F(b));

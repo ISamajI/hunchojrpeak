@@ -210,16 +210,10 @@ const ICONS={
 const ITEMS=[
  {b:5,  word:'CRISPY', size:220, pan:'#f2c46d', ink:'#050d1f', sec:['+ HOMEMADE','TZATZIKI'], secCol:'#cfe08a', tag:'KOLOKYTHAKIA TIGANITA', price:'$15', img:'zucchini-chips.jpg', pos:'50% 60%', z:1.4, zo:'48% 58%', side:'L', rot:-5},
  {b:9,  word:'GRILLED',size:210, pan:'#f7f3ea', ink:'#0b2147', sec:['+ LEMON','POTATOES'],   secCol:'#ffd84a', tag:'GREEK GRILLED CHICKEN', price:'$28', img:'chicken.jpg', pos:'50% 50%', z:1.12, zo:'50% 50%', side:'R', rot:4},
- {b:13, word:'LEMON',  size:220, pan:'#ffd84a', ink:'#050d1f', sec:['GARLIC ·','WHITE WINE'], secCol:'#f7f3ea', tag:'GARÍDES LEMONÁTES', price:'$30', img:null, side:'L', rot:-4},
+ {b:13, word:'LEMON',  size:220, pan:'#ffd84a', ink:'#050d1f', sec:['GARLIC ·','WHITE WINE'], secCol:'#f7f3ea', tag:'GARÍDES LEMONÁTES', price:'$30', img:'garides-lemonates.jpg', pos:'50% 35%', z:1.25, zo:'48% 42%', side:'L', rot:-4},
  {b:17, word:'BUTTER', size:220, pan:'#ff8a1f', ink:'#050d1f', sec:['LEMON ·','GARLIC'],      secCol:'#f2c46d', tag:'SALMON & SHRIMP', price:'$35', img:'salmon-shrimp.jpg', pos:'50% 55%', z:1.3, zo:'60% 52%', side:'R', rot:5},
  {b:20, word:'ONE GREAT NIGHT OUT', size:190, col:'#f7f3ea', sec:'TOTAL:', secCol:'#f2c46d', rot:-3, total:true}
 ];
-const ILLU=`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#1b56a6,#0b2147 75%)">
-  <svg viewBox="0 0 540 460" width="540" height="460" style="position:absolute;inset:0">${(()=>{let d='';for(let x=0;x<540;x+=36){d+=`M${x} 30 V6 H${x+27} V24 H${x+9} V12 H${x+18} V18 `}return `<path d="${d}" fill="none" stroke="#f2c46d" stroke-width="3" opacity=".5"/><path d="${d}" fill="none" stroke="#f2c46d" stroke-width="3" opacity=".5" transform="translate(0 424)"/>`})()}
-  <ellipse cx="270" cy="236" rx="200" ry="170" fill="#f7f3ea" stroke="#050d1f" stroke-width="8"/><ellipse cx="270" cy="236" rx="160" ry="134" fill="none" stroke="#1b56a6" stroke-width="5"/>
-  <path d="M170 250 q40 -60 100 -20 t100 0 M180 280 q50 -50 100 -10 t90 -10 M200 215 q40 -40 80 -10 t80 0" stroke="#f2c46d" stroke-width="12" fill="none" stroke-linecap="round"/></svg>
-  <div style="position:absolute;left:105px;top:55px;width:330px;height:330px">${ICONS.shrimp.replace('width="300" height="300"','width="330" height="330"')}</div>
-  <div style="position:absolute;left:340px;top:250px;width:190px;height:190px">${ICONS.lemon.replace('width="300" height="300"','width="190" height="190"')}</div></div>`;
 const CO=$('#callouts');
 ITEMS.forEach((it,i)=>{
   const el=document.createElement('div');el.className='callout';el.id='co'+i;
@@ -234,7 +228,7 @@ ITEMS.forEach((it,i)=>{
     </div>`;
   } else {
     const cx= it.side==='L'?50:446, sx= it.side==='L'?650:30;
-    const ph= it.img?`<img src="../kit/photos/${it.img}" style="width:540px;height:460px;object-fit:cover;object-position:${it.pos};display:block;transform:scale(${it.z});transform-origin:${it.zo}">`:ILLU;
+    const ph= it.img?`<img src="../kit/photos/${it.img}" style="width:540px;height:460px;object-fit:cover;object-position:${it.pos};display:block;transform:scale(${it.z});transform-origin:${it.zo}">`:'';
     el.innerHTML=`<div class="co-in" style="top:0;height:1920px">
       <svg class="rays" style="top:1250px;overflow:visible" id="${raysId}">${rays}</svg>
       <div class="pcard" style="left:${cx}px;top:950px">

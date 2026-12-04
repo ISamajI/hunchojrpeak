@@ -138,10 +138,10 @@ ${[[150,96,30],[148,140,-10]].map(([x,y,r])=>`<g transform="translate(${x} ${y})
 const R=[
  {n:4,h:75, len:60,name:['Kolokythakia','Tiganita'],price:'$15',desc:'Golden crispy zucchini chips with homemade tzatziki sauce.',glow:'#e8410f',ph:{src:'zucchini-chips.jpg',x0:0,y0:489,side:1932}},
  {n:3,h:135,len:60,name:['Greek Grilled','Chicken'],price:'$28',desc:'Grilled chicken breast, seasonal vegetables & lemon potatoes.',glow:'#f2c46d',ph:{src:'chicken.jpg',x0:77,y0:386,side:1777}},
- {n:2,h:195,len:60,name:['Garídes','Lemonátes'],price:'$30',desc:'Shrimp in lemon, garlic, olive oil & white wine over pasta.',glow:'#1b56a6'},
+ {n:2,h:195,len:60,name:['Garídes','Lemonátes'],price:'$30',desc:'Shrimp in lemon, garlic, olive oil & white wine over pasta.',glow:'#1b56a6',ph:{src:'garides-lemonates.jpg',x0:110,y0:200,side:1100,w:1320,h:1741}},
  {n:1,h:255,len:75,name:['Lemon Butter Garlic','Salmon and Shrimp'],price:'$35',desc:'Salmon & shrimp in lemon butter garlic sauce over rice.',glow:'#ff8a1f',ph:{src:'salmon-shrimp.jpg',x0:0,y0:309,side:1932}}];
 const PW=630; // inner panel size (620 minus borders)
-function photo(p){const k=PW/p.side;return `<img src="../kit/photos/${p.src}" style="width:${(1932*k).toFixed(1)}px;height:${(2576*k).toFixed(1)}px;left:${(-p.x0*k).toFixed(1)}px;top:${(-p.y0*k).toFixed(1)}px">`}
+function photo(p){const k=PW/p.side;return `<img src="../kit/photos/${p.src}" style="width:${((p.w||1932)*k).toFixed(1)}px;height:${((p.h||2576)*k).toFixed(1)}px;left:${(-p.x0*k).toFixed(1)}px;top:${(-p.y0*k).toFixed(1)}px">`}
 const ranksEl=document.getElementById('ranks');
 R.forEach((d,i)=>{
   const s=document.createElement('section');s.className='scene rank';s.id='rk'+d.n;
