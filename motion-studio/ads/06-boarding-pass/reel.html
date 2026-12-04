@@ -54,7 +54,7 @@ canvas{display:block}
 #grid{position:absolute;left:56px;right:56px;top:560px;display:grid;grid-template-columns:1fr 1fr 1fr;row-gap:48px;column-gap:20px}
 #grid .val{font-size:76px;margin-top:8px;white-space:nowrap}
 #grid .val.hot{color:var(--hred)}
-#pax{position:absolute;left:56px;right:56px;top:710px;display:flex;justify-content:space-between;align-items:flex-end}
+#pax{position:absolute;left:56px;right:56px;top:680px;display:flex;justify-content:space-between;align-items:flex-end}
 #pax .val{font-size:64px;margin-top:6px;white-space:nowrap}
 #pax .val.hot{color:var(--hred)}
 /* perforation: notches + dots */
@@ -62,7 +62,7 @@ canvas{display:block}
 #perf{position:absolute;left:60px;right:60px;top:-3px;height:6px;background:repeating-linear-gradient(90deg,#b9bfc9 0 14px,transparent 14px 28px)}
 #bcWrap{position:absolute;left:56px;right:56px;top:70px;height:200px}
 #stubTxt{position:absolute;left:56px;right:56px;bottom:46px;display:flex;justify-content:space-between;font-family:'Space Grotesk';font-weight:700;font-size:28px;letter-spacing:6px;color:var(--navy)}
-#stamp{position:absolute;left:210px;top:800px;width:480px;height:150px;transform-origin:50% 50%}
+#stamp{position:absolute;left:100px;top:820px;width:480px;height:140px;transform-origin:50% 50%}
 #stampIn{position:absolute;inset:0;border:12px solid var(--hred);border-radius:30px;display:flex;flex-direction:row;gap:22px;align-items:center;justify-content:center;color:var(--hred);font-family:Anton;text-transform:uppercase;mix-blend-mode:multiply;
   box-shadow:inset 0 0 0 8px var(--white),inset 0 0 0 14px var(--hred)}
 #stampIn .s1{font-size:40px;letter-spacing:4px;line-height:1.05;text-align:right}
@@ -477,7 +477,7 @@ tl.from('#pax .fld',{autoAlpha:0,y:30,duration:F(7),ease:'power3.out',stagger:F(
 tl.from('#barcode',{clipPath:'inset(0 100% 0 0)',duration:F(10),ease:'power2.inOut'},F(60));
 tl.to('#cold',{filter:'brightness(.75)',duration:F(30)},F(45));
 // STAMP on beat 5 (75)
-tl.to('#stamp',{autoAlpha:1,scale:1,rotation:-12,duration:F(4),ease:'power4.in'},F(71));
+tl.to('#stamp',{autoAlpha:1,scale:1,rotation:-8,duration:F(4),ease:'power4.in'},F(71));
 tl.fromTo('#passWrap',{x:0},{x:0,keyframes:[{x:-10,y:10,duration:F(1)},{x:8,y:-6,duration:F(1)},{x:-4,y:3,duration:F(1)},{x:0,y:0,duration:F(2)}]},F(75));
 tl.fromTo('#cam',{scale:1},{scale:1.035,duration:F(2),yoyo:true,repeat:1,ease:'power2.out'},F(75));
 // TEAR (86-105): anticipation tug, then rip
