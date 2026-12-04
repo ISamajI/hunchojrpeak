@@ -90,7 +90,7 @@ for b in range(10,27):
     add(tamb(0.18),t0); add(tamb(0.28),t0+B/2)
     if b>=23: add(tamb(0.15),t0+B/4); add(tamb(0.15),t0+3*B/4)
 # flap clatter on board rows (beats 15,17,19,21)
-for b in (15,17,19,21):
+for b in (14,16,18,20):
     for k in range(10): add(tamb(0.06),b*B+k*0.028)
 E=B/2; S=B/4
 mel=[7,7,8,7,5,4,5,7, 8,10,12,10,8,7,5,7, 5,4,1,0]

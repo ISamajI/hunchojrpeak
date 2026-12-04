@@ -37,21 +37,24 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #header{left:0;top:118px;width:1080px;text-align:center;font-size:84px;line-height:1.15}
 /* gifts */
 .gift{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.card{position:absolute;left:110px;top:300px;width:860px;height:680px;transform-origin:50% 100%}
+.card{position:absolute;left:110px;top:240px;width:860px;height:990px;transform-origin:50% 100%}
+.ph{position:absolute;left:30px;top:30px;width:800px;height:580px;border-radius:24px;overflow:hidden;background:#eef2f8;box-shadow:0 0 0 5px #d9a94e,0 10px 24px rgba(11,33,71,.25)}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.ph.ill{background:radial-gradient(ellipse at 50% 45%,#ffffff 0%,#eef2f8 60%,#dfe7f3 100%)}
 .cardIn{position:absolute;inset:0;border-radius:34px;background:linear-gradient(170deg,#fffdf6,#f3ead6);
   box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px #d9a94e inset,0 0 0 14px #fffaf0 inset,0 0 0 16px rgba(201,150,64,.6) inset}
-.card svg.ic{position:absolute;left:300px;top:46px;width:260px;height:216px;overflow:visible}
-.dname{position:absolute;left:30px;width:800px;top:282px;text-align:center;font:400 76px 'DM Serif Display';color:var(--navy);line-height:1.05}
-.price{position:absolute;left:330px;top:392px;width:200px;height:84px;border-radius:42px;background:var(--red);color:var(--cream);
+.card svg.ic{position:absolute;left:130px;top:70px;width:540px;height:450px;overflow:visible}
+.dname{position:absolute;left:30px;width:800px;top:640px;text-align:center;font:400 76px 'DM Serif Display';color:var(--navy);line-height:1.05}
+.price{position:absolute;left:330px;top:742px;width:200px;height:84px;border-radius:42px;background:var(--red);color:var(--cream);
   font:800 50px/84px 'Montserrat';text-align:center;box-shadow:0 8px 0 #8d0a20}
-.desc{position:absolute;left:80px;width:700px;top:504px;text-align:center;font:500 35px/1.4 'Montserrat';color:#24324f}
-.boxW{position:absolute;left:240px;top:1040px;width:600px;height:560px}
+.desc{position:absolute;left:80px;width:700px;top:852px;text-align:center;font:500 35px/1.4 'Montserrat';color:#24324f}
+.boxW{position:absolute;left:240px;top:1120px;width:600px;height:560px}
 .boxS{position:absolute;inset:0;transform-origin:50% 100%}
 .boxS svg{position:absolute;left:0;top:0;width:600px;height:560px;overflow:visible}
-.num{position:absolute;left:0;top:430px;width:1080px;text-align:center;font:700 italic 300px/1 'Playfair Display'}
-.numS{position:absolute;left:0;top:760px;width:1080px;text-align:center;font:700 38px 'Montserrat';letter-spacing:16px;color:var(--cream);padding-left:16px}
-.shadow{position:absolute;left:290px;top:1572px;width:500px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
-#dots{left:0;top:1690px;width:1080px;text-align:center}
+.num{position:absolute;left:0;top:500px;width:1080px;text-align:center;font:700 italic 300px/1 'Playfair Display'}
+.numS{position:absolute;left:0;top:830px;width:1080px;text-align:center;font:700 38px 'Montserrat';letter-spacing:16px;color:var(--cream);padding-left:16px}
+.shadow{position:absolute;left:290px;top:1652px;width:500px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
+#dots{left:0;top:1742px;width:1080px;text-align:center}
 #dots span{display:inline-block;width:20px;height:20px;border-radius:50%;border:3px solid var(--gold);margin:0 14px}
 /* outro */
 #outro{left:0;top:0;width:1080px;height:1920px}
@@ -64,6 +67,8 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #banner div{position:absolute;left:0;top:40px;width:900px;height:200px;line-height:200px;text-align:center;font:700 italic 168px 'Playfair Display';color:var(--cream);text-shadow:0 6px 0 #7d0919}
 #recap{left:90px;top:1380px;width:900px;height:220px}
 #recap .ri{position:absolute;top:0;width:200px;height:200px;border-radius:50%;background:rgba(247,243,234,.95);box-shadow:0 0 0 5px #d9a94e,0 14px 40px rgba(0,0,0,.5)}
+#recap .rp{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+#recap .rp img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
 #recap .ri svg{position:absolute;left:25px;top:30px;width:150px;height:125px;overflow:visible}
 /* end */
 #end{left:0;top:70px;width:1080px;height:1920px}
@@ -230,10 +235,10 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 
 /* ---------- dish data ---------- */
 const DISHES=[
-  {name:'Kolokythakia Tiganita',price:'$15',desc:'Golden crispy zucchini chips with homemade tzatziki sauce.',box:'#c8102e',boxDk:'#8d0a20',rib:'#f2c46d',ribDk:'#b8842f'},
-  {name:'Greek Grilled Chicken',price:'$28',desc:'Grilled chicken breast, seasonal vegetables and Greek lemon potatoes.',box:'#f2c46d',boxDk:'#b8842f',rib:'#c8102e',ribDk:'#8d0a20'},
+  {name:'Kolokythakia Tiganita',price:'$15',desc:'Golden crispy zucchini chips with homemade tzatziki sauce.',photo:'zucchini-chips.jpg',pos:'50% 60%',box:'#c8102e',boxDk:'#8d0a20',rib:'#f2c46d',ribDk:'#b8842f'},
+  {name:'Greek Grilled Chicken',price:'$28',desc:'Grilled chicken breast, seasonal vegetables and Greek lemon potatoes.',photo:'chicken.jpg',pos:'50% 49%',box:'#f2c46d',boxDk:'#b8842f',rib:'#c8102e',ribDk:'#8d0a20'},
   {name:'Garídes Lemonátes',price:'$30',desc:'Shrimp in lemon, garlic, olive oil and white wine sauce, over pasta.',box:'#c8102e',boxDk:'#8d0a20',rib:'#f2c46d',ribDk:'#b8842f'},
-  {name:'Salmon &amp; Shrimp',price:'$35',desc:'Salmon and shrimp in lemon butter garlic sauce, over rice and vegetables.',box:'#f7f3ea',boxDk:'#c9c1ae',rib:'#c8102e',ribDk:'#8d0a20'},
+  {name:'Salmon &amp; Shrimp',price:'$35',desc:'Salmon and shrimp in lemon butter garlic sauce, over rice and vegetables.',photo:'salmon-shrimp.jpg',pos:'55% 50%',box:'#f7f3ea',boxDk:'#c9c1ae',rib:'#c8102e',ribDk:'#8d0a20'},
 ];
 const iconStyle='fill:none;stroke:#0b2147;stroke-width:6;stroke-linecap:round;stroke-linejoin:round';
 function boxSVG(d,i){
@@ -268,15 +273,16 @@ const gw=$('#gifts');
 DISHES.forEach((d,i)=>{
   const g=document.createElement('div'); g.className='gift'; g.id='g'+i;
   g.innerHTML=`<div class="num foil">0${i+1}</div><div class="numS">GIFT ${i+1} OF 4</div><div class="shadow"></div>
+   <div class="boxW"><div class="boxS">${boxSVG(d,i)}</div></div>
    <div class="card"><div class="cardIn"></div>
-     <svg class="ic" viewBox="0 0 240 200" style="${iconStyle}"><use href="#ic${i}"/></svg>
-     <div class="dname">${d.name}</div><div class="price">${d.price}</div><div class="desc">${d.desc}</div></div>
-   <div class="boxW"><div class="boxS">${boxSVG(d,i)}</div></div>`;
+     ${d.photo?`<div class="ph"><img src="../kit/photos/${d.photo}" style="object-position:${d.pos}" alt=""></div>`
+       :`<div class="ph ill"><svg class="ic" viewBox="0 0 240 200" style="${iconStyle}"><use href="#ic${i}"/></svg></div>`}
+     <div class="dname">${d.name}</div><div class="price">${d.price}</div><div class="desc">${d.desc}</div></div>`;
   gw.appendChild(g);
 });
 // recap icons
 DISHES.forEach((d,i)=>{const r=document.createElement('div');r.className='ri';r.style.left=(i*233)+'px';
-  r.innerHTML=`<svg viewBox="0 0 240 200" style="${iconStyle}"><use href="#ic${i}"/></svg>`;$('#recap').appendChild(r)});
+  r.innerHTML=d.photo?`<div class="rp"><img src="../kit/photos/${d.photo}" style="object-position:${d.pos}" alt=""></div>`:`<svg viewBox="0 0 240 200" style="${iconStyle}"><use href="#ic${i}"/></svg>`;$('#recap').appendChild(r)});
 // laurel
 (function(){
   const L=$('#laurel'); let s='';
@@ -357,9 +363,12 @@ DISHES.forEach((d,i)=>{
   T(q('.boxS'),P,4,{scaleX:1,scaleY:1},{scaleX:1.07,scaleY:.9,ease:'power2.out'});
   T(q('.boxS'),P+4,12,{scaleX:1.07,scaleY:.9},{scaleX:1,scaleY:1,ease:'elastic.out(1,.4)'});
   // reveal card rises out
-  T(q('.card'),P+1,16,{y:640,scale:.32},{y:0,scale:1,ease:'back.out(1.3)'});
+  T(q('.card'),P+1,16,{scale:.3},{scale:1,ease:'power3.out'});
+  T(q('.card'),P+1,16,{y:190},{y:0,ease:'back.out(1.2)'});
+  if(d.photo){T(q('.ph'),P+3,14,{clipPath:'inset(100% 0% 0% 0% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',ease:'power3.out'});
+    T(q('.ph img'),P+3,40,{scale:1.12},{scale:1,ease:'power2.out'});}
   T(q('.card'),P+1,3,{opacity:0},{opacity:1,ease:'none'});
-  T(q('.ic'),P+6,16,{strokeDashoffset:1,fillOpacity:0},{strokeDashoffset:0,fillOpacity:1,ease:'power2.inOut'});
+  if(!d.photo) T(q('.ic'),P+6,16,{strokeDashoffset:1,fillOpacity:0},{strokeDashoffset:0,fillOpacity:1,ease:'power2.inOut'});
   T(q('.dname'),P+9,10,{opacity:0,y:40},{opacity:1,y:0});
   T(q('.price'),P+13,10,{opacity:0,y:40,scale:.6},{opacity:1,y:0,scale:1,ease:'back.out(2.5)'});
   T(q('.desc'),P+16,10,{opacity:0,y:40},{opacity:1,y:0});
@@ -420,7 +429,7 @@ const CONF_COLS=['#f2c46d','#ffe9a8','#d9a94e','#c8102e','#f7f3ea','#b8842f'];
 function mkBurst(f0,x,y,n,seed,spread,vmin,vmax){const r=mulberry32(seed);return {f0,parts:Array.from({length:n},()=>{const a=-Math.PI/2+(r()-.5)*spread;const v=vmin+r()*(vmax-vmin);
   return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:8+r()*12,h:12+r()*16,c:CONF_COLS[Math.floor(r()*CONF_COLS.length)],spin:4+r()*10,rot:r()*6.28,rs:(r()-.5)*10,life:B_LIFE+r()*0.6,k:1.6+r()*1.2,circ:r()<.2}})}}
 const BURSTS=[]; let B_LIFE=1.0;
-POPS.forEach((p,i)=>{const b=mkBurst(p,540,1230,110,500+i,2.0,900,2300);b.back=1;BURSTS.push(b)});
+POPS.forEach((p,i)=>{const b=mkBurst(p,540,1310,110,500+i,2.0,900,2300);b.back=1;BURSTS.push(b)});
 B_LIFE=1.6; BURSTS.push(mkBurst(345,170,1130,70,900,1.2,1000,2200)); BURSTS.push(mkBurst(345,910,1130,70,901,1.2,1000,2200));
 BURSTS.push(mkBurst(405,540,760,90,950,2.6,700,1800));
 const G=1400;
@@ -463,8 +472,8 @@ function seek(f){
   tl.seek(f/30,false);
   // backgrounds
   bg.clearRect(0,0,W,H); drawBokeh(bg,f); drawSnow(bg,snowFar,f,false); drawSnow(bg,snowMid,f,false);
-  fxb.clearRect(0,0,W,H); drawConfetti(fxb,f,1); drawSparks(fxb,f,1);
-  fx.clearRect(0,0,W,H); drawSnow(fx,snowNear,f,true); drawConfetti(fx,f,0); drawSparks(fx,f,0);
+  fxb.clearRect(0,0,W,H); drawSnow(fxb,snowNear,f,true); drawConfetti(fxb,f,1); drawSparks(fxb,f,1);
+  fx.clearRect(0,0,W,H); drawConfetti(fx,f,0); drawSparks(fx,f,0);
   // foil sheen: slow drift + fast sweep at hits
   let sweep=0; for(const h of [45,345,405]){const t=(f-h)/14; if(t>=0&&t<=1) sweep=t;}
   const base=(f*1.2)%100;

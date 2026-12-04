@@ -80,25 +80,29 @@ svg{display:block}
 #s3 span{display:inline-block;font-family:'Montserrat';font-weight:800;font-size:56px;letter-spacing:6px;color:var(--white);background:var(--blue);padding:16px 40px;border-radius:60px;box-shadow:0 10px 30px rgba(11,33,71,.3)}
 /* ---------- board ---------- */
 #dim{background:rgba(11,33,71,.82)}
-#board{position:absolute;left:30px;top:260px;width:1020px;height:1390px;background:linear-gradient(180deg,#0e2853,#071733);border-radius:36px;border:6px solid var(--gold);box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
-#bHead{position:absolute;left:0;right:0;top:0;height:200px;border-bottom:4px solid rgba(242,196,109,.5);display:flex;flex-direction:column;justify-content:center;padding:0 50px}
-#bHead .t1{font-family:Anton;font-size:96px;color:var(--white);letter-spacing:4px;line-height:1}
-#bHead .t2{font-family:'Space Grotesk';font-weight:700;font-size:28px;color:var(--gold);letter-spacing:8px;margin-top:10px}
-#bHead .ico{position:absolute;right:50px;top:50px;width:100px;height:100px}
-.row{position:absolute;left:40px;right:40px;height:280px}
-.row .num{position:absolute;left:0;top:6px;font-family:'Space Grotesk';font-weight:700;font-size:26px;color:var(--gold);letter-spacing:4px}
+#board{position:absolute;left:30px;top:250px;width:1020px;height:1420px;background:linear-gradient(180deg,#0e2853,#071733);border-radius:36px;border:6px solid var(--gold);box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
+#bHead{position:absolute;left:0;right:0;top:0;height:150px;border-bottom:4px solid rgba(242,196,109,.5);display:flex;flex-direction:column;justify-content:center;padding:0 46px}
+#bHead .t1{font-family:Anton;font-size:76px;color:var(--white);letter-spacing:4px;line-height:1}
+#bHead .t2{font-family:'Space Grotesk';font-weight:700;font-size:24px;color:var(--gold);letter-spacing:7px;margin-top:8px}
+#bHead .ico{position:absolute;right:46px;top:35px;width:80px;height:80px}
+#win{position:absolute;left:129px;top:180px;width:750px;height:880px;border-radius:44%/36%;background:linear-gradient(180deg,#f7f3ea,#d9d3c4);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 6px rgba(242,196,109,.6)}
+#pane{position:absolute;left:26px;top:26px;width:698px;height:828px;border-radius:44%/36%;overflow:hidden;background:#8e959c}
+.slide{position:absolute;inset:0;transform-origin:50% 50%}
+.slide img{position:absolute;display:block}
+.slide svg{position:absolute;left:0;top:0;width:698px;height:828px}
+#shade{position:absolute;left:0;top:0;width:698px;height:828px;background:repeating-linear-gradient(180deg,#f1ece0 0 46px,#e2dccd 46px 50px);}
+#shade::after{content:'';position:absolute;left:309px;bottom:22px;width:80px;height:16px;border-radius:8px;background:#b9b09b}
+#pill{position:absolute;left:50%;top:850px;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-family:'Space Grotesk';font-weight:700;font-size:28px;letter-spacing:6px;padding:12px 30px;border-radius:40px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .flaps{position:absolute;display:flex;gap:4px}
-.nameF{left:0;top:44px}
-.priceF{right:0;top:142px}
-.cell{position:relative;width:40px;height:68px;background:#1a1f2b;border-radius:6px;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.5)}
-.cell.sp{background:transparent;box-shadow:none;width:18px}
-.cell span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:60px;color:#f7f3ea;line-height:1;padding-top:4px;transform-origin:50% 50%}
-.cell::after{content:'';position:absolute;left:0;right:0;top:33px;height:2px;background:rgba(0,0,0,.65)}
-.priceF .cell{width:62px;height:100px}
-.priceF .cell span{font-size:92px;color:var(--lemon)}
-.priceF .cell::after{top:49px}
-.desc{position:absolute;left:0;top:140px;width:720px;font-family:Montserrat;font-weight:500;font-size:30px;line-height:1.3;color:rgba(247,243,234,.8)}
-.rowLine{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(247,243,234,.12)}
+.nameF{left:44px;top:1140px}
+.priceF{right:44px;top:1250px}
+.cell{position:relative;width:40px;height:70px;background:#1a1f2b;border-radius:6px;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.5)}
+.cell span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:62px;color:#f7f3ea;line-height:1;padding-top:4px;transform-origin:50% 50%}
+.cell::after{content:'';position:absolute;left:0;right:0;top:34px;height:2px;background:rgba(0,0,0,.65)}
+.priceF .cell{width:66px;height:110px}
+.priceF .cell span{font-size:100px;color:var(--lemon)}
+.priceF .cell::after{top:54px}
+.desc{position:absolute;left:44px;top:1252px;width:680px;font-family:Montserrat;font-weight:500;font-size:32px;line-height:1.3;color:rgba(247,243,234,.85)}
 /* ---------- drop ---------- */
 #drop{background:var(--lemon);overflow:hidden}
 #rays{position:absolute;left:-460px;top:-60px;width:2000px;height:2000px}
@@ -259,7 +263,27 @@ svg{display:block}
   <div id="bHead"><div class="t1">IN-FLIGHT MENU</div><div class="t2">MKN 001 · TODAY'S SPECIALS</div>
     <svg class="ico" viewBox="0 0 128 120"><path fill="#f2c46d" d="M64 6c6 0 9 8 9 16v26l46 26v12l-46-12v24l14 10v8l-23-6-23 6v-8l14-10V78L9 90V78l46-26V22c0-8 3-16 9-16z" transform="rotate(45 64 60)"/></svg>
   </div>
-  <div id="rows"></div>
+  <div id="win"><div id="pane">
+    <div class="slide" id="sl0"><img src="../kit/photos/zucchini-chips.jpg" style="width:880px;height:1173px;left:-109px;top:-231px"></div>
+    <div class="slide" id="sl1"><img src="../kit/photos/chicken.jpg" style="width:980px;height:1307px;left:-141px;top:-239px"></div>
+    <div class="slide" id="sl2"><svg viewBox="0 0 698 828"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3c8cd"/><stop offset=".5" stop-color="#9aa1a8"/><stop offset="1" stop-color="#b4bac0"/></linearGradient>
+<radialGradient id="sauce"><stop offset="0" stop-color="#f6d77a"/><stop offset="1" stop-color="#e9b94d"/></radialGradient></defs>
+<rect width="698" height="828" fill="url(#steel)"/>
+<ellipse cx="356" cy="434" rx="318" ry="376" fill="#000" opacity=".14"/>
+<ellipse cx="349" cy="420" rx="318" ry="376" fill="#fbfaf6"/><ellipse cx="349" cy="420" rx="250" ry="300" fill="#f3f1ea"/>
+<g id="pastaG"></g>
+<g id="shrimpG"></g>
+<g fill="#ffd84a" stroke="#e6b92e" stroke-width="4"><path d="M150 610 A70 70 0 0 1 270 650 Z"/><path d="M500 210 A70 70 0 0 1 560 330 Z"/></g>
+<g fill="#fff6c0"><path d="M168 612 A52 52 0 0 1 254 642 Z"/><path d="M508 228 A52 52 0 0 1 550 316 Z"/></g>
+<g id="herbG" fill="#4f8a2b"></g><g id="spiceG" fill="#d0422a"></g></svg></div>
+    <div class="slide" id="sl3"><img src="../kit/photos/salmon-shrimp.jpg" style="width:880px;height:1173px;left:-170px;top:-172px"></div>
+    <div id="shade"></div>
+  </div><div id="pill">01 / 04</div></div>
+  <div class="flaps nameF" id="nameF"></div><div class="flaps priceF" id="priceF"></div>
+  <div class="desc" id="desc0">Golden crispy zucchini chips with homemade tzatziki.</div>
+  <div class="desc" id="desc1">Grilled seasonal vegetables &amp; Greek lemon potatoes.</div>
+  <div class="desc" id="desc2">Shrimp in lemon, garlic, olive oil &amp; white wine, over pasta.</div>
+  <div class="desc" id="desc3">Lemon butter garlic sauce, fluffy rice, mixed vegetables.</div>
 </div>
 
 <!-- ================= DROP ================= -->
@@ -310,39 +334,42 @@ const $=s=>document.querySelector(s);
 const SP=[];(function(){const r=mulberry(11);let s='';for(let i=0;i<46;i++){const x=r()*1080,y=1160+r()*120+ (r()**2)*120,w=14+r()*40;SP.push({ph:r()*6.28,sp:.1+r()*.15});s+=`<rect class="spk" x="${x}" y="${y}" width="${w}" height="3" rx="1.5"/>`}$('#sparkles').innerHTML=s})();
 const spk=[...document.querySelectorAll('.spk')];
 
-// ---------- board rows ----------
-const DISHES=[
- {n:'KOLOKYTHAKIA TIGANITA',p:'$15',d:'Golden crispy zucchini chips, homemade tzatziki.'},
- {n:'GREEK GRILLED CHICKEN',p:'$28',d:'Grilled seasonal vegetables, Greek lemon potatoes.'},
- {n:'GARÍDES LEMONÁTES',p:'$30',d:'Shrimp in lemon, garlic, olive oil &amp; white wine, over pasta.'},
- {n:'SALMON &amp; SHRIMP',p:'$35',d:'Lemon butter garlic sauce, fluffy rice, mixed vegetables.'}];
-const CH='ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789$';
+// ---------- board: one dish per beat-pair ----------
+const NAMES=['KOLOKYTHAKIA TIGANITA','GREEK GRILLED CHICKEN','GARÍDES LEMONÁTES','SALMON & SHRIMP'];
+const PRICES=['$15','$28','$30','$35'];
+const NC=21, DS=[210,240,270,300];
+const PAD=NAMES.map(n=>{const l=Math.floor((NC-n.length)/2);return (' '.repeat(l)+n).padEnd(NC,' ')});
+const CH='ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789';
 const cells=[];
-const ROW0=230, ROWH=292;
-DISHES.forEach((D,i)=>{
-  const row=document.createElement('div');row.className='row';row.id='row'+i;row.style.top=(ROW0+i*ROWH)+'px';
-  const name=D.n.replace('&amp;','&');
-  let h=`<div class="num">0${i+1}</div><div class="flaps nameF">`;
-  [...name].forEach(c=>{h+= c===' '?`<div class="cell sp"><span></span></div>`:`<div class="cell"><span></span></div>`});
-  h+=`</div><div class="desc">${D.d}</div><div class="flaps priceF">`;
-  [...D.p].forEach(c=>{h+=`<div class="cell"><span></span></div>`});
-  h+=`</div><div class="rowLine"></div>`;row.innerHTML=h;$('#rows').appendChild(row);
-  const spans=row.querySelectorAll('.nameF .cell span');let k=0;
-  [...name].forEach((c,j)=>{const sp=spans[j];if(c!==' '){cells.push({el:sp,target:c,start:0,row:i,j,seed:Math.floor(R()*1000)})}});
-  const ps=row.querySelectorAll('.priceF .cell span');[...D.p].forEach((c,j)=>cells.push({el:ps[j],target:c,row:i,j:j+6,seed:Math.floor(R()*1000),price:true}));
-});
-const ROWSTART=[222,252,282,312]; // flips begin (land on beats 15,17,19,21 ~ +8f)
+(function(){let h='';for(let j=0;j<NC;j++)h+='<div class="cell"><span></span></div>';$('#nameF').innerHTML=h;
+ h='';for(let j=0;j<3;j++)h+='<div class="cell"><span></span></div>';$('#priceF').innerHTML=h;
+ $('#nameF').querySelectorAll('span').forEach((el,j)=>cells.push({el,j,T:PAD.map(n=>n[j]),seed:Math.floor(R()*1000),off:j*0.45}));
+ $('#priceF').querySelectorAll('span').forEach((el,j)=>cells.push({el,j,T:PRICES.map(n=>n[j]),seed:Math.floor(R()*1000),off:5+j*1.5,price:true}));
+ // illustrated Garides Lemonates plate (seeded)
+ const r=mulberry(21);let p='';
+ for(let k=0;k<160;k++){const a=r()*6.283,rad=Math.sqrt(r())*200,cx=349+Math.cos(a)*rad*0.95,cy=430+Math.sin(a)*rad*1.1;const L=60+r()*90,ang=r()*360;
+   p+=`<path d="M${-L/2} 0 C${-L/4} -18 ${L/4} 18 ${L/2} 0" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${ang.toFixed(0)})" stroke="${['#f3d27a','#eec562','#f7dd8f'][k%3]}" stroke-width="11" fill="none" stroke-linecap="round"/>`}
+ $('#pastaG').innerHTML=p;
+ const SH=[[250,320,-20],[440,290,40],[300,480,10],[470,460,-60],[370,600,80],[220,450,140],[360,370,200]];let s='';
+ SH.forEach(([x,y,a])=>{s+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(1.25)"><path d="M-46 -6 A46 46 0 1 1 30 34" stroke="#f08a5d" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-46 -6 A46 46 0 1 1 30 34" stroke="#ffb38a" stroke-width="10" fill="none" stroke-linecap="round" transform="translate(-3 -4)"/>`+
+   [0,1,2,3].map(q=>{const t=-200+q*60,rr=46;const xx=Math.cos(t*Math.PI/180)*rr,yy=Math.sin(t*Math.PI/180)*rr;return `<line x1="${(xx*0.62).toFixed(1)}" y1="${(yy*0.62).toFixed(1)}" x2="${(xx*1.36).toFixed(1)}" y2="${(yy*1.36).toFixed(1)}" stroke="#d9663a" stroke-width="4"/>`}).join('')+
+   `<path d="M30 34 l26 10 l-10 -26 z" fill="#e2552c"/></g>`});
+ $('#shrimpG').innerHTML=s;
+ let hb='';for(let k=0;k<60;k++){const a=r()*6.283,rad=r()*230;hb+=`<circle cx="${(349+Math.cos(a)*rad).toFixed(1)}" cy="${(430+Math.sin(a)*rad*1.15).toFixed(1)}" r="${(3+r()*5).toFixed(1)}"/>`}$('#herbG').innerHTML=hb;
+ let sp='';for(let k=0;k<50;k++){const a=r()*6.283,rad=270+r()*30;sp+=`<circle cx="${(349+Math.cos(a)*rad*0.95).toFixed(1)}" cy="${(420+Math.sin(a)*rad*1.17).toFixed(1)}" r="${(1.5+r()*3).toFixed(1)}"/>`}$('#spiceG').innerHTML=sp;
+})();
+function curDish(f){let d=-1;for(let i=0;i<4;i++)if(f>=DS[i])d=i;return d}
 function flaps(f){
   for(const c of cells){
-    const st=ROWSTART[c.row]+c.j*0.9 + (c.price?6:0);
-    const len=10+(c.seed%5);
-    let ch,sc=1;
-    if(f<st){ch='';}
-    else if(f>=st+len){ch=c.target;}
-    else{const k=Math.floor((f-st)/1); ch=CH[(c.seed+k*7)%CH.length]; sc=0.55+0.45*((f-st)%2);}
+    let i=-1;for(let k=0;k<4;k++)if(f>=DS[k]+c.off)i=k;
+    let ch='',sc=1;
+    if(i>=0){const st=DS[i]+c.off,len=7+(c.seed%4),tg=c.T[i],pv=i>0?c.T[i-1]:' ';
+      if(f<st+len && !(tg===' '&&pv===' ')){const k=Math.floor(f-st);ch=CH[(c.seed+k*7)%CH.length];sc=0.55+0.45*(k%2)}
+      else ch=tg===' '?'':tg;}
     if(c.el._ch!==ch){c.el.textContent=ch;c.el._ch=ch}
     c.el.style.transform=`scaleY(${sc})`;
   }
+  const d=Math.max(0,curDish(f));const t=`0${d+1} / 04`;const pl=$('#pill');if(pl._t!==t){pl.textContent=t;pl._t=t}
 }
 
 // ---------- snow ----------
@@ -408,15 +435,20 @@ tl.from('#s1 .bar',{scaleX:0,duration:F(6),ease:'power3.inOut'},F(148));
 tl.to('#s1',{opacity:.55,duration:F(6)},F(150));
 tl.from('#s2 .w',{autoAlpha:0,scale:1.6,y:40,duration:F(8),ease:'back.out(2.2)',stagger:F(7.5)},F(150));
 tl.from('#s3',{autoAlpha:0,y:50,scale:.8,duration:F(9),ease:'back.out(2.5)'},F(180));
-// Scene 4: board (210)
-tl.to('#s1,#s2,#s3',{autoAlpha:0,y:-120,duration:F(8),ease:'power3.in',stagger:F(1)},F(204));
-tl.to('#dim',{autoAlpha:1,duration:F(10)},F(206));
-tl.fromTo('#board',{autoAlpha:1,y:1700,rotationX:0},{y:0,duration:F(14),ease:'back.out(1.05)'},F(206));
-DISHES.forEach((d,i)=>{
-  tl.from(`#row${i} .desc`,{autoAlpha:0,x:-30,duration:F(8),ease:'power3.out'},F(ROWSTART[i]+12));
-  tl.from(`#row${i} .num`,{autoAlpha:0,duration:F(4)},F(ROWSTART[i]));
+// Scene 4: board (196-336): one dish per beat-pair, window shade reveals each plate
+tl.to('#s1,#s2,#s3',{autoAlpha:0,y:-120,duration:F(8),ease:'power3.in',stagger:F(1)},F(190));
+tl.to('#dim',{autoAlpha:1,duration:F(10)},F(194));
+tl.fromTo('#board',{autoAlpha:1,y:1700},{y:0,duration:F(14),ease:'back.out(1.05)'},F(195));
+gsap.set('.slide,.desc',{autoAlpha:0});
+DS.forEach((st,i)=>{
+  if(i>0) tl.to('#shade',{y:0,duration:F(7),ease:'power3.in'},F(st-7));
+  if(i>0) tl.set(`#sl${i-1},#desc${i-1}`,{autoAlpha:0},F(st));
+  tl.set(`#sl${i}`,{autoAlpha:1},F(st));
+  tl.fromTo('#shade',{y:0},{y:-860,duration:F(9),ease:'power3.out',immediateRender:false},F(st));
+  tl.fromTo(`#sl${i}`,{scale:1},{scale:1.06,duration:F(i<3?30:36),ease:'none',immediateRender:false},F(st));
+  tl.fromTo(`#desc${i}`,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:F(7),ease:'power3.out',immediateRender:false},F(st+8));
 });
-tl.to('#board',{scale:1.02,duration:F(120),ease:'none'},F(220));
+tl.fromTo('#pill',{scale:1},{keyframes:[{scale:1.18,duration:F(3)},{scale:1,duration:F(6)}]},F(210));
 // Scene 5: drop (345)
 tl.to('#board',{y:-1900,duration:F(10),ease:'power4.in'},F(336));
 tl.set('#drop',{autoAlpha:1},F(345));

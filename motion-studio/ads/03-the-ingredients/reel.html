@@ -49,6 +49,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 .d-garlic{background:#fbf6ec;box-shadow:inset 0 0 0 2px #b58aa6}
 .d-oil{background:#d9a92a;box-shadow:inset 0 0 0 2px #a97c0c}
 .row .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--navy);opacity:.22;transform-origin:left}
+/* plates */
+.plate .frame{position:absolute;left:90px;top:170px;width:900px;height:1000px;box-shadow:0 30px 60px rgba(60,45,15,.22),0 4px 10px rgba(60,45,15,.12)}
+.plate .ph{position:absolute;inset:0;overflow:hidden;background:#0b2147}
+.plate .ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.plate .gframe{position:absolute;left:0;top:0}
+.plate .pill{position:absolute;right:24px;bottom:24px;background:#f7f3ea;color:#0b2147;font-size:15px;padding:10px 16px;letter-spacing:.24em}
+.ptext{position:absolute;left:90px;top:1222px;width:900px}
+.ptext .topline{display:flex;justify-content:space-between;align-items:baseline}
+.ptext .num{color:var(--blue);font-size:22px}
+.ptext .num em{font-style:normal;opacity:.5}
+.ptext .price{font-family:'Playfair Display',serif;font-size:64px;line-height:1;color:var(--blue)}
+.ptext .name{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:82px;line-height:1.1;white-space:nowrap;color:var(--navy)}
+.ptext .desc{margin-top:10px;font-family:'Montserrat',sans-serif;font-size:28px;line-height:1.45;color:var(--navy);opacity:.8}
+.ptext .tags{margin-top:26px;display:flex;gap:30px;font-size:19px;letter-spacing:.26em}
+.ptext .dot{margin-right:4px}
+.d-tz{background:#eef3f7;box-shadow:inset 0 0 0 2px #1b56a6}
 /* CTA */
 #cta{position:absolute;left:0;right:0;top:470px;text-align:center}
 #cta .l{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:128px;line-height:1.08;white-space:nowrap;color:var(--navy)}
@@ -57,6 +73,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 #wordmark{position:absolute;left:0;right:0;top:760px;text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:150px;line-height:1;letter-spacing:.14em;padding-left:.14em;color:var(--navy);white-space:nowrap}
 </style></head>
 <body><div id="stage">
+<canvas id="grain" width="640" height="1060"></canvas>
 <div id="vignette"></div>
 
 <!-- persistent folio -->
@@ -212,41 +229,55 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   </g>
   <ellipse id="drop" cx="970" cy="640" rx="13" ry="17" fill="#e0a81d" opacity="0"/>
   <!-- index rule that the ribbon becomes -->
-  <path id="ruleUp" d="M100 1600 L 100 470" stroke="#d49a12" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path id="ruleDn" d="M100 1600 L 100 1760" stroke="#d49a12" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <g id="ruleDots"></g>
 </svg>
 
 <!-- S5 index -->
-<div id="s5" class="scene">
-  <div id="idxHead">
-    <div class="caps" id="ih1" style="color:var(--blue);font-size:21px">The Index &nbsp;&middot;&nbsp; Four Specials</div>
-    <span class="mask"><span class="line t" id="ih2">The Specials.</span></span>
-  </div>
-  <div class="row" id="r1" style="top:470px">
-    <div class="caps num">No. 01</div>
-    <div class="name">Kolokythakia Tiganita</div><div class="price">$15</div>
+<!-- plates: the four specials -->
+<div id="p1" class="scene plate">
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <div class="frame"><div class="ph">
+    <img src="../kit/photos/zucchini-chips.jpg" style="object-position:52% 58%;transform-origin:52% 58%" data-z="1.25">
+  </div></div>
+  <div class="ptext">
+    <div class="topline"><span class="caps num">No. 01 <em>/ 04</em></span><span class="price">$15</span></div>
+    <span class="mask"><span class="line name">Kolokythakia Tiganita</span></span>
     <div class="desc">Golden crispy Greek zucchini chips, served with homemade tzatziki sauce.</div>
-    <div class="tags caps"><span class="tag"><b class="dot d-garlic"></b>Garlic, in the tzatziki</span></div>
-    <div class="rule"></div>
+    <div class="tags caps"><span class="tag"><b class="dot d-tz"></b>Homemade tzatziki</span></div>
   </div>
-  <div class="row" id="r2" style="top:790px">
-    <div class="caps num">No. 02</div>
-    <div class="name">Greek Grilled Chicken</div><div class="price">$28</div>
+</div>
+<div id="p2" class="scene plate">
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <div class="frame"><div class="ph">
+    <img src="../kit/photos/chicken.jpg" style="object-position:50% 50%;transform-origin:50% 50%" data-z="1.4">
+  </div></div>
+  <div class="ptext">
+    <div class="topline"><span class="caps num">No. 02 <em>/ 04</em></span><span class="price">$28</span></div>
+    <span class="mask"><span class="line name">Greek Grilled Chicken</span></span>
     <div class="desc">Tender grilled chicken breast, grilled seasonal vegetables, traditional Greek lemon potatoes.</div>
-    <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon, in the potatoes</span></div>
-    <div class="rule"></div>
+    <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon potatoes</span></div>
   </div>
-  <div class="row" id="r3" style="top:1110px">
-    <div class="caps num">No. 03</div>
-    <div class="name">Garídes Lemonátes</div><div class="price">$30</div>
+</div>
+<div id="p3" class="scene plate">
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <div class="frame"><div class="ph">
+    <svg id="garidesArt" width="900" height="1000" viewBox="0 0 900 1000"></svg>
+    <div class="pill caps">Illustration</div>
+  </div></div>
+  <div class="ptext">
+    <div class="topline"><span class="caps num">No. 03 <em>/ 04</em></span><span class="price">$30</span></div>
+    <span class="mask"><span class="line name">Garídes Lemonátes</span></span>
     <div class="desc">Shrimp saut&eacute;ed in a lemon, garlic, olive oil and white wine sauce, served over pasta.</div>
     <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon</span><span class="tag"><b class="dot d-garlic"></b>Garlic</span><span class="tag"><b class="dot d-oil"></b>Olive oil</span></div>
-    <div class="rule"></div>
   </div>
-  <div class="row" id="r4" style="top:1430px">
-    <div class="caps num">No. 04</div>
-    <div class="name">Salmon &amp; Shrimp</div><div class="price">$35</div>
+</div>
+<div id="p4" class="scene plate">
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <div class="frame"><div class="ph">
+    <img src="../kit/photos/salmon-shrimp.jpg" style="object-position:50% 52%;transform-origin:50% 52%" data-z="1.06">
+  </div></div>
+  <div class="ptext">
+    <div class="topline"><span class="caps num">No. 04 <em>/ 04</em></span><span class="price">$35</span></div>
+    <span class="mask"><span class="line name">Salmon &amp; Shrimp</span></span>
     <div class="desc">Lemon butter garlic salmon and shrimp, over fluffy rice with fresh mixed vegetables.</div>
     <div class="tags caps"><span class="tag"><b class="dot d-lemon"></b>Lemon</span><span class="tag"><b class="dot d-garlic"></b>Garlic</span></div>
   </div>
@@ -283,7 +314,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   <svg class="abs" id="keyBot" style="left:90px;top:1300px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
 </div>
 
-<canvas id="grain" width="640" height="1060"></canvas>
 </div>
 
 <script>
@@ -320,9 +350,46 @@ const juice=[];(function(){const g=document.getElementById('juice');for(let i=0;
 // greek key strips
 document.querySelectorAll('.key').forEach(p=>{let d='M0 40 ';for(let x=0;x<900;x+=44){d+=`L${x+4} 40 L${x+4} 4 L${x+40} 4 L${x+40} 32 L${x+16} 32 L${x+16} 16 L${x+28} 16 L${x+28} 24 `;d+=`M${x+40} 40 `}p.setAttribute('d',d.replace(/M(\d+) 40 $/,''));});
 
+// ---------- Garides Lemonates illustrated plate ----------
+(function(){const S=document.getElementById('garidesArt'),r=mulberry32(4242);
+  el('rect',{x:0,y:0,width:900,height:1000,fill:'#1b56a6'},S);
+  // fine Greek-key inner border
+  const kd=[];for(let x=40;x<860;x+=40){kd.push(`M${x} 44 L${x} 30 L${x+32} 30 L${x+32} 52 L${x+12} 52 L${x+12} 40 L${x+22} 40`)}
+  el('path',{d:kd.join(' '),stroke:'#f7f3ea','stroke-width':3,fill:'none',opacity:.55},S);
+  el('path',{d:kd.join(' '),stroke:'#f7f3ea','stroke-width':3,fill:'none',opacity:.55,transform:'translate(0 918)'},S);
+  const C=el('g',{transform:'translate(450 500)'},S);
+  el('circle',{r:392,fill:'#0b2147',opacity:.35,transform:'translate(0 18)'},C);
+  el('circle',{r:390,fill:'#fbfaf6'},C);
+  el('circle',{r:300,fill:'#f1eee6'},C);
+  el('circle',{r:296,fill:'#fbfaf6'},C);
+  el('ellipse',{rx:250,ry:236,fill:'#f6e3a2',opacity:.75},C);   // sauce
+  for(let k=0;k<26;k++){const a=r()*6.28,d=r()*220;el('ellipse',{cx:Math.cos(a)*d,cy:Math.sin(a)*d,rx:8+r()*14,ry:5+r()*8,fill:'#e7b93a',opacity:.45},C)} // oil beads
+  // pasta nest
+  for(let k=0;k<70;k++){const a=r()*6.28,d=r()*170,x0=Math.cos(a)*d,y0=Math.sin(a)*d,a2=a+1.2+r()*2,d2=r()*190;
+    const x1=Math.cos(a2)*d2,y1=Math.sin(a2)*d2,cx=(x0+x1)/2+(r()-.5)*220,cy=(y0+y1)/2+(r()-.5)*220,dd=`M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    el('path',{d:dd,stroke:'#d9b45c','stroke-width':11,fill:'none','stroke-linecap':'round'},C);
+    el('path',{d:dd,stroke:'#f6dc96','stroke-width':7,fill:'none','stroke-linecap':'round'},C)}
+  // lemon wheels
+  [[-205,-150,62],[200,175,54]].forEach(([x,y,R])=>{const g=el('g',{transform:`translate(${x} ${y})`},C);
+    el('circle',{r:R,fill:'#efbd12'},g);el('circle',{r:R-5,fill:'#ffd84a'},g);el('circle',{r:R-10,fill:'#fff6d6'},g);
+    const sg=el('g',{},g);buildSegs(sg,4,R-14,8,false)});
+  // shrimp
+  for(let k=0;k<6;k++){const a=k/6*6.28+.3,d=k%2?95:150;const g=el('g',{class:'shrimpG'},C);
+    const gi=el('g',{transform:`translate(${(Math.cos(a)*d).toFixed(1)} ${(Math.sin(a)*d).toFixed(1)}) rotate(${(a*57.3+90).toFixed(1)})`},g);
+    const body='M-46 -6 A48 48 0 1 1 22 40';
+    el('path',{d:body,stroke:'#c9502c','stroke-width':40,fill:'none','stroke-linecap':'round'},gi);
+    el('path',{d:body,stroke:'#f2875a','stroke-width':33,fill:'none','stroke-linecap':'round'},gi);
+    el('path',{d:body,stroke:'#ffd2b8','stroke-width':33,fill:'none','stroke-dasharray':'3 15',opacity:.55},gi);
+    el('path',{d:'M-48 -10 A44 44 0 0 1 -20 -46',stroke:'#ffe2cf','stroke-width':7,fill:'none','stroke-linecap':'round',opacity:.8},gi);
+    el('path',{d:'M18 36 L 2 74 L 26 60 L 44 76 L 36 38 Z',fill:'#e2603a'},gi)}
+  // garlic slivers + parsley
+  for(let k=0;k<14;k++){const a=r()*6.28,d=40+r()*200;el('ellipse',{cx:Math.cos(a)*d,cy:Math.sin(a)*d,rx:9,ry:6,fill:'#fffaf0',stroke:'#e6d6b8','stroke-width':2,transform:`rotate(${r()*180} ${Math.cos(a)*d} ${Math.sin(a)*d})`},C)}
+  for(let k=0;k<60;k++){const a=r()*6.28,d=r()*250;el('circle',{cx:Math.cos(a)*d,cy:Math.sin(a)*d,r:3+r()*5,fill:k%3?'#4f8a2a':'#7fae3a'},C)}
+  el('ellipse',{cx:-160,cy:-250,rx:120,ry:26,fill:'#fff',opacity:.6,transform:'rotate(-35 -160 -250)'},C);
+})();
 // ---------- helpers ----------
 function prepDraw(sel){document.querySelectorAll(sel).forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=`${L} ${L}`;p.style.strokeDashoffset=L;p._L=L})}
-prepDraw('#cloveLines .draw');prepDraw('#roots .draw');prepDraw('#stream');prepDraw('#ribbon');prepDraw('#streamHi');prepDraw('#ribbonHi');prepDraw('#ruleUp');prepDraw('#ruleDn');prepDraw('#swash');prepDraw('.key');
+prepDraw('#cloveLines .draw');prepDraw('#roots .draw');prepDraw('#stream');prepDraw('#ribbon');prepDraw('#streamHi');prepDraw('#ribbonHi');prepDraw('#swash');prepDraw('.key');
 const F=n=>n/30;  // frames -> seconds
 const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
 const show=(id,f)=>tl.set(id,{visibility:'visible'},F(f));
@@ -344,101 +411,94 @@ tl.to(['#folio','#folioRule'],{opacity:0,duration:F(10)},F(400));
 show('#s1',0);
 tl.fromTo('#s1kick',{opacity:0,x:-30},{opacity:1,x:0,duration:F(14)},0);
 rise('#t1a',0,18); ls('#t1a',0,'.35em',26);
-rise('#t1b',5,18); ls('#t1b',5,'.5em',26);
-rise('#t2a',30,18); ls('#t2a',30,'.35em',26);
-rise('#t2b',35,18); ls('#t2b',35,'.5em',26);
-tl.fromTo('#s1rule',{scaleX:0},{scaleX:1,duration:F(26),ease:'expo.inOut'},F(30));
-fade('#s1foot',40,14,10);
-tl.to('#s1 .big',{x:-14,duration:F(60),ease:'none'},F(0));
-wipeOut('#s1',60,12);
+rise('#t1b',4,18); ls('#t1b',4,'.5em',24);
+rise('#t2a',15,18); ls('#t2a',15,'.35em',24);
+rise('#t2b',19,18); ls('#t2b',19,'.5em',24);
+tl.fromTo('#s1rule',{scaleX:0},{scaleX:1,duration:F(22),ease:'expo.inOut'},F(15));
+fade('#s1foot',24,12,10);
+tl.to('#s1 .big',{x:-14,duration:F(45),ease:'none'},F(0));
+wipeOut('#s1',45,12);
 
-// ---------- S2 lemon (beats 4-7) ----------
-wipeIn('#s2',60,12);
-tl.fromTo('#lemonRig',{rotation:-140,scale:.45,x:520,y:-80,transformOrigin:'400px 400px'},{rotation:-10,scale:1,x:0,y:0,duration:F(24),ease:'back.out(1.25)'},F(60));
-tl.to('#lemonRig',{rotation:-4,duration:F(26),ease:'sine.inOut'},F(84));
-tl.fromTo('#n2',{opacity:0},{opacity:1,duration:F(10)},F(62));
-rise('#w2',63,18); ls('#w2',63,'.35em',28);
-fade('#sb2',70,12,10);
-// the slice on beat 6 (f90): blade sweeps across, whole lemon gives way to the wheel
-tl.set('#blade',{opacity:1},F(86));
+// ---------- S2 lemon (beat 3 in, slice on beat 5) ----------
+wipeIn('#s2',45,12);
+tl.fromTo('#lemonRig',{rotation:-140,scale:.45,x:520,y:-80,transformOrigin:'400px 400px'},{rotation:-10,scale:1,x:0,y:0,duration:F(18),ease:'back.out(1.25)'},F(45));
+tl.to('#lemonRig',{rotation:-4,duration:F(20),ease:'sine.inOut'},F(63));
+tl.fromTo('#n2',{opacity:0},{opacity:1,duration:F(10)},F(47));
+rise('#w2',48,18); ls('#w2',48,'.35em',26);
+fade('#sb2',54,12,10);
+tl.set('#blade',{opacity:1},F(71));
 const SL={w:-380};
 tl.to(SL,{w:1180,duration:F(8),ease:'power2.inOut',onUpdate:()=>{
   document.getElementById('cWholeRect').setAttribute('x',SL.w);document.getElementById('cWheelRect').setAttribute('x',SL.w-2300);
-  const b=document.getElementById('blade');b.setAttribute('x1',SL.w);b.setAttribute('x2',SL.w)}},F(86));
-tl.to('#blade',{opacity:0,duration:F(4)},F(94));
-tl.fromTo('#wheel',{rotation:0,svgOrigin:'400 400'},{rotation:32,duration:F(34),ease:'power2.out',svgOrigin:'400 400'},F(90));
-tl.fromTo('#lemonRig',{scale:1},{scale:1.04,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(90));
-tl.fromTo('#sliceL',{opacity:0,x:0},{opacity:1,x:-250,duration:F(20),ease:'expo.out'},F(92));
-tl.fromTo('#sliceR',{opacity:0,x:0},{opacity:1,x:250,duration:F(20),ease:'expo.out'},F(94));
-juice.forEach((j,i)=>{const o={t:0};tl.fromTo(o,{t:0},{t:1,duration:F(18+i%5),ease:'power2.out',onUpdate:()=>{
+  const b=document.getElementById('blade');b.setAttribute('x1',SL.w);b.setAttribute('x2',SL.w)}},F(71));
+tl.to('#blade',{opacity:0,duration:F(4)},F(79));
+tl.fromTo('#wheel',{rotation:0,svgOrigin:'400 400'},{rotation:28,duration:F(24),ease:'power2.out',svgOrigin:'400 400'},F(75));
+tl.fromTo('#lemonRig',{scale:1},{scale:1.04,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(75));
+tl.fromTo('#sliceL',{opacity:0,x:0},{opacity:1,x:-250,duration:F(16),ease:'expo.out'},F(76));
+tl.fromTo('#sliceR',{opacity:0,x:0},{opacity:1,x:250,duration:F(16),ease:'expo.out'},F(77));
+juice.forEach((j,i)=>{const o={t:0};tl.fromTo(o,{t:0},{t:1,duration:F(14+i%5),ease:'power2.out',onUpdate:()=>{
   const ca=Math.cos(-32*Math.PI/180+Math.PI/2),sa=Math.sin(-32*Math.PI/180+Math.PI/2);
   const bx=400+ca*j.off*0.6,by=400+sa*j.off*0.6;
   j.c.setAttribute('cx',bx+Math.cos(j.ang)*j.d*o.t);j.c.setAttribute('cy',by+Math.sin(j.ang)*j.d*o.t+60*o.t*o.t);
-  j.c.setAttribute('opacity',o.t<=0?0:(1-o.t)) }},F(90+(i%4)))});
-wipeOut('#s2',120,12);
+  j.c.setAttribute('opacity',o.t<=0?0:(1-o.t)) }},F(75+(i%4)))});
+wipeOut('#s2',90,12);
 
-// ---------- S3 garlic (beats 8-10) ----------
-wipeIn('#s3',120,12);
+// ---------- S3 garlic (beat 6) ----------
+wipeIn('#s3',90,12);
 const GA={y:-760,r:24,sx:1,sy:1},CL={o:0,x:-200,y:-120,r:-60};
 const gUp=()=>{document.getElementById('garlicRig').setAttribute('transform',`translate(0 ${GA.y.toFixed(2)}) rotate(${GA.r.toFixed(3)} 400 450)`);
   document.getElementById('garlicSquash').setAttribute('transform',`translate(400 668) scale(${GA.sx.toFixed(4)} ${GA.sy.toFixed(4)}) translate(-400 -668)`);
   const c=document.getElementById('clove');c.setAttribute('transform',`translate(${CL.x.toFixed(2)} ${CL.y.toFixed(2)}) rotate(${CL.r.toFixed(3)} 660 640)`);c.setAttribute('opacity',CL.o.toFixed(3))};
 gUp();
-tl.fromTo(GA,{y:-760,r:24},{y:0,r:0,duration:F(22),ease:'back.out(1.3)',onUpdate:gUp},F(118));
-tl.fromTo(GA,{sx:1,sy:1},{sx:1.05,sy:.94,duration:F(4),yoyo:true,repeat:1,ease:'power2.out',onUpdate:gUp,immediateRender:false},F(138));
-tl.fromTo(CL,{o:0,x:-200,y:-120,r:-60},{o:1,x:40,y:20,r:14,duration:F(20),ease:'back.out(1.6)',onUpdate:gUp,immediateRender:false},F(135));
-tl.to('#cloveLines .draw',{strokeDashoffset:0,duration:F(20),stagger:F(1.5),ease:'power2.inOut'},F(126));
-tl.to('#roots .draw',{strokeDashoffset:0,duration:F(14),stagger:F(1),ease:'power2.out'},F(132));
-tl.fromTo('#n3',{opacity:0},{opacity:1,duration:F(10)},F(122));
-rise('#w3',123,18); ls('#w3',123,'.35em',28);
-fade('#sb3',130,12,10);
-wipeOut('#s3',165,12);
+tl.fromTo(GA,{y:-760,r:24},{y:0,r:0,duration:F(16),ease:'back.out(1.3)',onUpdate:gUp},F(88));
+tl.fromTo(GA,{sx:1,sy:1},{sx:1.05,sy:.94,duration:F(3),yoyo:true,repeat:1,ease:'power2.out',onUpdate:gUp,immediateRender:false},F(102));
+tl.fromTo(CL,{o:0,x:-200,y:-120,r:-60},{o:1,x:40,y:20,r:14,duration:F(14),ease:'back.out(1.6)',onUpdate:gUp,immediateRender:false},F(100));
+tl.to('#cloveLines .draw',{strokeDashoffset:0,duration:F(13),stagger:F(1),ease:'power2.inOut'},F(94));
+tl.to('#roots .draw',{strokeDashoffset:0,duration:F(10),stagger:F(1),ease:'power2.out'},F(98));
+tl.fromTo('#n3',{opacity:0},{opacity:1,duration:F(8)},F(91));
+rise('#w3',92,16); ls('#w3',92,'.35em',24);
+fade('#sb3',97,10,10);
+wipeOut('#s3',120,12);
 
-// ---------- S4 olive oil (beats 11-14) ----------
-wipeIn('#s4',165,12);
-show('#oilSvg',165);
-tl.to(['#stream','#streamHi'],{strokeDashoffset:0,duration:F(14),ease:'power2.in'},F(163));
-tl.fromTo('#drop',{opacity:0,attr:{cy:126}},{opacity:1,attr:{cy:640},duration:F(14),ease:'power2.in'},F(163));
-tl.to('#drop',{opacity:0,duration:F(3)},F(178));
-tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:0,duration:F(40),ease:'power1.inOut'},F(176));
-tl.fromTo('#n4',{opacity:0},{opacity:1,duration:F(10)},F(167));
-rise('#w4',168,18); ls('#w4',168,'.35em',28);
-fade('#sb4',176,12,10);
-tl.fromTo('#olives',{opacity:0,scale:.6,rotation:-20,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:F(20),ease:'back.out(1.6)'},F(196));
-// highlight shimmer along the ribbon (gloss travels)
-tl.fromTo('#ribbonHi',{opacity:.35},{opacity:.85,duration:F(10),yoyo:true,repeat:3,ease:'sine.inOut'},F(180));
-wipeOut('#s4',225,12);
+// ---------- S4 olive oil (beat 8) ----------
+wipeIn('#s4',120,12);
+show('#oilSvg',120);
+tl.to(['#stream','#streamHi'],{strokeDashoffset:0,duration:F(12),ease:'power2.in'},F(118));
+tl.fromTo('#drop',{opacity:0,attr:{cy:126}},{opacity:1,attr:{cy:640},duration:F(12),ease:'power2.in'},F(118));
+tl.to('#drop',{opacity:0,duration:F(3)},F(131));
+tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:0,duration:F(30),ease:'power1.inOut'},F(129));
+tl.fromTo('#n4',{opacity:0},{opacity:1,duration:F(8)},F(121));
+rise('#w4',122,16); ls('#w4',122,'.35em',24);
+fade('#sb4',128,10,10);
+tl.fromTo('#olives',{opacity:0,scale:.6,rotation:-20,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:F(16),ease:'back.out(1.6)'},F(144));
+tl.fromTo('#ribbonHi',{opacity:.35},{opacity:.85,duration:F(8),yoyo:true,repeat:3,ease:'sine.inOut'},F(132));
+wipeOut('#s4',165,12);
+// the ribbon pours itself away into the first plate's gold frame
+tl.to(['#stream','#streamHi'],{strokeDashoffset:()=>-document.getElementById('stream')._L,duration:F(10),ease:'power2.in'},F(160));
+tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:()=>-document.getElementById('ribbon')._L,duration:F(18),ease:'power2.inOut'},F(162));
+tl.set(['#stream','#streamHi','#ribbon','#ribbonHi'],{opacity:0},F(181));
+hide('#oilSvg',182);
 
-// ---------- S5 index (beats 15-22) ----------
-// the ribbon pours itself into the index rule
-tl.to(['#stream','#streamHi'],{strokeDashoffset:()=>-document.getElementById('stream')._L,duration:F(14),ease:'power2.in'},F(221));
-tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:()=>-document.getElementById('ribbon')._L,duration:F(26),ease:'power2.inOut'},F(225));
-tl.set(['#stream','#streamHi'],{opacity:0},F(236));
-tl.set(['#ribbon','#ribbonHi'],{opacity:0},F(252));
-tl.to('#ruleUp',{strokeDashoffset:0,duration:F(30),ease:'power2.inOut'},F(232));
-tl.to('#ruleDn',{strokeDashoffset:0,duration:F(20),ease:'power2.out'},F(240));
-wipeIn('#s5',225,12);
-tl.fromTo('#ih1',{opacity:0,x:-20},{opacity:1,x:0,duration:F(12)},F(225));
-rise('#ih2',226,18); ls('#ih2',226,'.35em',28);
-const dots=document.getElementById('ruleDots');
-['#r1','#r2','#r3','#r4'].forEach((id,i)=>{
-  const f=240+i*15, top=470+i*320;
-  const d=el('circle',{cx:100,cy:top+14,r:12,fill:'#f7f3ea',stroke:'#d49a12','stroke-width':4},dots);
-  tl.fromTo(d,{scale:0,svgOrigin:`100 ${top+14}`},{scale:1,duration:F(12),ease:'back.out(3)',svgOrigin:`100 ${top+14}`},F(f));
-  wipeL(id+' .num',f,14);
-  wipeL(id+' .name',f+1,20); ls(id+' .name',f+1,'.3em',26);
-  tl.fromTo(id+' .price',{opacity:0,y:30},{opacity:1,y:0,duration:F(14),ease:'expo.out'},F(f+5));
-  tl.fromTo(id+' .desc',{clipPath:'inset(0% 0% 100% 0%)',y:14},{clipPath:'inset(0% 0% -10% 0%)',y:0,duration:F(16),ease:'expo.out'},F(f+5));
-  tl.fromTo(id+' .tag',{opacity:0,x:-16},{opacity:1,x:0,duration:F(12),stagger:F(3)},F(f+9));
-  if(document.querySelector(id+' .rule')) tl.fromTo(id+' .rule',{scaleX:0},{scaleX:1,duration:F(24),ease:'expo.inOut'},F(f+4));
+// ---------- plates: the four specials (beats 11, 14, 17, 20) ----------
+document.querySelectorAll('.gframe rect').forEach(r=>{const Lr=2*(932+1032);r.style.strokeDasharray=`${Lr} ${Lr}`;r.style.strokeDashoffset=Lr});
+['#p1','#p2','#p3','#p4'].forEach((id,i)=>{
+  const b=165+i*45, end=b+45;
+  show(id,b-2);
+  const dir=i%2?'inset(100% 0% 0% 0%)':'inset(0% 100% 0% 0%)';
+  tl.fromTo(id+' .frame',{clipPath:dir,y:40},{clipPath:'inset(0% 0% 0% 0%)',y:0,duration:F(14),ease:'expo.inOut'},F(b-2));
+  const img=document.querySelector(id+' img');
+  if(img){const z=+img.dataset.z;tl.fromTo(img,{scale:z+0.12},{scale:z,duration:F(52),ease:'power2.out'},F(b-2));}
+  else{tl.fromTo('#garidesArt',{scale:1.12,transformOrigin:'50% 50%'},{scale:1,duration:F(52),ease:'power2.out'},F(b-2));
+       tl.fromTo('#garidesArt .shrimpG',{opacity:0,scale:.6,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:F(12),stagger:F(2),ease:'back.out(2)'},F(b+4));}
+  tl.to(id+' .gframe rect',{strokeDashoffset:0,duration:F(22),ease:'power2.inOut'},F(b));
+  tl.fromTo(id+' .topline',{opacity:0,y:16},{opacity:1,y:0,duration:F(12)},F(b+3));
+  rise(id+' .name',b+4,18); ls(id+' .name',b+4,'.3em',24);
+  tl.fromTo(id+' .desc',{clipPath:'inset(0% 0% 100% 0%)',y:14},{clipPath:'inset(0% 0% -10% 0%)',y:0,duration:F(16),ease:'expo.out'},F(b+8));
+  tl.fromTo(id+' .tag',{opacity:0,x:-16},{opacity:1,x:0,duration:F(12),stagger:F(3)},F(b+12));
+  tl.fromTo(id+' .dot',{scale:1},{scale:1.6,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(b+16));
+  tl.to(id,{clipPath:'inset(0% 0% 100% 0%)',duration:F(10),ease:'expo.inOut'},F(end-6));
+  hide(id,end+4);
 });
-// beat 21: the three ingredients light up across the index
-[['.d-lemon',315],['.d-garlic',318],['.d-oil',321]].forEach(([c,f])=>{
-  tl.fromTo('#s5 '+c,{scale:1},{scale:1.7,duration:F(5),yoyo:true,repeat:1,ease:'power2.out'},F(f));
-});
-tl.to('#oilSvg',{opacity:0,duration:F(10)},F(341));
-hide('#oilSvg',352);
-wipeOut('#s5',345,12);
 
 // ---------- S6 CTA (beats 23-26) ----------
 wipeIn('#s6',345,12);

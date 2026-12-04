@@ -1,8 +1,8 @@
 # Mikonos ad 03 "The Ingredients": slower, elegant arrangement adapted from kit/audio/greek.py.
 # Original melody, D Hijaz, 120 BPM grid (beat n = frame 15n), 15 s, but played half-time and sparse:
 # drone pad, harp-like bouzouki arpeggio, soft half-time pulse, bell chimes on the edit's hits.
-# Hit map (beats): 0 & 2 title words, 4 lemon in, 6 slice, 8 garlic, 11 oil pour,
-# 15 index header, 16/17/18/19 index rows, 21 ingredient pulse, 23 CTA, 27 end card.
+# Hit map (beats): 0 & 1 title lines, 3 lemon in, 5 slice, 6 garlic, 8 oil pour,
+# 11/14/17/20 the four dish plates, 23 CTA, 27 end card.
 import numpy as np, wave, sys
 SR=44100; B=0.5; N=int(SR*15.0); out=np.zeros(N)
 rng=np.random.default_rng(7)
@@ -62,7 +62,7 @@ def chord(root,minor=False,g=0.4,dur=1.6):
 add(pad([0,7,12],15.0,0.10),0)
 # opening: two title words
 add(chord(0,False,0.55),0); add(bell(12,0.35),0); add(boom(0.45),0)
-add(chord(5,True,0.5),2*B); add(bell(7,0.3),2*B); add(boom(0.4),2*B)
+add(chord(5,True,0.5),1*B); add(bell(7,0.3),1*B); add(boom(0.4),1*B)
 # harp arpeggio pulse (8ths) from beat 4 to 26, chord per 2 beats
 prog={4:0,6:0,8:5,10:5,12:-2,14:0,16:0,18:5,20:-2,22:0,24:0,26:0}
 shape=[0,7,12,16,19,16,12,7]
@@ -82,14 +82,13 @@ mel=[(4,7,1.0,False),(5,8,0.5,False),(5.5,7,0.5,False),(6,12,1.5,True),
      (15,7,1.8,True),(17,8,1.8,True),(19,10,1.8,True),(21,12,1.8,True),
      (23,12,1.0,False),(24,10,0.5,False),(24.5,8,0.5,False),(25,7,1.0,False),(26,4,0.5,False),(26.5,1,0.5,False)]
 for b,s,d,tr in mel: add(bouz(s,d*B,0.55,tr),b*B)
-# hits
-add(bell(7,0.3),4*B); add(boom(0.35),4*B)
-add(swish(0.3,0.22),6*B); add(bell(16,0.35),6*B); add(boom(0.35),6*B)       # the slice
-add(bell(12,0.3),8*B); add(boom(0.35),8*B)
-add(swish(1.0,0.08,True),9*B); add(bell(19,0.3),11*B); add(boom(0.4),11*B)  # the pour
-add(bell(7,0.25),15*B)
-for k,b in enumerate((16,17,18,19)): add(bell([0,4,7,12][k]+12,0.28),b*B)
-add(bell(16,0.2),21*B)
+# hits (edit v2: photo plates)
+add(bell(7,0.3),3*B); add(boom(0.35),3*B)                                   # lemon in
+add(swish(0.3,0.22),5*B); add(bell(16,0.35),5*B); add(boom(0.35),5*B)       # the slice
+add(bell(12,0.3),6*B); add(boom(0.35),6*B)                                  # garlic
+add(swish(0.5,0.08,True),7*B); add(bell(19,0.3),8*B); add(boom(0.4),8*B)    # the pour
+for k,b in enumerate((11,14,17,20)):                                        # the four plates
+    add(bell([0,4,7,12][k]+12,0.3),b*B); add(boom(0.4),b*B); add(swish(0.25,0.12),b*B-0.05)
 add(swish(1.0,0.08,True),22*B)
 add(chord(0,False,0.6,2.0),23*B); add(boom(0.6),23*B); add(bell(12,0.35),23*B)
 # ending cadence

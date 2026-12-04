@@ -48,6 +48,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 .sec{position:absolute;left:0;width:1080px;text-align:center;font-family:Anton;line-height:1;letter-spacing:3px}
 .rays{position:absolute;left:540px;width:0;height:0}
 .icon{position:absolute}
+.pcard{position:absolute;width:584px;padding:22px 22px 0;background:#f7f3ea;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 8px 0 rgba(5,13,31,.35)}
+.ph{position:relative;width:540px;height:460px;border-radius:10px;overflow:hidden;background:#0b2147}
+.cap{height:66px;display:flex;align-items:center;justify-content:space-between;font:700 25px/1 "DejaVu Sans Mono";color:#0b2147;letter-spacing:.5px}
+.cp{color:#e8410f}
+.side{position:absolute;top:1000px;width:400px;text-align:center}
+.sl{font:400 84px/1.02 Anton;color:#f7f3ea;letter-spacing:2px;text-shadow:0 8px 0 rgba(5,13,31,.5);white-space:nowrap}
+.badge{margin:34px auto 0;width:210px;height:210px;border-radius:50%;background:#e8410f;border:7px solid #f7f3ea;box-shadow:0 12px 0 rgba(5,13,31,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7f3ea}
+.bp{font:400 100px/1 Anton}.bs{font:700 20px/1 "DejaVu Sans Mono";letter-spacing:4px;margin-top:6px}
+.panelw{position:absolute;left:0;top:1515px;width:1080px;text-align:center}
+.panel{display:inline-block;font-family:Anton;line-height:1;padding:14px 46px 20px;border-radius:14px;box-shadow:0 14px 0 rgba(5,13,31,.5);letter-spacing:2px}
+.panel span{display:inline-block}
+
 
 #intro{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #intro .w{position:absolute;left:0;width:1080px;text-align:center;font-family:Anton;line-height:.9}
@@ -116,8 +128,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
   <div class="w" id="w3" style="top:1545px;font-size:280px;color:#ff8a1f">ORDER.</div>
 </div>
 
-<div id="callouts"></div>
 <canvas id="fx" width="1080" height="1920"></canvas>
+<div id="callouts"></div>
 
 <div id="end">
   <div id="cardsh"></div>
@@ -196,12 +208,18 @@ const ICONS={
 
 // ---------- callouts ----------
 const ITEMS=[
- {b:5,  word:'CRISPY', size:300, col:'#f2c46d', sec:'+ HOMEMADE TZATZIKI', secCol:'#cfe08a', tag:'KOLOKYTHAKIA TIGANITA · $15', icon:'chips', ix:740, iy:1030, rot:-6},
- {b:9,  word:'GRILLED',size:270, col:'#f7f3ea', sec:'+ LEMON POTATOES',    secCol:'#ffd84a', tag:'GREEK GRILLED CHICKEN · $28', icon:'grill', ix:40,  iy:1030, rot:5},
- {b:13, word:'LEMON',  size:300, col:'#ffd84a', sec:'GARLIC · WHITE WINE', secCol:'#f7f3ea', tag:'GARÍDES LEMONÁTES · $30',      icon:'shrimp',ix:740, iy:1030, rot:-5},
- {b:17, word:'BUTTER', size:300, col:'#ff8a1f', sec:'LEMON · GARLIC',      secCol:'#f2c46d', tag:'SALMON & SHRIMP · $35',      icon:'fish',  ix:30,  iy:1040, rot:4},
- {b:20, word:'ONE GREAT NIGHT OUT', size:190, col:'#f7f3ea', sec:'TOTAL:', secCol:'#f2c46d', tag:null, icon:null, rot:-3, total:true}
+ {b:5,  word:'CRISPY', size:220, pan:'#f2c46d', ink:'#050d1f', sec:['+ HOMEMADE','TZATZIKI'], secCol:'#cfe08a', tag:'KOLOKYTHAKIA TIGANITA', price:'$15', img:'zucchini-chips.jpg', pos:'50% 60%', z:1.4, zo:'48% 58%', side:'L', rot:-5},
+ {b:9,  word:'GRILLED',size:210, pan:'#f7f3ea', ink:'#0b2147', sec:['+ LEMON','POTATOES'],   secCol:'#ffd84a', tag:'GREEK GRILLED CHICKEN', price:'$28', img:'chicken.jpg', pos:'50% 50%', z:1.12, zo:'50% 50%', side:'R', rot:4},
+ {b:13, word:'LEMON',  size:220, pan:'#ffd84a', ink:'#050d1f', sec:['GARLIC ·','WHITE WINE'], secCol:'#f7f3ea', tag:'GARÍDES LEMONÁTES', price:'$30', img:null, side:'L', rot:-4},
+ {b:17, word:'BUTTER', size:220, pan:'#ff8a1f', ink:'#050d1f', sec:['LEMON ·','GARLIC'],      secCol:'#f2c46d', tag:'SALMON & SHRIMP', price:'$35', img:'salmon-shrimp.jpg', pos:'50% 55%', z:1.3, zo:'60% 52%', side:'R', rot:5},
+ {b:20, word:'ONE GREAT NIGHT OUT', size:190, col:'#f7f3ea', sec:'TOTAL:', secCol:'#f2c46d', rot:-3, total:true}
 ];
+const ILLU=`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#1b56a6,#0b2147 75%)">
+  <svg viewBox="0 0 540 460" width="540" height="460" style="position:absolute;inset:0">${(()=>{let d='';for(let x=0;x<540;x+=36){d+=`M${x} 30 V6 H${x+27} V24 H${x+9} V12 H${x+18} V18 `}return `<path d="${d}" fill="none" stroke="#f2c46d" stroke-width="3" opacity=".5"/><path d="${d}" fill="none" stroke="#f2c46d" stroke-width="3" opacity=".5" transform="translate(0 424)"/>`})()}
+  <ellipse cx="270" cy="236" rx="200" ry="170" fill="#f7f3ea" stroke="#050d1f" stroke-width="8"/><ellipse cx="270" cy="236" rx="160" ry="134" fill="none" stroke="#1b56a6" stroke-width="5"/>
+  <path d="M170 250 q40 -60 100 -20 t100 0 M180 280 q50 -50 100 -10 t90 -10 M200 215 q40 -40 80 -10 t80 0" stroke="#f2c46d" stroke-width="12" fill="none" stroke-linecap="round"/></svg>
+  <div style="position:absolute;left:105px;top:55px;width:330px;height:330px">${ICONS.shrimp.replace('width="300" height="300"','width="330" height="330"')}</div>
+  <div style="position:absolute;left:340px;top:250px;width:190px;height:190px">${ICONS.lemon.replace('width="300" height="300"','width="190" height="190"')}</div></div>`;
 const CO=$('#callouts');
 ITEMS.forEach((it,i)=>{
   const el=document.createElement('div');el.className='callout';el.id='co'+i;
@@ -215,12 +233,19 @@ ITEMS.forEach((it,i)=>{
       <div class="big" style="top:1240px;font-size:${it.size}px;line-height:.92;color:${it.col};padding:0 60px">${letters.replace('<span>&nbsp;</span><span>N','<br><span>N')}</div>
     </div>`;
   } else {
+    const cx= it.side==='L'?50:446, sx= it.side==='L'?650:30;
+    const ph= it.img?`<img src="../kit/photos/${it.img}" style="width:540px;height:460px;object-fit:cover;object-position:${it.pos};display:block;transform:scale(${it.z});transform-origin:${it.zo}">`:ILLU;
     el.innerHTML=`<div class="co-in" style="top:0;height:1920px">
-      <svg class="rays" style="top:1450px;overflow:visible" id="${raysId}">${rays}</svg>
-      <div class="big" style="top:1330px;font-size:${it.size}px;color:${it.col}">${letters}</div>
-      <div class="sec" style="top:${1330+it.size*0.86+14}px;font-size:92px;color:${it.secCol}">${it.sec}</div>
-      <div class="tag" style="top:1785px">${it.tag}</div>
-      <div class="icon" style="left:${it.ix}px;top:${it.iy}px;width:300px;height:300px">${ICONS[it.icon]}</div>
+      <svg class="rays" style="top:1250px;overflow:visible" id="${raysId}">${rays}</svg>
+      <div class="pcard" style="left:${cx}px;top:950px">
+        <div class="ph">${ph}</div>
+        <div class="cap"><span>${it.tag}</span><span class="cp">${it.price}</span></div>
+      </div>
+      <div class="side" style="left:${sx}px">
+        <div class="sl">${it.sec[0]}</div><div class="sl" style="color:${it.secCol}">${it.sec[1]}</div>
+        <div class="badge"><div class="bp">${it.price}</div><div class="bs">SPECIAL</div></div>
+      </div>
+      <div class="panelw"><div class="panel" style="background:${it.pan};color:${it.ink};font-size:${it.size}px">${letters}</div></div>
     </div>`;
   }
   CO.appendChild(el);
@@ -243,24 +268,30 @@ tl.to(['#w1','#w2','#w3'],{x:i=>[-1300,1300,-1300][i],skewX:i=>[20,-20,20][i],du
 tl.to(P,{flash:.55,duration:T(1),ease:'none'},T(45)).to(P,{flash:0,duration:T(10),ease:'power2.out'},T(46));
 
 ITEMS.forEach((it,i)=>{
-  const f0=15*it.b, id='#co'+i, last=i===ITEMS.length-1;
-  const big=`${id} .big`, spans=`${id} .big span`, sec=`${id} .sec`, tag=`${id} .tag`, ic=`${id} .icon`, rays=`#rays${i}`;
+  const f0=15*it.b, id='#co'+i, last=i===ITEMS.length-1, rays=`#rays${i}`;
   tl.set(id,{opacity:1},0);
-  tl.fromTo(`${id} .co-in`,{rotation:0},{rotation:it.rot,duration:T(8),ease:'back.out(3)',transformOrigin:'540px 1500px'},T(f0));
-  tl.fromTo(spans,{y:260,scale:.2,opacity:0,rotation:()=>0},{y:0,scale:1,opacity:1,duration:T(9),ease:'back.out(2.6)',stagger:T(it.total?.7:1.1)},T(f0));
-  tl.fromTo(big,{scale:1.5},{scale:1,duration:T(14),ease:'expo.out',transformOrigin:'50% 50%'},T(f0));
-  tl.fromTo(sec,{opacity:0,y:60,scale:it.total?1.6:.6},{opacity:1,y:0,scale:1,duration:T(8),ease:'back.out(2)'},T(it.total?f0-6:f0+5));
-  if(tag) tl.fromTo(tag,{opacity:0,y:40,scaleX:.3},{opacity:1,y:0,scaleX:1,duration:T(8),ease:'back.out(2)',xPercent:-50,x:0},T(f0+9));
-  if(it.icon) tl.fromTo(ic,{scale:0,rotation:-60,opacity:0},{scale:1,rotation:it.rot*2,opacity:1,duration:T(14),ease:'elastic.out(1,0.45)',transformOrigin:'50% 50%'},T(f0+3));
-  if(it.icon) tl.to(ic,{y:-30,rotation:it.rot*-1.5,duration:T(30),ease:'sine.inOut'},T(f0+17));
-  tl.fromTo(rays,{scale:0,opacity:0},{scale:1.25,opacity:1,duration:T(12),ease:'expo.out'},T(f0));
-  // exit
-  const fx = last ? 322 : (i===3 ? 281 : 15*(it.b+4)-17);
   const dir = i%2? 1:-1;
-  tl.to(`${id} .co-in`,{x:dir*1400,skewX:-dir*25,duration:T(9),ease:'power3.in'},T(fx));
+  if(it.total){
+    const big=`${id} .big`, spans=`${id} .big span`, sec=`${id} .sec`;
+    tl.fromTo(`${id} .co-in`,{rotation:0},{rotation:it.rot,duration:T(8),ease:'back.out(3)',transformOrigin:'540px 1500px'},T(f0));
+    tl.fromTo(spans,{y:260,scale:.2,opacity:0},{y:0,scale:1,opacity:1,duration:T(9),ease:'back.out(2.6)',stagger:T(.7)},T(f0));
+    tl.fromTo(big,{scale:1.5},{scale:1,duration:T(14),ease:'expo.out',transformOrigin:'50% 50%'},T(f0));
+    tl.fromTo(sec,{opacity:0,y:60,scale:1.6},{opacity:1,y:0,scale:1,duration:T(8),ease:'back.out(2)'},T(f0-6));
+    tl.to(P,{flash:.45,duration:T(1),ease:'none'},T(f0)).to(P,{flash:0,duration:T(8),ease:'power2.out'},T(f0+1));
+  } else {
+    const card=`${id} .pcard`, panel=`${id} .panel`, spans=`${id} .panel span`, sl=`${id} .sl`, badge=`${id} .badge`;
+    // photo card slams in with a tilt (whole photo moves/rotates only; never above native size)
+    tl.fromTo(card,{scale:1.5,rotation:it.rot*6,y:-160,x:-dir*80,opacity:0},{scale:1,rotation:it.rot,y:0,x:0,opacity:1,duration:T(10),ease:'back.out(1.7)',transformOrigin:'50% 50%'},T(f0-2));
+    tl.to(card,{scale:1.04,rotation:it.rot*0.6,duration:T(34),ease:'sine.inOut'},T(f0+8));
+    tl.fromTo(panel,{scaleX:.1,opacity:0,rotation:0},{scaleX:1,opacity:1,rotation:dir*2.5,duration:T(8),ease:'back.out(2.2)',transformOrigin:'50% 50%'},T(f0+1));
+    tl.fromTo(spans,{y:140,opacity:0},{y:0,opacity:1,duration:T(8),ease:'back.out(2.6)',stagger:T(1)},T(f0+2));
+    tl.fromTo(sl,{x:-dir*220,opacity:0},{x:0,opacity:1,duration:T(8),ease:'back.out(2)',stagger:T(2)},T(f0+5));
+    tl.fromTo(badge,{scale:0,rotation:-90},{scale:1,rotation:dir*-10,duration:T(14),ease:'elastic.out(1,0.5)',transformOrigin:'50% 50%'},T(f0+8));
+  }
+  tl.fromTo(rays,{scale:0,opacity:0},{scale:1.25,opacity:1,duration:T(12),ease:'expo.out'},T(f0));
+  const fx = last ? 322 : (i===3 ? 281 : 15*(it.b+4)-17);
+  tl.to(`${id} .co-in`,{x:dir*1400,rotation:dir*10,duration:T(9),ease:'power3.in',transformOrigin:'540px 1400px'},T(fx));
   tl.to(rays,{opacity:0,duration:T(6)},T(fx));
-  // flash on hit
-  tl.to(P,{flash:it.total?.45:.28,duration:T(1),ease:'none'},T(f0)).to(P,{flash:0,duration:T(8),ease:'power2.out'},T(f0+1));
 });
 // riser: zoom out to full receipt
 tl.to(P,{ov:1,duration:T(26),ease:'power2.inOut'},T(314));
@@ -318,7 +349,7 @@ function zig(w,h,top,bottom){ // clip polygon with zigzag edges
 
 // ---------- particles ----------
 const cx=$('#fx').getContext('2d');
-const BURSTS=[...ITEMS.map(it=>({f:15*it.b,x:540,y:1450,n:46,seed:it.b})),{f:45,x:540,y:440,n:40,seed:3},{f:345,x:540,y:150,n:70,seed:23,paper:true}];
+const BURSTS=[...ITEMS.map(it=>({f:15*it.b,x:540,y:1250,n:46,seed:it.b})),{f:45,x:540,y:440,n:40,seed:3},{f:345,x:540,y:150,n:70,seed:23,paper:true}];
 const PCOL=['#f2c46d','#ff8a1f','#ffd84a','#cfe08a','#f7f3ea','#e8410f'];
 function drawFx(f){
   cx.clearRect(0,0,1080,1920);
