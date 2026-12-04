@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<title>Mikonos 03 - The Ingredients</title>
+<title>Mikonos 03 - The Holiday Issue</title>
 <link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/400.css">
 <link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/400-italic.css">
 <link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/600-italic.css">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../kit/node_modules/@fontsource/montserrat/600.css">
 <script src="../kit/node_modules/gsap/dist/gsap.min.js"></script>
 <style>
-:root{--paper:#f7f3ea;--navy:#0b2147;--ink:#050d1f;--blue:#1b56a6;--lemon:#ffd84a;--gold:#f2c46d;--olive:#7fae3a}
+:root{--paper:#f7f3ea;--navy:#0b2147;--ink:#050d1f;--blue:#1b56a6;--lemon:#ffd84a;--gold:#f2c46d;--olive:#7fae3a;--red:#c8102e;--red2:#8d0a20;--pine:#1f5a3a}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);color:var(--navy)}
@@ -22,6 +22,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 .abs{position:absolute}
 #vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%,rgba(120,100,60,.10) 100%);pointer-events:none}
 #grain{position:absolute;left:-100px;top:-100px;width:1280px;height:2120px;mix-blend-mode:multiply;opacity:.6;pointer-events:none}
+#snow{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.foil{background:linear-gradient(105deg,#7a4f08 0%,#b9852a 20%,#e9c46a 34%,#fff3cf 44%,#e2b24c 54%,#a2701a 72%,#7a4f08 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
 #folio{position:absolute;left:90px;right:90px;top:84px;display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:19px}
 #folioRule{position:absolute;left:90px;right:90px;top:124px;height:1px;background:var(--navy);opacity:.35;transform-origin:left}
 .mask{display:block;overflow:hidden;padding-bottom:.08em}
@@ -50,12 +52,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 .d-oil{background:#d9a92a;box-shadow:inset 0 0 0 2px #a97c0c}
 .row .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--navy);opacity:.22;transform-origin:left}
 /* plates */
-.plate .frame{position:absolute;left:90px;top:170px;width:900px;height:1000px;box-shadow:0 30px 60px rgba(60,45,15,.22),0 4px 10px rgba(60,45,15,.12)}
+.plate .frame{position:absolute;left:90px;top:230px;width:900px;height:1000px;box-shadow:0 30px 60px rgba(60,45,15,.22),0 4px 10px rgba(60,45,15,.12)}
 .plate .ph{position:absolute;inset:0;overflow:hidden;background:#0b2147}
 .plate .ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
 .plate .gframe{position:absolute;left:0;top:0}
 .plate .pill{position:absolute;right:24px;bottom:24px;background:#f7f3ea;color:#0b2147;font-size:15px;padding:10px 16px;letter-spacing:.24em}
-.ptext{position:absolute;left:90px;top:1222px;width:900px}
+.ptext{position:absolute;left:90px;top:1292px;width:900px}
 .ptext .topline{display:flex;justify-content:space-between;align-items:baseline}
 .ptext .num{color:var(--blue);font-size:22px}
 .ptext .num em{font-style:normal;opacity:.5}
@@ -70,27 +72,30 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 #cta .l{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:128px;line-height:1.08;white-space:nowrap;color:var(--navy)}
 #cta .ao{font-size:220px;color:var(--blue);font-weight:700;line-height:1.1}
 /* end card */
-#wordmark{position:absolute;left:0;right:0;top:760px;text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:150px;line-height:1;letter-spacing:.14em;padding-left:.14em;color:var(--navy);white-space:nowrap}
+#kala{position:absolute;left:0;right:0;top:1352px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:100px;line-height:1.1;color:var(--red);white-space:nowrap}
+#pfoot{position:absolute;left:0;right:0;top:1712px;display:flex;justify-content:center;align-items:center;gap:26px;color:var(--red);font-size:19px;visibility:hidden}
+#wordmark{position:absolute;left:0;right:0;top:752px;text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:150px;line-height:1;letter-spacing:.14em;padding-left:.14em;color:var(--navy);white-space:nowrap}
 </style></head>
 <body><div id="stage">
 <canvas id="grain" width="640" height="1060"></canvas>
 <div id="vignette"></div>
+<canvas id="snow" width="1080" height="1920"></canvas>
 
 <!-- persistent folio -->
-<div id="folio" class="caps"><span>Mikonos</span><span>The Ingredients Issue</span></div>
+<div id="folio" class="caps"><span>Mikonos</span><span>The Holiday Issue</span></div>
 <div id="folioRule"></div>
 
 <!-- S1 title -->
 <div id="s1" class="scene">
-  <div class="abs caps" id="s1kick" style="left:90px;top:440px;color:var(--blue);font-size:22px">A study in three parts</div>
-  <div class="abs" style="left:78px;top:500px">
-    <span class="mask"><span class="line big" id="t1a" style="font-size:300px">Three</span></span>
-    <span class="mask"><span class="line big" id="t1b" style="font-size:150px;margin-left:110px">ingredients.</span></span>
+  <div class="abs caps" id="s1kick" style="left:90px;top:400px;color:var(--red);font-size:22px">Three ingredients &nbsp;&middot;&nbsp; Four specials</div>
+  <div class="abs" style="left:78px;top:470px">
+    <span class="mask"><span class="line big" id="t1a" style="font-size:150px">The</span></span>
+    <span class="mask"><span class="line big foil" id="t1b" style="font-size:270px;margin-left:40px">Holiday</span></span>
   </div>
-  <div class="abs" style="left:78px;top:1020px">
-    <span class="mask"><span class="line big" id="t2a" style="font-size:300px;color:var(--blue)">Four</span></span>
-    <span class="mask"><span class="line big" id="t2b" style="font-size:150px;margin-left:110px;color:var(--blue)">specials.</span></span>
+  <div class="abs" style="left:78px;top:930px">
+    <span class="mask"><span class="line big" id="t2a" style="font-size:300px;margin-left:200px;color:var(--blue)">Issue.</span></span>
   </div>
+  <svg class="abs" id="coverGarland" style="left:0;top:1240px" width="1080" height="200" viewBox="0 1240 1080 200"></svg>
   <div class="abs" id="s1rule" style="left:90px;top:1500px;width:900px;height:2px;background:var(--navy);transform-origin:left"></div>
   <div class="abs caps" id="s1foot" style="left:90px;top:1530px;font-size:19px;opacity:.7">Lemon &nbsp;&middot;&nbsp; Garlic &nbsp;&middot;&nbsp; Olive oil</div>
 </div>
@@ -234,7 +239,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 <!-- S5 index -->
 <!-- plates: the four specials -->
 <div id="p1" class="scene plate">
-  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="214" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/><g class="garland"></g></svg>
   <div class="frame"><div class="ph">
     <img src="../kit/photos/zucchini-chips.jpg" style="object-position:52% 58%;transform-origin:52% 58%" data-z="1.25">
   </div></div>
@@ -246,7 +251,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   </div>
 </div>
 <div id="p2" class="scene plate">
-  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="214" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/><g class="garland"></g></svg>
   <div class="frame"><div class="ph">
     <img src="../kit/photos/chicken.jpg" style="object-position:50% 50%;transform-origin:50% 50%" data-z="1.4">
   </div></div>
@@ -258,7 +263,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   </div>
 </div>
 <div id="p3" class="scene plate">
-  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="214" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/><g class="garland"></g></svg>
   <div class="frame"><div class="ph">
     <img src="../kit/photos/garides-lemonates.jpg" style="object-position:50% 44%;transform-origin:50% 44%" data-z="1.38" data-p="0.07">
   </div></div>
@@ -270,7 +275,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   </div>
 </div>
 <div id="p4" class="scene plate">
-  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="154" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/></svg>
+  <svg class="gframe" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="74" y="214" width="932" height="1032" fill="none" stroke="#d49a12" stroke-width="3"/><g class="garland"></g></svg>
   <div class="frame"><div class="ph">
     <img src="../kit/photos/salmon-shrimp.jpg" style="object-position:50% 52%;transform-origin:50% 52%" data-z="1.06">
   </div></div>
@@ -282,6 +287,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   </div>
 </div>
 
+<div id="pfoot" class="caps"><svg width="120" height="40" viewBox="0 0 120 40" class="sprigL"></svg><span>Holiday Specials</span><svg width="120" height="40" viewBox="0 0 120 40" class="sprigR"></svg></div>
+
 <!-- S6 CTA -->
 <div id="s6" class="scene">
   <div class="abs caps" id="ps" style="left:0;right:0;top:380px;text-align:center;color:var(--blue);font-size:22px">P.S.</div>
@@ -292,7 +299,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
     <span class="mask" style="padding-bottom:.02em"><span class="line l ao" id="c4">all out!!</span></span>
   </div>
   <svg class="abs" style="left:190px;top:1190px" width="700" height="80" viewBox="0 0 700 80">
-    <path id="swash" d="M10 50 C 150 20 300 70 420 40 C 520 16 610 30 690 44" stroke="#ffd84a" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path id="swash" d="M10 50 C 150 20 300 70 420 40 C 520 16 610 30 690 44" stroke="#c8102e" stroke-width="16" fill="none" stroke-linecap="round"/>
   </svg>
   <svg id="ctaLemon" class="abs" style="left:440px;top:1360px" width="200" height="200" viewBox="-110 -110 220 220">
     <circle r="100" fill="#efbd12"/><circle r="95" fill="#ffd84a"/><circle r="90" fill="#fff6d6"/><g class="segs small"></g><circle r="9" fill="#fff6d6"/>
@@ -301,16 +308,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 
 <!-- S7 end card -->
 <div id="s7" class="scene">
-  <svg class="abs" id="keyTop" style="left:90px;top:520px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
-  <svg class="abs" id="endLemon" style="left:470px;top:600px" width="140" height="140" viewBox="-110 -110 220 220">
+  <svg class="abs" id="keyTop" style="left:90px;top:316px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
+  <svg class="abs" id="wreath" style="left:340px;top:380px" width="400" height="400" viewBox="340 380 400 400"></svg>
+  <svg class="abs" id="endLemon" style="left:476px;top:494px" width="128" height="128" viewBox="-110 -110 220 220">
     <circle r="100" fill="#efbd12"/><circle r="95" fill="#ffd84a"/><circle r="90" fill="#fff6d6"/><g class="segs small"></g><circle r="9" fill="#fff6d6"/>
   </svg>
   <div id="wordmark">MIKONOS</div>
-  <div class="abs caps" id="e1" style="left:0;right:0;top:950px;text-align:center;font-size:23px;color:var(--blue)">Greek Restaurant &nbsp;&middot;&nbsp; Ewing, NJ</div>
-  <div class="abs" id="eRule" style="left:390px;width:300px;top:1040px;height:2px;background:var(--navy);opacity:.5"></div>
-  <div class="abs" id="e2" style="left:0;right:0;top:1090px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:500;font-size:42px;letter-spacing:.04em;color:var(--navy)">mikonosrestaurant.us</div>
-  <div class="abs serif it" id="e3" style="left:0;right:0;top:1160px;text-align:center;font-size:60px;color:var(--blue)">(609) 883-9333</div>
-  <svg class="abs" id="keyBot" style="left:90px;top:1300px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
+  <div class="abs caps" id="e1" style="left:0;right:0;top:935px;text-align:center;font-size:23px;color:var(--blue)">Greek Restaurant &nbsp;&middot;&nbsp; Ewing, NJ</div>
+  <div class="abs" id="eRule" style="left:390px;width:300px;top:1018px;height:2px;background:var(--navy);opacity:.5"></div>
+  <div class="abs" id="e2" style="left:0;right:0;top:1056px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:500;font-size:42px;letter-spacing:.04em;color:var(--navy)">mikonosrestaurant.us</div>
+  <div class="abs serif it" id="e3" style="left:0;right:0;top:1124px;text-align:center;font-size:60px;color:var(--blue)">(609) 883-9333</div>
+  <svg class="abs" id="keyBot" style="left:90px;top:1262px" width="900" height="44" viewBox="0 0 900 44"><path class="key" fill="none" stroke="#0b2147" stroke-width="4"/></svg>
+  <div id="kala"><span class="mask"><span class="line" id="kalaT">Kal&aacute; Christo&uacute;genna</span></span></div>
+  <div class="abs caps" id="e4" style="left:0;right:0;top:1490px;text-align:center;font-size:21px;color:var(--navy);opacity:.75">Happy Holidays from Mikonos</div>
 </div>
 
 </div>
@@ -349,6 +359,62 @@ const juice=[];(function(){const g=document.getElementById('juice');for(let i=0;
 // greek key strips
 document.querySelectorAll('.key').forEach(p=>{let d='M0 40 ';for(let x=0;x<900;x+=44){d+=`L${x+4} 40 L${x+4} 4 L${x+40} 4 L${x+40} 32 L${x+16} 32 L${x+16} 16 L${x+28} 16 L${x+28} 24 `;d+=`M${x+40} 40 `}p.setAttribute('d',d.replace(/M(\d+) 40 $/,''));});
 
+// ---------- holiday decorations: olive-laurel garlands, wreath, ribbon bows ----------
+// growth is procedural (pure function of frame): GROW items scale in from their stem point.
+const GROW=[];
+const easeOut=p=>1-Math.pow(1-p,3), backOut=p=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const LEAF='M0 0 C 9 -8 25 -8 36 0 C 25 8 9 8 0 0 Z';
+const LEAFC=['#2e7d4f','#7fae3a','#1f5a3a','#5f8f2a','#4f8a3a'];
+function leafPair(parent,x,y,ang,k,len=1,spread=30){
+  const g=el('g',{},parent);
+  el('path',{d:LEAF,fill:LEAFC[k%5],transform:`rotate(${ang-spread}) scale(${len})`},g);
+  el('path',{d:LEAF,fill:LEAFC[(k+2)%5],transform:`rotate(${ang+spread}) scale(${len*0.92})`},g);
+  el('path',{d:'M0 0 L 22 0',stroke:'#3f6b19','stroke-width':1.6,transform:`rotate(${ang})`},g);
+  return g}
+function berries(parent,x,y,k){
+  const g=el('g',{},parent);
+  if(k%2){el('ellipse',{cx:0,cy:0,rx:6,ry:8.5,fill:'#55791f',transform:'rotate(-20)'},g);el('ellipse',{cx:-2,cy:-3,rx:1.6,ry:2.6,fill:'#fff',opacity:.55},g)}
+  else{[[0,0],[7,4],[-6,5]].forEach(([dx,dy])=>{el('circle',{cx:dx,cy:dy,r:4.6,fill:'#c8102e'},g);el('circle',{cx:dx-1.4,cy:dy-1.5,r:1.3,fill:'#fff',opacity:.6},g)})}
+  return g}
+function bow(parent,s=1){
+  const g=el('g',{},parent);
+  const t=el('g',{transform:`scale(${s})`},g);
+  el('path',{d:'M-6 4 C -20 20 -34 26 -52 30 L -44 18 L -56 12 C -36 10 -22 4 -10 -2 Z',fill:'#8d0a20'},t);
+  el('path',{d:'M6 4 C 20 20 34 26 52 30 L 44 18 L 56 12 C 36 10 22 4 10 -2 Z',fill:'#8d0a20'},t);
+  el('path',{d:'M0 0 C -20 -30 -62 -30 -60 -6 C -58 14 -24 8 0 0 Z',fill:'#c8102e'},t);
+  el('path',{d:'M0 0 C 20 -30 62 -30 60 -6 C 58 14 24 8 0 0 Z',fill:'#c8102e'},t);
+  el('path',{d:'M-6 -2 C -22 -16 -44 -18 -48 -8',stroke:'#8d0a20','stroke-width':2.5,fill:'none',opacity:.6},t);
+  el('path',{d:'M6 -2 C 22 -16 44 -18 48 -8',stroke:'#8d0a20','stroke-width':2.5,fill:'none',opacity:.6},t);
+  el('path',{d:'M-44 -14 C -38 -20 -28 -20 -20 -16',stroke:'#ff6f7f','stroke-width':2.5,fill:'none',opacity:.55},t);
+  el('rect',{x:-10,y:-10,width:20,height:18,rx:6,fill:'#a50d24'},t);
+  return g}
+function grow(g,x,y,rot,t0,dur,ease=easeOut){GROW.push({g,x,y,rot,t0,dur,ease})}
+// horizontal garland converging on a centre bow
+function garland(svg,x0,x1,y,t0,span,scale=1){
+  const root=el('g',{},svg), cx=(x0+x1)/2, step=24*scale; el('path',{d:`M${x0} ${y} L${x1} ${y}`,stroke:'#3f6b19','stroke-width':2},root);
+  const pos=[]; for(let x=x0;x<cx-30*scale;x+=step)pos.push(x);
+  pos.forEach((x,i)=>{const d=(i/pos.length);
+    [[x,0],[x1-(x-x0),180]].forEach(([px,ang],side)=>{
+      grow(leafPair(root,px,y,ang,i+side,0.95*scale,32),px,y,0,t0+d*span*0.75,10,easeOut);
+      if(i%3===1)grow(berries(root,px+(side?-10:10),y,i),px+(side?-10:10),y,0,t0+d*span*0.75+3,8,backOut)})});
+  const b=bow(root,0.9*scale); grow(b,cx,y-4,0,t0+span*0.7,12,backOut);
+  return root}
+// circular wreath, built up from the bow at the bottom
+function wreath(svg,cx,cy,r,t0,span){
+  const root=el('g',{},svg); el('circle',{cx,cy,r,fill:'none',stroke:'#3f6b19','stroke-width':2},root);
+  const n=26;
+  for(let i=0;i<n;i++){const side=i%2, k=Math.floor(i/2), a0=90+(side?-1:1)*(14+k*(166/(n/2)));
+    const a=a0*Math.PI/180, px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
+    const tang=a0+(side?-90:90);   // leaves point away from the bow, along the ring
+    grow(leafPair(root,px,py,tang,i,1.0,30),px,py,0,t0+(k/(n/2))*span,10,easeOut);
+    if(k%3===1)grow(berries(root,px+Math.cos(a)*6,py+Math.sin(a)*6,k+side),px+Math.cos(a)*6,py+Math.sin(a)*6,0,t0+(k/(n/2))*span+3,8,backOut)}
+  grow(bow(root,1.05),cx,cy+r+4,0,t0+4,14,backOut);
+  return root}
+function sprig(svg,flip){const g=el('g',{transform:flip?'translate(120 0) scale(-1 1)':''},svg);
+  el('path',{d:'M6 20 L 112 20',stroke:'#3f6b19','stroke-width':1.6},g);
+  [18,40,62,84].forEach((x,i)=>{const q=leafPair(g,x,20,0,i,0.55,34);q.setAttribute('transform',`translate(${x} 20)`)});
+  [[104,18],[110,23],[103,25]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:3.6,fill:'#c8102e'},g))}
+
 // ---------- helpers ----------
 function prepDraw(sel){document.querySelectorAll(sel).forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=`${L} ${L}`;p.style.strokeDashoffset=L;p._L=L})}
 prepDraw('#cloveLines .draw');prepDraw('#roots .draw');prepDraw('#stream');prepDraw('#ribbon');prepDraw('#streamHi');prepDraw('#ribbonHi');prepDraw('#swash');prepDraw('.key');
@@ -358,138 +424,178 @@ const show=(id,f)=>tl.set(id,{visibility:'visible'},F(f));
 const hide=(id,f)=>tl.set(id,{visibility:'hidden'},F(f));
 const ls=(t,f,from='.4em',dur=24)=>tl.fromTo(t,{letterSpacing:from},{letterSpacing:'-0.01em',duration:F(dur),ease:'expo.out'},F(f));
 const rise=(t,f,dur=16)=>tl.fromTo(t,{yPercent:110},{yPercent:0,duration:F(dur),ease:'expo.out'},F(f));
-const wipeL=(t,f,dur=18)=>tl.fromTo(t,{clipPath:'inset(-20% 100% -20% 0%)'},{clipPath:'inset(-20% 0% -20% 0%)',duration:F(dur),ease:'expo.inOut'},F(f));
 const fade=(t,f,dur=12,y=20)=>tl.fromTo(t,{opacity:0,y},{opacity:1,y:0,duration:F(dur)},F(f));
 // scene wipe in from bottom
 const wipeIn=(id,f,dur=12)=>{show(id,f);tl.fromTo(id,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:F(dur),ease:'expo.inOut'},F(f-4))};
 const wipeOut=(id,f,dur=12)=>{tl.to(id,{clipPath:'inset(0% 0% 100% 0%)',duration:F(dur),ease:'expo.inOut'},F(f-4));hide(id,f+dur)};
 
-// ---------- folio ----------
-tl.fromTo('#folioRule',{scaleX:0},{scaleX:1,duration:F(30),ease:'expo.inOut'},0);
-tl.fromTo('#folio',{opacity:0},{opacity:1,duration:F(14)},F(4));
-tl.to(['#folio','#folioRule'],{opacity:0,duration:F(10)},F(400));
+/* ================= EDIT (TOTAL 780 f = 26.0 s, 120 BPM grid, beat n = frame 15n) =================
+   0-30    cover "The Holiday Issue"          (beats 0-1)
+   30-60   No. I Lemon, slice on f45          (beats 2-3)
+   60-90   No. II Garlic, lands f74           (beats 4-5)
+   90-120  No. III Olive oil, pour            (beats 6-7)
+   120-600 four dish plates, 120 f (8 beats) each; text settled by b+21, exit starts b+116 -> 95 f hold
+   600-690 CTA "Come try our specials before it's all out!!" (settled ~f622, exit f686)
+   690-780 end card (settled ~f716)                                                              */
+const PLATE0=120, PLATE=120, CTA=600, END=690, TOTAL_F=780;
 
-// ---------- S1 title (beats 0-3) ----------
+// ---------- folio (masthead) ----------
+tl.fromTo('#folioRule',{scaleX:0},{scaleX:1,duration:F(24),ease:'expo.inOut'},0);
+tl.fromTo('#folio',{opacity:0},{opacity:1,duration:F(12)},F(3));
+tl.to(['#folio','#folioRule'],{opacity:0,duration:F(8)},F(END-8));
+
+// ---------- S1 cover: The Holiday Issue (beats 0-1) ----------
 show('#s1',0);
-tl.fromTo('#s1kick',{opacity:0,x:-30},{opacity:1,x:0,duration:F(14)},0);
-rise('#t1a',0,18); ls('#t1a',0,'.35em',26);
-rise('#t1b',4,18); ls('#t1b',4,'.5em',24);
-rise('#t2a',15,18); ls('#t2a',15,'.35em',24);
-rise('#t2b',19,18); ls('#t2b',19,'.5em',24);
-tl.fromTo('#s1rule',{scaleX:0},{scaleX:1,duration:F(22),ease:'expo.inOut'},F(15));
-fade('#s1foot',24,12,10);
-tl.to('#s1 .big',{x:-14,duration:F(45),ease:'none'},F(0));
-wipeOut('#s1',45,12);
+tl.fromTo('#s1kick',{opacity:0,x:-30},{opacity:1,x:0,duration:F(10)},0);
+rise('#t1a',0,14); ls('#t1a',0,'.35em',18);
+rise('#t1b',3,16); ls('#t1b',3,'.3em',20);
+tl.fromTo('#t1b',{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:F(30),ease:'power1.inOut'},0);
+rise('#t2a',12,14); ls('#t2a',12,'.35em',18);
+tl.fromTo('#s1rule',{scaleX:0},{scaleX:1,duration:F(18),ease:'expo.inOut'},F(8));
+fade('#s1foot',14,10,10);
+garland(document.getElementById('coverGarland'),110,970,1340,2,18,1.1);
+tl.to('#s1 .big',{x:-10,duration:F(30),ease:'none'},0);
+wipeOut('#s1',30,12);
 
-// ---------- S2 lemon (beat 3 in, slice on beat 5) ----------
-wipeIn('#s2',45,12);
-tl.fromTo('#lemonRig',{rotation:-140,scale:.45,x:520,y:-80,transformOrigin:'400px 400px'},{rotation:-10,scale:1,x:0,y:0,duration:F(18),ease:'back.out(1.25)'},F(45));
-tl.to('#lemonRig',{rotation:-4,duration:F(20),ease:'sine.inOut'},F(63));
-tl.fromTo('#n2',{opacity:0},{opacity:1,duration:F(10)},F(47));
-rise('#w2',48,18); ls('#w2',48,'.35em',26);
-fade('#sb2',54,12,10);
-tl.set('#blade',{opacity:1},F(71));
+// ---------- S2 lemon (beat 2 in, slice on beat 3) ----------
+wipeIn('#s2',30,12);
+tl.fromTo('#lemonRig',{rotation:-140,scale:.45,x:520,y:-80,transformOrigin:'400px 400px'},{rotation:-10,scale:1,x:0,y:0,duration:F(14),ease:'back.out(1.25)'},F(30));
+tl.to('#lemonRig',{rotation:-4,duration:F(16),ease:'sine.inOut'},F(44));
+tl.fromTo('#n2',{opacity:0},{opacity:1,duration:F(8)},F(31));
+rise('#w2',32,14); ls('#w2',32,'.35em',18);
+fade('#sb2',36,10,10);
+tl.set('#blade',{opacity:1},F(43));
 const SL={w:-380};
-tl.to(SL,{w:1180,duration:F(8),ease:'power2.inOut',onUpdate:()=>{
+tl.to(SL,{w:1180,duration:F(6),ease:'power2.inOut',onUpdate:()=>{
   document.getElementById('cWholeRect').setAttribute('x',SL.w);document.getElementById('cWheelRect').setAttribute('x',SL.w-2300);
-  const b=document.getElementById('blade');b.setAttribute('x1',SL.w);b.setAttribute('x2',SL.w)}},F(71));
-tl.to('#blade',{opacity:0,duration:F(4)},F(79));
-tl.fromTo('#wheel',{rotation:0,svgOrigin:'400 400'},{rotation:28,duration:F(24),ease:'power2.out',svgOrigin:'400 400'},F(75));
-tl.fromTo('#lemonRig',{scale:1},{scale:1.04,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(75));
-tl.fromTo('#sliceL',{opacity:0,x:0},{opacity:1,x:-250,duration:F(16),ease:'expo.out'},F(76));
-tl.fromTo('#sliceR',{opacity:0,x:0},{opacity:1,x:250,duration:F(16),ease:'expo.out'},F(77));
-juice.forEach((j,i)=>{const o={t:0};tl.fromTo(o,{t:0},{t:1,duration:F(14+i%5),ease:'power2.out',onUpdate:()=>{
+  const b=document.getElementById('blade');b.setAttribute('x1',SL.w);b.setAttribute('x2',SL.w)}},F(43));
+tl.to('#blade',{opacity:0,duration:F(3)},F(49));
+tl.fromTo('#wheel',{rotation:0,svgOrigin:'400 400'},{rotation:28,duration:F(16),ease:'power2.out',svgOrigin:'400 400'},F(46));
+tl.fromTo('#lemonRig',{scale:1},{scale:1.04,duration:F(3),yoyo:true,repeat:1,ease:'power2.out'},F(46));
+tl.fromTo('#sliceL',{opacity:0,x:0},{opacity:1,x:-250,duration:F(12),ease:'expo.out'},F(47));
+tl.fromTo('#sliceR',{opacity:0,x:0},{opacity:1,x:250,duration:F(12),ease:'expo.out'},F(48));
+juice.forEach((j,i)=>{const o={t:0};tl.fromTo(o,{t:0},{t:1,duration:F(10+i%4),ease:'power2.out',onUpdate:()=>{
   const ca=Math.cos(-32*Math.PI/180+Math.PI/2),sa=Math.sin(-32*Math.PI/180+Math.PI/2);
   const bx=400+ca*j.off*0.6,by=400+sa*j.off*0.6;
   j.c.setAttribute('cx',bx+Math.cos(j.ang)*j.d*o.t);j.c.setAttribute('cy',by+Math.sin(j.ang)*j.d*o.t+60*o.t*o.t);
-  j.c.setAttribute('opacity',o.t<=0?0:(1-o.t)) }},F(75+(i%4)))});
-wipeOut('#s2',90,12);
+  j.c.setAttribute('opacity',o.t<=0?0:(1-o.t)) }},F(46+(i%3)))});
+wipeOut('#s2',60,12);
 
-// ---------- S3 garlic (beat 6) ----------
-wipeIn('#s3',90,12);
+// ---------- S3 garlic (beat 4, lands ~beat 5) ----------
+wipeIn('#s3',60,12);
 const GA={y:-760,r:24,sx:1,sy:1},CL={o:0,x:-200,y:-120,r:-60};
 const gUp=()=>{document.getElementById('garlicRig').setAttribute('transform',`translate(0 ${GA.y.toFixed(2)}) rotate(${GA.r.toFixed(3)} 400 450)`);
   document.getElementById('garlicSquash').setAttribute('transform',`translate(400 668) scale(${GA.sx.toFixed(4)} ${GA.sy.toFixed(4)}) translate(-400 -668)`);
   const c=document.getElementById('clove');c.setAttribute('transform',`translate(${CL.x.toFixed(2)} ${CL.y.toFixed(2)}) rotate(${CL.r.toFixed(3)} 660 640)`);c.setAttribute('opacity',CL.o.toFixed(3))};
 gUp();
-tl.fromTo(GA,{y:-760,r:24},{y:0,r:0,duration:F(16),ease:'back.out(1.3)',onUpdate:gUp},F(88));
-tl.fromTo(GA,{sx:1,sy:1},{sx:1.05,sy:.94,duration:F(3),yoyo:true,repeat:1,ease:'power2.out',onUpdate:gUp,immediateRender:false},F(102));
-tl.fromTo(CL,{o:0,x:-200,y:-120,r:-60},{o:1,x:40,y:20,r:14,duration:F(14),ease:'back.out(1.6)',onUpdate:gUp,immediateRender:false},F(100));
-tl.to('#cloveLines .draw',{strokeDashoffset:0,duration:F(13),stagger:F(1),ease:'power2.inOut'},F(94));
-tl.to('#roots .draw',{strokeDashoffset:0,duration:F(10),stagger:F(1),ease:'power2.out'},F(98));
-tl.fromTo('#n3',{opacity:0},{opacity:1,duration:F(8)},F(91));
-rise('#w3',92,16); ls('#w3',92,'.35em',24);
-fade('#sb3',97,10,10);
-wipeOut('#s3',120,12);
+tl.fromTo(GA,{y:-760,r:24},{y:0,r:0,duration:F(16),ease:'back.out(1.3)',onUpdate:gUp},F(58));
+tl.fromTo(GA,{sx:1,sy:1},{sx:1.05,sy:.94,duration:F(3),yoyo:true,repeat:1,ease:'power2.out',onUpdate:gUp,immediateRender:false},F(72));
+tl.fromTo(CL,{o:0,x:-200,y:-120,r:-60},{o:1,x:40,y:20,r:14,duration:F(14),ease:'back.out(1.6)',onUpdate:gUp,immediateRender:false},F(70));
+tl.to('#cloveLines .draw',{strokeDashoffset:0,duration:F(13),stagger:F(1),ease:'power2.inOut'},F(64));
+tl.to('#roots .draw',{strokeDashoffset:0,duration:F(10),stagger:F(1),ease:'power2.out'},F(68));
+tl.fromTo('#n3',{opacity:0},{opacity:1,duration:F(8)},F(61));
+rise('#w3',62,14); ls('#w3',62,'.35em',18);
+fade('#sb3',66,10,10);
+wipeOut('#s3',90,12);
 
-// ---------- S4 olive oil (beat 8) ----------
-wipeIn('#s4',120,12);
-show('#oilSvg',120);
-tl.to(['#stream','#streamHi'],{strokeDashoffset:0,duration:F(12),ease:'power2.in'},F(118));
-tl.fromTo('#drop',{opacity:0,attr:{cy:126}},{opacity:1,attr:{cy:640},duration:F(12),ease:'power2.in'},F(118));
-tl.to('#drop',{opacity:0,duration:F(3)},F(131));
-tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:0,duration:F(30),ease:'power1.inOut'},F(129));
-tl.fromTo('#n4',{opacity:0},{opacity:1,duration:F(8)},F(121));
-rise('#w4',122,16); ls('#w4',122,'.35em',24);
-fade('#sb4',128,10,10);
-tl.fromTo('#olives',{opacity:0,scale:.6,rotation:-20,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:F(16),ease:'back.out(1.6)'},F(144));
-tl.fromTo('#ribbonHi',{opacity:.35},{opacity:.85,duration:F(8),yoyo:true,repeat:3,ease:'sine.inOut'},F(132));
-wipeOut('#s4',165,12);
-// the ribbon pours itself away into the first plate's gold frame
-tl.to(['#stream','#streamHi'],{strokeDashoffset:()=>-document.getElementById('stream')._L,duration:F(10),ease:'power2.in'},F(160));
-tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:()=>-document.getElementById('ribbon')._L,duration:F(18),ease:'power2.inOut'},F(162));
-tl.set(['#stream','#streamHi','#ribbon','#ribbonHi'],{opacity:0},F(181));
-hide('#oilSvg',182);
+// ---------- S4 olive oil (beat 6, olives beat 7) ----------
+wipeIn('#s4',90,12);
+show('#oilSvg',90);
+tl.to(['#stream','#streamHi'],{strokeDashoffset:0,duration:F(10),ease:'power2.in'},F(88));
+tl.fromTo('#drop',{opacity:0,attr:{cy:126}},{opacity:1,attr:{cy:640},duration:F(10),ease:'power2.in'},F(88));
+tl.to('#drop',{opacity:0,duration:F(3)},F(99));
+tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:0,duration:F(18),ease:'power1.inOut'},F(97));
+tl.fromTo('#n4',{opacity:0},{opacity:1,duration:F(8)},F(91));
+rise('#w4',92,14); ls('#w4',92,'.35em',18);
+fade('#sb4',96,10,10);
+tl.fromTo('#olives',{opacity:0,scale:.6,rotation:-20,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:F(12),ease:'back.out(1.6)'},F(104));
+tl.fromTo('#ribbonHi',{opacity:.35},{opacity:.85,duration:F(6),yoyo:true,repeat:1,ease:'sine.inOut'},F(100));
+wipeOut('#s4',120,12);
+// the ribbon pours itself away as the first plate arrives
+tl.to(['#stream','#streamHi'],{strokeDashoffset:()=>-document.getElementById('stream')._L,duration:F(8),ease:'power2.in'},F(114));
+tl.to(['#ribbon','#ribbonHi'],{strokeDashoffset:()=>-document.getElementById('ribbon')._L,duration:F(14),ease:'power2.inOut'},F(116));
+tl.set(['#stream','#streamHi','#ribbon','#ribbonHi'],{opacity:0},F(131));
+hide('#oilSvg',132);
 
-// ---------- plates: the four specials (beats 11, 14, 17, 20) ----------
+// ---------- plates: the four specials (frames 120, 240, 360, 480) ----------
 document.querySelectorAll('.gframe rect').forEach(r=>{const Lr=2*(932+1032);r.style.strokeDasharray=`${Lr} ${Lr}`;r.style.strokeDashoffset=Lr});
+sprig(document.querySelector('#pfoot .sprigL'),false); sprig(document.querySelector('#pfoot .sprigR'),true);
+show('#pfoot',PLATE0); tl.fromTo('#pfoot',{opacity:0},{opacity:1,duration:F(14)},F(PLATE0+8));
+tl.to('#pfoot',{opacity:0,duration:F(8)},F(CTA-10)); hide('#pfoot',CTA);
 ['#p1','#p2','#p3','#p4'].forEach((id,i)=>{
-  const b=165+i*45, end=b+45;
+  const b=PLATE0+i*PLATE, end=b+PLATE;
   show(id,b-2);
   const dir=i%2?'inset(100% 0% 0% 0%)':'inset(0% 100% 0% 0%)';
   tl.fromTo(id+' .frame',{clipPath:dir,y:40},{clipPath:'inset(0% 0% 0% 0%)',y:0,duration:F(14),ease:'expo.inOut'},F(b-2));
+  // slow push-in during the hold (never above the photo's native resolution)
   const img=document.querySelector(id+' img');
-  if(img){const z=+img.dataset.z,pz=+(img.dataset.p||0.12);tl.fromTo(img,{scale:z+pz},{scale:z,duration:F(52),ease:'power2.out'},F(b-2));}
-  else{tl.fromTo('#garidesArt',{scale:1.12,transformOrigin:'50% 50%'},{scale:1,duration:F(52),ease:'power2.out'},F(b-2));
-       tl.fromTo('#garidesArt .shrimpG',{opacity:0,scale:.6,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:F(12),stagger:F(2),ease:'back.out(2)'},F(b+4));}
-  tl.to(id+' .gframe rect',{strokeDashoffset:0,duration:F(22),ease:'power2.inOut'},F(b));
-  tl.fromTo(id+' .topline',{opacity:0,y:16},{opacity:1,y:0,duration:F(12)},F(b+3));
-  rise(id+' .name',b+4,18); ls(id+' .name',b+4,'.3em',24);
-  tl.fromTo(id+' .desc',{clipPath:'inset(0% 0% 100% 0%)',y:14},{clipPath:'inset(0% 0% -10% 0%)',y:0,duration:F(16),ease:'expo.out'},F(b+8));
-  tl.fromTo(id+' .tag',{opacity:0,x:-16},{opacity:1,x:0,duration:F(12),stagger:F(3)},F(b+12));
-  tl.fromTo(id+' .dot',{scale:1},{scale:1.6,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(b+16));
-  tl.to(id,{clipPath:'inset(0% 0% 100% 0%)',duration:F(10),ease:'expo.inOut'},F(end-6));
+  const z=+img.dataset.z,pz=+(img.dataset.p||0.12);
+  tl.fromTo(img,{scale:z+pz},{scale:z,duration:F(PLATE),ease:'power2.out'},F(b-2));
+  tl.to(id+' .gframe rect',{strokeDashoffset:0,duration:F(20),ease:'power2.inOut'},F(b));
+  garland(document.querySelector(id+' .garland'),104,976,197,b+1,18,1);
+  tl.fromTo(id+' .topline',{opacity:0,y:16},{opacity:1,y:0,duration:F(12)},F(b+2));
+  rise(id+' .name',b+3,16); ls(id+' .name',b+3,'.3em',18);
+  tl.fromTo(id+' .desc',{clipPath:'inset(0% 0% 100% 0%)',y:14},{clipPath:'inset(0% 0% -10% 0%)',y:0,duration:F(14),ease:'expo.out'},F(b+6));
+  tl.fromTo(id+' .tag',{opacity:0,x:-16},{opacity:1,x:0,duration:F(10),stagger:F(2)},F(b+7));
+  tl.fromTo(id+' .dot',{scale:1},{scale:1.6,duration:F(4),yoyo:true,repeat:1,ease:'power2.out'},F(b+12));
+  // settled from b+21 to b+116 (95 frames = 3.17 s), then a quick wipe out
+  tl.to(id,{clipPath:'inset(0% 0% 100% 0%)',duration:F(8),ease:'expo.inOut'},F(end-4));
   hide(id,end+4);
 });
 
-// ---------- S6 CTA (beats 23-26) ----------
-wipeIn('#s6',345,12);
-fade('#ps',345,10,10);
-rise('#c1',345,18); ls('#c1',345,'.3em',26);
-rise('#c2',350,18); ls('#c2',350,'.3em',26);
-rise('#c3',355,18); ls('#c3',355,'.3em',26);
-rise('#c4',375,16); ls('#c4',375,'.25em',22);
-tl.fromTo('#c4',{scale:1.08,transformOrigin:'50% 70%'},{scale:1,duration:F(20),ease:'expo.out'},F(375));
-tl.to('#swash',{strokeDashoffset:0,duration:F(16),ease:'power2.inOut'},F(380));
-tl.fromTo('#ctaLemon',{opacity:0,rotation:-90,scale:.4,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(22),ease:'back.out(1.6)'},F(384));
-tl.to('#ctaLemon',{rotation:30,duration:F(20),ease:'none'},F(406));
-wipeOut('#s6',405,12);
+// ---------- S6 CTA (frame 600, "all out!!" on 606) ----------
+wipeIn('#s6',CTA,12);
+fade('#ps',CTA,10,10);
+rise('#c1',CTA,14); ls('#c1',CTA,'.3em',18);
+rise('#c2',CTA+2,14); ls('#c2',CTA+2,'.3em',18);
+rise('#c3',CTA+4,14); ls('#c3',CTA+4,'.3em',18);
+rise('#c4',CTA+6,12); ls('#c4',CTA+6,'.25em',14);
+tl.fromTo('#c4',{scale:1.08,transformOrigin:'50% 70%'},{scale:1,duration:F(14),ease:'expo.out'},F(CTA+6));
+tl.to('#swash',{strokeDashoffset:0,duration:F(12),ease:'power2.inOut'},F(CTA+10));
+tl.fromTo('#ctaLemon',{opacity:0,rotation:-90,scale:.4,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(18),ease:'back.out(1.6)'},F(CTA+12));
+tl.to('#ctaLemon',{rotation:40,duration:F(60),ease:'none'},F(CTA+30));
+wipeOut('#s6',END,12);
 
-// ---------- S7 end card (beats 27-29) ----------
-wipeIn('#s7',405,12);
-tl.to('#s7 .key',{strokeDashoffset:0,duration:F(26),ease:'power2.inOut'},F(405));
-tl.fromTo('#endLemon',{opacity:0,rotation:-120,scale:.3,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(20),ease:'back.out(1.7)'},F(406));
-tl.fromTo('#wordmark',{letterSpacing:'.6em',paddingLeft:'.6em',opacity:0},{letterSpacing:'.14em',paddingLeft:'.14em',opacity:1,duration:F(24),ease:'expo.out'},F(405));
-fade('#e1',412,12,12);
-tl.fromTo('#eRule',{scaleX:0},{scaleX:1,duration:F(16),ease:'expo.inOut'},F(414));
-fade('#e2',416,12,16);
-fade('#e3',420,12,16);
-tl.to('#endLemon',{rotation:20,duration:F(24),ease:'none'},F(426));
+// ---------- S7 end card (frame 690) ----------
+wipeIn('#s7',END,12);
+tl.to('#s7 .key',{strokeDashoffset:0,duration:F(22),ease:'power2.inOut'},F(END));
+wreath(document.getElementById('wreath'),540,566,124,END+2,16);
+tl.fromTo('#endLemon',{opacity:0,rotation:-120,scale:.3,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(18),ease:'back.out(1.7)'},F(END+1));
+tl.fromTo('#wordmark',{letterSpacing:'.6em',paddingLeft:'.6em',opacity:0},{letterSpacing:'.14em',paddingLeft:'.14em',opacity:1,duration:F(22),ease:'expo.out'},F(END));
+fade('#e1',END+5,10,12);
+tl.fromTo('#eRule',{scaleX:0},{scaleX:1,duration:F(14),ease:'expo.inOut'},F(END+6));
+fade('#e2',END+8,10,16);
+fade('#e3',END+11,10,16);
+rise('#kalaT',END+8,14); ls('#kalaT',END+8,'.25em',18);
+fade('#e4',END+14,10,10);
+tl.to('#endLemon',{rotation:20,duration:F(64),ease:'none'},F(END+19));
 
-window.TOTAL=450;
+window.TOTAL=TOTAL_F;
 const grain=document.getElementById('grain');
+
+// ---------- snow: seeded, deterministic, drifts behind everything (photos are opaque, so never on the food) ----------
+const snowC=document.getElementById('snow'), sx=snowC.getContext('2d');
+const FLAKES=[];(function(){const r=mulberry32(1225);for(let i=0;i<95;i++){
+  const edge=r()<0.6; const x=edge?(r()<.5?r()*96:984+r()*96):96+r()*888;
+  FLAKES.push({x,y:r()*1960,v:1.1+r()*1.9,sz:2.2+r()*4.6,amp:6+r()*16,ph:r()*6.28,w:0.025+r()*0.03,crystal:r()<0.14,edge})}})();
+function drawSnow(f){
+  sx.clearRect(0,0,1080,1920);
+  for(const k of FLAKES){
+    const y=((k.y+k.v*f)%1980)-30, x=k.x+Math.sin(k.ph+f*k.w)*k.amp;
+    const a=(x<96||x>984)?0.95:0.45;    // heavier in the paper margins, a light dusting inside
+    if(k.crystal){sx.save();sx.translate(x,y);sx.rotate(k.ph+f*0.01);sx.strokeStyle=`rgba(27,86,166,${0.5*a})`;sx.lineWidth=1.6;
+      const L=k.sz*2.1;for(let j=0;j<6;j++){sx.rotate(Math.PI/3);sx.beginPath();sx.moveTo(0,0);sx.lineTo(L,0);sx.moveTo(L*.55,0);sx.lineTo(L*.8,L*.22);sx.moveTo(L*.55,0);sx.lineTo(L*.8,-L*.22);sx.stroke()}
+      sx.restore()}
+    else{sx.beginPath();sx.arc(x,y,k.sz,0,Math.PI*2);sx.fillStyle=`rgba(255,255,255,${a})`;sx.fill();
+      sx.lineWidth=1.2;sx.strokeStyle=`rgba(120,150,195,${0.55*a})`;sx.stroke()}
+  }}
+
 window.seek=f=>{
   tl.seek(f/30,false);
+  // garlands, wreath, bows: procedural growth
+  for(const it of GROW){const p=Math.max(0,Math.min(1,(f-it.t0)/it.dur)); const s=p<=0?0.0001:it.ease(p);
+    it.g.setAttribute('transform',`translate(${it.x} ${it.y}) scale(${s.toFixed(4)})`); it.g.setAttribute('opacity',p<=0?0:Math.min(1,p*3).toFixed(3))}
+  drawSnow(f);
   // film grain: deterministic per-frame offset (changes every 2 frames)
   const r=mulberry32(1000+Math.floor(f/2));
   grain.style.transform=`translate(${Math.floor(r()*100)-50}px,${Math.floor(r()*100)-50}px)`;

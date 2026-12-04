@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/700.css">
 <script src="../kit/node_modules/gsap/dist/gsap.min.js"></script>
 <style>
-:root{--navy:#0b2147;--ink:#050d1f;--blue:#1b56a6;--white:#f7f3ea;--flame:#ff8a1f;--flame2:#e8410f;--gold:#f2c46d;--lemon:#ffd84a;--olive:#cfe08a;--olive2:#7fae3a}
+:root{--navy:#0b2147;--ink:#050d1f;--blue:#1b56a6;--white:#f7f3ea;--flame:#ff8a1f;--flame2:#e8410f;--gold:#f2c46d;--lemon:#ffd84a;--olive:#cfe08a;--olive2:#7fae3a;--red:#c8102e;--red2:#8d0a20;--pine:#1f5a3a;--pine2:#2e7d4f}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 #stage{position:absolute;inset:0;overflow:hidden;background:var(--navy)}
@@ -29,6 +29,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 #receipt .tex{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(60,40,10,.16),rgba(60,40,10,0) 7%,rgba(255,255,255,.0) 50%,rgba(60,40,10,0) 92%,rgba(60,40,10,.2)),
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' seed='9'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .35 0'/></filter><rect width='240' height='240' filter='url(%23p)'/></svg>")}
+#receipt .stripe{position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,#c8102e 0 26px,#f7f3ea 26px 34px,#1f5a3a 34px 60px,#f7f3ea 60px 68px)}
 #heat{position:absolute;left:0;width:700px;height:90px;background:linear-gradient(rgba(255,138,31,0),rgba(255,120,20,.95));mix-blend-mode:screen;pointer-events:none}
 #scan{position:absolute;left:-20px;width:740px;height:6px;border-radius:3px;background:#ffd84a;box-shadow:0 0 18px 6px rgba(255,138,31,.85),0 0 60px 20px rgba(232,65,15,.45)}
 #rshadow{position:absolute;left:190px;top:104px;width:700px;background:rgba(0,0,0,.55);filter:blur(26px);transform-origin:350px 0}
@@ -48,15 +49,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 .sec{position:absolute;left:0;width:1080px;text-align:center;font-family:Anton;line-height:1;letter-spacing:3px}
 .rays{position:absolute;left:540px;width:0;height:0}
 .icon{position:absolute}
-.pcard{position:absolute;width:584px;padding:22px 22px 0;background:#f7f3ea;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 8px 0 rgba(5,13,31,.35)}
-.ph{position:relative;width:540px;height:460px;border-radius:10px;overflow:hidden;background:#0b2147}
-.cap{height:66px;display:flex;align-items:center;justify-content:space-between;font:700 25px/1 "DejaVu Sans Mono";color:#0b2147;letter-spacing:.5px}
-.cp{color:#e8410f}
-.side{position:absolute;top:1000px;width:400px;text-align:center}
-.sl{font:400 84px/1.02 Anton;color:#f7f3ea;letter-spacing:2px;text-shadow:0 8px 0 rgba(5,13,31,.5);white-space:nowrap}
-.badge{margin:34px auto 0;width:210px;height:210px;border-radius:50%;background:#e8410f;border:7px solid #f7f3ea;box-shadow:0 12px 0 rgba(5,13,31,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7f3ea}
+.pcard{position:absolute;width:600px;padding:30px 30px 0;background:#f7f3ea;border-radius:16px;box-shadow:inset 0 0 0 6px #c8102e,inset 0 0 0 11px #f7f3ea,inset 0 0 0 14px #f2c46d,0 30px 60px rgba(0,0,0,.55),0 8px 0 rgba(5,13,31,.35)}
+.bow{position:absolute;left:240px;top:-54px;width:120px;height:96px;overflow:visible}
+.ph{position:relative;width:540px;height:430px;border-radius:10px;overflow:hidden;background:#0b2147}
+.cap{height:70px;display:flex;align-items:center;justify-content:space-between;font:700 25px/1 "DejaVu Sans Mono";color:#0b2147;letter-spacing:.5px}
+.cp{color:#c8102e}
+.side{position:absolute;top:1000px;width:420px;text-align:center}
+.sl{font:400 74px/1.02 Anton;color:#f7f3ea;letter-spacing:2px;text-shadow:0 8px 0 rgba(5,13,31,.5);white-space:nowrap}
+.badge{margin:34px auto 0;width:210px;height:210px;border-radius:50%;background:#c8102e;border:7px solid #f2c46d;box-shadow:0 12px 0 rgba(5,13,31,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7f3ea}
 .bp{font:400 100px/1 Anton}.bs{font:700 20px/1 "DejaVu Sans Mono";letter-spacing:4px;margin-top:6px}
-.panelw{position:absolute;left:0;top:1515px;width:1080px;text-align:center}
+.panelw{position:absolute;left:0;top:1545px;width:1080px;text-align:center}
 .panel{display:inline-block;font-family:Anton;line-height:1;padding:14px 46px 20px;border-radius:14px;box-shadow:0 14px 0 rgba(5,13,31,.5);letter-spacing:2px}
 .panel span{display:inline-block}
 
@@ -64,6 +66,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 #intro{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #intro .w{position:absolute;left:0;width:1080px;text-align:center;font-family:Anton;line-height:.9}
 
+#snow{position:absolute;inset:0;pointer-events:none}
+#lights{position:absolute;left:0;top:0;width:1080px;height:140px;pointer-events:none;overflow:visible}
 #flash{position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none}
 #fx{position:absolute;inset:0;pointer-events:none}
 
@@ -73,28 +77,33 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
   linear-gradient(90deg,rgba(60,40,10,.14),rgba(60,40,10,0) 6%,rgba(60,40,10,0) 94%,rgba(60,40,10,.16)),
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .35 0'/></filter><rect width='240' height='240' filter='url(%23p)'/></svg>")}
 #cardsh{position:absolute;left:70px;top:110px;width:940px;height:1740px;background:rgba(0,0,0,.6);filter:blur(30px)}
+#card .fb{position:absolute;inset:26px;border:12px solid transparent;border-image:repeating-linear-gradient(45deg,#c8102e 0 22px,#f7f3ea 22px 32px,#1f5a3a 32px 54px,#f7f3ea 54px 64px) 12}
 #card .e{position:absolute;left:0;width:940px;text-align:center;white-space:nowrap}
-#stamp{position:absolute;left:470px;top:1450px;width:420px;height:140px;white-space:nowrap;border:8px solid var(--flame2);border-radius:18px;color:var(--flame2);font:400 72px/1 Anton;letter-spacing:4px;display:flex;align-items:center;justify-content:center;mix-blend-mode:multiply;opacity:0}
-#stamp:before{content:"";position:absolute;inset:8px;border:3px solid var(--flame2);border-radius:10px}
+#stamp{position:absolute;left:235px;top:1455px;width:470px;height:170px;white-space:nowrap;border:8px solid var(--red);border-radius:18px;color:var(--red);font:400 60px/1 Anton;letter-spacing:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;mix-blend-mode:multiply;opacity:0}
+#stamp .s1{font:700 30px/1 "DejaVu Sans Mono";letter-spacing:8px;margin-bottom:8px}
+#stamp:before{content:"";position:absolute;inset:8px;border:3px solid var(--red);border-radius:10px}
 </style></head>
 <body><div id="stage">
 <div id="bg">
-  <div class="glow" id="g1" style="width:1100px;height:900px;left:-300px;top:1250px;background:#e8410f;opacity:.42"></div>
+  <div class="glow" id="g1" style="width:1100px;height:900px;left:-300px;top:1250px;background:#c8102e;opacity:.42"></div>
   <div class="glow" id="g2" style="width:900px;height:800px;left:520px;top:-200px;background:#f2c46d;opacity:.20"></div>
-  <div class="glow" id="g3" style="width:800px;height:700px;left:400px;top:900px;background:#1b56a6;opacity:.55"></div>
+  <div class="glow" id="g3" style="width:800px;height:700px;left:400px;top:900px;background:#1b56a6;opacity:.5"></div>
   <div class="glow" id="g4" style="width:700px;height:600px;left:150px;top:1250px;background:#ff8a1f;opacity:0"></div>
+  <div class="glow" id="g5" style="width:700px;height:600px;left:-250px;top:200px;background:#1f5a3a;opacity:.35"></div>
   <svg id="keyL" viewBox="0 0 34 1920"></svg><svg id="keyR" viewBox="0 0 34 1920"></svg>
 </div>
+<canvas id="snow" width="1080" height="1920"></canvas>
 
 <div id="world">
   <div id="rshadow"></div>
   <div id="rwrap"><div id="receipt">
     <div class="tex"></div>
+    <div class="stripe" style="left:0"></div><div class="stripe" style="right:0"></div>
     <div class="r c" style="top:46px;font:700 92px/1 'Space Grotesk';letter-spacing:14px;color:#0b2147;margin-left:7px">MIKONOS</div>
-    <div class="r c" style="top:158px;font:700 30px/1 'DejaVu Sans Mono';letter-spacing:6px">· SPECIALS ·</div>
+    <div class="r c" style="top:158px;font:700 30px/1 'DejaVu Sans Mono';letter-spacing:6px;color:#c8102e">· HOLIDAY ORDER ·</div>
     <svg class="r" style="top:206px;height:30px;width:600px" viewBox="0 0 600 30" id="rkey"></svg>
     <div class="r c sub" style="top:258px;color:#3a352c">GREEK RESTAURANT · EWING, NJ</div>
-    <div class="r rn" style="top:300px;font-weight:400;font-size:24px"><span>ORDER #001</span><span>GUEST: YOU</span></div>
+    <div class="r rn" style="top:300px;font-weight:400;font-size:24px"><span>ORDER #1225</span><span>GUEST: YOU</span></div>
     <div class="r dash" style="top:348px"></div>
     <!-- items: 370 + 170k -->
     <div class="r rn" style="top:400px"><span>1 KOLOKYTHAKIA TIGANITA</span><span>$15</span></div>
@@ -111,7 +120,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
     <div class="r dash" style="top:1030px"></div>
     <div class="r dash" style="top:1040px"></div>
     <div class="r rn" style="top:1084px;font-size:36px"><span>TOTAL:</span><span></span></div>
-    <div class="r c" style="top:1140px;font:700 74px/1.02 'Space Grotesk';letter-spacing:1px;color:#0b2147;white-space:normal">ONE GREAT<br>NIGHT OUT</div>
+    <div class="r c" style="top:1140px;font:700 74px/1.02 'Space Grotesk';letter-spacing:1px;color:#c8102e;white-space:normal">HAPPY<br>HOLIDAYS</div>
     <div class="r dash" style="top:1318px"></div>
     <div class="r c" style="top:1350px;font:700 26px/1 'DejaVu Sans Mono';letter-spacing:4px">*** THANK YOU ***</div>
     <svg class="r" style="top:1398px;height:84px;width:600px" viewBox="0 0 600 84" id="barcode"></svg>
@@ -119,35 +128,36 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
     <div id="heat"></div>
     <div id="scan"></div>
   </div></div>
-  <div id="printer"><div class="lbl">MIKONOS · PRINT</div><div class="vent"></div><div id="led"></div><div class="slot"></div></div>
+  <div id="printer"><div class="vent"></div><div id="led"></div><div class="slot"></div></div>
 </div>
 
 <div id="intro">
   <div class="w" id="w1" style="top:1150px;font-size:190px;color:#f7f3ea;letter-spacing:8px">THE</div>
-  <div class="w" id="w2" style="top:1320px;font-size:250px;color:#f2c46d">PERFECT</div>
-  <div class="w" id="w3" style="top:1545px;font-size:280px;color:#ff8a1f">ORDER.</div>
+  <div class="w" id="w2" style="top:1320px;font-size:250px;color:#f2c46d">HOLIDAY</div>
+  <div class="w" id="w3" style="top:1545px;font-size:280px;color:#f7f3ea;text-shadow:0 12px 0 #c8102e">ORDER.</div>
 </div>
 
 <canvas id="fx" width="1080" height="1920"></canvas>
 <div id="callouts"></div>
+<svg id="lights" viewBox="0 0 1080 140"></svg>
 
 <div id="end">
   <div id="cardsh"></div>
   <div id="card">
-    <div class="tex"></div>
+    <div class="tex"></div><div class="fb"></div>
     <svg class="e" id="ckey" style="top:70px;left:70px;width:800px;height:40px" viewBox="0 0 800 40"></svg>
     <div class="e" id="e1" style="top:150px;font:400 210px/1 Anton;color:#0b2147;letter-spacing:2px">COME TRY</div>
     <div class="e" id="e2" style="top:370px;font:400 150px/1 Anton;color:#1b56a6;letter-spacing:2px">OUR SPECIALS</div>
     <div class="e" id="e3" style="top:540px;font:400 132px/1 Anton;color:#0b2147;letter-spacing:2px">BEFORE IT'S</div>
     <div class="e" id="e4" style="top:680px;font:400 220px/1 Anton;color:#e8410f;letter-spacing:2px">ALL OUT!!</div>
-    <div class="e" id="edash" style="top:950px;left:70px;width:800px;border-top:4px dashed #2b2b2b;opacity:.7"></div>
+    <div class="e" id="edash" style="top:935px;font:700 34px/1 'DejaVu Sans Mono';color:#c8102e;letter-spacing:6px">— HAPPY HOLIDAYS FROM —</div>
     <div class="e" id="e5" style="top:1000px;font:700 150px/1 'Playfair Display';color:#0b2147;letter-spacing:12px;margin-left:6px">MIKONOS</div>
     <div class="e" id="e6" style="top:1180px;font:700 30px/1 'DejaVu Sans Mono';color:#3a352c;letter-spacing:6px">GREEK RESTAURANT · EWING, NJ</div>
     <div class="e" id="e7" style="top:1270px;font:700 52px/1 'Space Grotesk';color:#0b2147">mikonosrestaurant.us</div>
     <div class="e" id="e8" style="top:1350px;font:700 64px/1 'Space Grotesk';color:#e8410f;letter-spacing:2px">(609) 883-9333</div>
-    <svg class="e" id="cbar" style="top:1480px;left:170px;width:600px;height:110px" viewBox="0 0 600 84"></svg>
-    <div class="e" id="e9" style="top:1620px;font:400 24px/1 'DejaVu Sans Mono';color:#5c5547;letter-spacing:4px">ORDER #001 · GUEST: YOU</div>
-    <div id="stamp">ORDER UP!</div>
+    
+    <div class="e" id="e9" style="top:1662px;font:400 24px/1 'DejaVu Sans Mono';color:#5c5547;letter-spacing:4px">ORDER #1225 · GUEST: YOU</div>
+    <div id="stamp"><div class="s1">· KALÁ ·</div><div>CHRISTOÚGENNA</div></div>
   </div>
 </div>
 <div id="flash"></div>
@@ -171,7 +181,7 @@ fillKey($('#ckey'),800,36,52,'#0b2147',5);
 function vkey(svg){let d='';for(let y=0;y<1920;y+=34){d+=`M0 ${y} H34 V${y+26} H8 V${y+8} H26 V${y+18} H16 `}svg.innerHTML=`<path d="${d}" fill="none" stroke="#f2c46d" stroke-width="3"/>`}
 vkey($('#keyL'));vkey($('#keyR'));
 function barcode(svg,seed){const r=rng(seed);let x=10,s='';while(x<590){const w=1+Math.floor(r()*4)*2;if(r()>.35)s+=`<rect x="${x}" y="0" width="${w}" height="84" fill="#141414"/>`;x+=w+2}svg.innerHTML=s}
-barcode($('#barcode'),11);barcode($('#cbar'),23);
+barcode($('#barcode'),11);
 
 // ---------- icons (flat SVG) ----------
 const ICONS={
@@ -208,31 +218,39 @@ const ICONS={
 
 // ---------- callouts ----------
 const ITEMS=[
- {b:5,  word:'CRISPY', size:220, pan:'#f2c46d', ink:'#050d1f', sec:['+ HOMEMADE','TZATZIKI'], secCol:'#cfe08a', tag:'KOLOKYTHAKIA TIGANITA', price:'$15', img:'zucchini-chips.jpg', pos:'50% 60%', z:1.4, zo:'48% 58%', side:'L', rot:-5},
- {b:9,  word:'GRILLED',size:210, pan:'#f7f3ea', ink:'#0b2147', sec:['+ LEMON','POTATOES'],   secCol:'#ffd84a', tag:'GREEK GRILLED CHICKEN', price:'$28', img:'chicken.jpg', pos:'50% 50%', z:1.12, zo:'50% 50%', side:'R', rot:4},
- {b:13, word:'LEMON',  size:220, pan:'#ffd84a', ink:'#050d1f', sec:['GARLIC ·','WHITE WINE'], secCol:'#f7f3ea', tag:'GARÍDES LEMONÁTES', price:'$30', img:'garides-lemonates.jpg', pos:'50% 35%', z:1.25, zo:'48% 42%', side:'L', rot:-4},
- {b:17, word:'BUTTER', size:220, pan:'#ff8a1f', ink:'#050d1f', sec:['LEMON ·','GARLIC'],      secCol:'#f2c46d', tag:'SALMON & SHRIMP', price:'$35', img:'salmon-shrimp.jpg', pos:'50% 55%', z:1.3, zo:'60% 52%', side:'R', rot:5},
- {b:20, word:'ONE GREAT NIGHT OUT', size:190, col:'#f7f3ea', sec:'TOTAL:', secCol:'#f2c46d', rot:-3, total:true}
+ {f0:60,  word:'CRISPY', size:220, pan:'#f2c46d', ink:'#050d1f', sec:['+ HOMEMADE','TZATZIKI'], secCol:'#cfe08a', tag:'KOLOKYTHAKIA TIGANITA', price:'$15', img:'zucchini-chips.jpg', pos:'50% 60%', z:1.4, zo:'48% 58%', side:'L', rot:-5},
+ {f0:195, word:'GRILLED',size:210, pan:'#c8102e', ink:'#f7f3ea', sec:['+ LEMON','POTATOES'],   secCol:'#ffd84a', tag:'GREEK GRILLED CHICKEN', price:'$28', img:'chicken.jpg', pos:'50% 50%', z:1.12, zo:'50% 50%', side:'R', rot:4},
+ {f0:330, word:'LEMON',  size:220, pan:'#ffd84a', ink:'#050d1f', sec:['GARLIC ·','WHITE WINE'], secCol:'#f7f3ea', tag:'GARÍDES LEMONÁTES', price:'$30', img:'garides-lemonates.jpg', pos:'50% 35%', z:1.25, zo:'48% 42%', side:'L', rot:-4},
+ {f0:465, word:'BUTTER', size:220, pan:'#1f5a3a', ink:'#f2c46d', sec:['LEMON ·','GARLIC'],      secCol:'#f2c46d', tag:'SALMON & SHRIMP', price:'$35', img:'salmon-shrimp.jpg', pos:'50% 55%', z:1.3, zo:'60% 52%', side:'R', rot:5},
+ {f0:615, word:'HAPPY HOLIDAYS', size:200, col:'#f7f3ea', sec:'TOTAL:', secCol:'#f2c46d', rot:-3, total:true}
 ];
+// bow sits on the card's top edge: lowest point stays inside the 30px frame margin, never over the photo
+function BOW(side){
+  const pos= side==='L'?'':'transform:scaleX(-1)';
+  return `<svg class="bow" style="${pos}" viewBox="0 10 150 96">
+   <path d="M75 58 C40 10 0 22 8 54 C14 84 52 76 75 58Z" fill="#c8102e" stroke="#8d0a20" stroke-width="4"/>
+   <path d="M75 58 C110 10 150 22 142 54 C136 84 98 76 75 58Z" fill="#c8102e" stroke="#8d0a20" stroke-width="4"/>
+   <path d="M30 40 C40 32 52 36 60 46" stroke="#ff6b7d" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle cx="75" cy="58" r="15" fill="#f2c46d" stroke="#8d0a20" stroke-width="4"/></svg>`}
 const CO=$('#callouts');
 ITEMS.forEach((it,i)=>{
   const el=document.createElement('div');el.className='callout';el.id='co'+i;
   const raysId='rays'+i;
-  let rays='';const r=rng(100+i);for(let k=0;k<18;k++){const a=k/18*360+r()*8;const len=500+r()*300;const w=18+r()*30;rays+=`<polygon points="0,0 ${len},${-w} ${len},${w}" fill="${k%2?'#ff8a1f':'#f2c46d'}" opacity="${.18+r()*.14}" transform="rotate(${a})"/>`}
+  let rays='';const r=rng(100+i);for(let k=0;k<18;k++){const a=k/18*360+r()*8;const len=500+r()*300;const w=18+r()*30;rays+=`<polygon points="0,0 ${len},${-w} ${len},${w}" fill="${k%2?'#c8102e':'#f2c46d'}" opacity="${.18+r()*.14}" transform="rotate(${a})"/>`}
   const letters=it.word.split('').map(c=>c===' '?'<span>&nbsp;</span>':`<span>${c}</span>`).join('');
   if(it.total){
     el.innerHTML=`<div class="co-in" style="top:0;height:1920px">
       <svg class="rays" style="top:1450px;overflow:visible" id="${raysId}">${rays}</svg>
       <div class="sec" style="top:1110px;font-size:110px;color:${it.secCol}">TOTAL:</div>
-      <div class="big" style="top:1240px;font-size:${it.size}px;line-height:.92;color:${it.col};padding:0 60px">${letters.replace('<span>&nbsp;</span><span>N','<br><span>N')}</div>
+      <div class="big" style="top:1240px;font-size:${it.size}px;line-height:.92;color:${it.col};padding:0 60px">${letters.replace('<span>&nbsp;</span>','<br>')}</div>
     </div>`;
   } else {
-    const cx= it.side==='L'?50:446, sx= it.side==='L'?650:30;
+    const cx= it.side==='L'?44:436, sx= it.side==='L'?646:14;
     const ph= it.img?`<img src="../kit/photos/${it.img}" style="width:540px;height:460px;object-fit:cover;object-position:${it.pos};display:block;transform:scale(${it.z});transform-origin:${it.zo}">`:'';
     el.innerHTML=`<div class="co-in" style="top:0;height:1920px">
       <svg class="rays" style="top:1250px;overflow:visible" id="${raysId}">${rays}</svg>
       <div class="pcard" style="left:${cx}px;top:950px">
-        <div class="ph">${ph}</div>
+        <div class="ph">${ph}</div>${BOW(it.side)}
         <div class="cap"><span>${it.tag}</span><span class="cp">${it.price}</span></div>
       </div>
       <div class="side" style="left:${sx}px">
@@ -258,11 +276,11 @@ tl.set('#intro',{opacity:1},0);
 // big hit beat 3: punch, then exit before item 1
 tl.to('#intro',{scale:1.08,duration:T(3),ease:'power2.out',transformOrigin:'540px 1500px'},T(45));
 tl.to('#intro',{scale:1,duration:T(10),ease:'power2.inOut'},T(48));
-tl.to(['#w1','#w2','#w3'],{x:i=>[-1300,1300,-1300][i],skewX:i=>[20,-20,20][i],duration:T(9),ease:'power3.in',stagger:T(2)},T(60));
+tl.to(['#w1','#w2','#w3'],{x:i=>[-1300,1300,-1300][i],skewX:i=>[20,-20,20][i],duration:T(9),ease:'power3.in',stagger:T(2)},T(47));
 tl.to(P,{flash:.55,duration:T(1),ease:'none'},T(45)).to(P,{flash:0,duration:T(10),ease:'power2.out'},T(46));
 
 ITEMS.forEach((it,i)=>{
-  const f0=15*it.b, id='#co'+i, last=i===ITEMS.length-1, rays=`#rays${i}`;
+  const f0=it.f0, id='#co'+i, last=i===ITEMS.length-1, rays=`#rays${i}`;
   tl.set(id,{opacity:1},0);
   const dir = i%2? 1:-1;
   if(it.total){
@@ -275,51 +293,53 @@ ITEMS.forEach((it,i)=>{
   } else {
     const card=`${id} .pcard`, panel=`${id} .panel`, spans=`${id} .panel span`, sl=`${id} .sl`, badge=`${id} .badge`;
     // photo card slams in with a tilt (whole photo moves/rotates only; never above native size)
-    tl.fromTo(card,{scale:1.5,rotation:it.rot*6,y:-160,x:-dir*80,opacity:0},{scale:1,rotation:it.rot,y:0,x:0,opacity:1,duration:T(10),ease:'back.out(1.7)',transformOrigin:'50% 50%'},T(f0-2));
-    tl.to(card,{scale:1.04,rotation:it.rot*0.6,duration:T(34),ease:'sine.inOut'},T(f0+8));
+    // slams in from its own side and from below: never rises over the printed receipt text
+    tl.fromTo(card,{scale:1.15,rotation:it.rot*5,y:320,x:dir*760,opacity:0},{scale:1,rotation:it.rot,y:0,x:0,opacity:1,duration:T(10),ease:'back.out(1.5)',transformOrigin:'50% 50%'},T(f0-2));
+    tl.to(card,{scale:1.03,rotation:it.rot*0.7,duration:T(100),ease:'sine.inOut'},T(f0+8)); // slow push during hold
     tl.fromTo(panel,{scaleX:.1,opacity:0,rotation:0},{scaleX:1,opacity:1,rotation:dir*2.5,duration:T(8),ease:'back.out(2.2)',transformOrigin:'50% 50%'},T(f0+1));
     tl.fromTo(spans,{y:140,opacity:0},{y:0,opacity:1,duration:T(8),ease:'back.out(2.6)',stagger:T(1)},T(f0+2));
-    tl.fromTo(sl,{x:-dir*220,opacity:0},{x:0,opacity:1,duration:T(8),ease:'back.out(2)',stagger:T(2)},T(f0+5));
-    tl.fromTo(badge,{scale:0,rotation:-90},{scale:1,rotation:dir*-10,duration:T(14),ease:'elastic.out(1,0.5)',transformOrigin:'50% 50%'},T(f0+8));
+    tl.fromTo(sl,{x:-dir*220,opacity:0},{x:0,opacity:1,duration:T(8),ease:'back.out(2)',stagger:T(2)},T(f0+4));
+    tl.fromTo(badge,{scale:0,rotation:-90},{scale:1,rotation:dir*-10,duration:T(12),ease:'back.out(2.2)',transformOrigin:'50% 50%'},T(f0+6)); // all settled by f0+18
   }
   tl.fromTo(rays,{scale:0,opacity:0},{scale:1.25,opacity:1,duration:T(12),ease:'expo.out'},T(f0));
-  const fx = last ? 322 : (i===3 ? 281 : 15*(it.b+4)-17);
+  const fx = last ? 650 : f0+111; // dish exits f0+111..f0+120 (hold f0+18..f0+111 = 93 f)
   tl.to(`${id} .co-in`,{x:dir*1400,rotation:dir*10,duration:T(9),ease:'power3.in',transformOrigin:'540px 1400px'},T(fx));
   tl.to(rays,{opacity:0,duration:T(6)},T(fx));
 });
 // riser: zoom out to full receipt
-tl.to(P,{ov:1,duration:T(26),ease:'power2.inOut'},T(314));
-tl.to(P,{shake:1,duration:T(30),ease:'power2.in'},T(315));
-tl.set(P,{shake:0},T(345));
-// drop beat 23: tear + fly to camera
-tl.set(P,{torn:1},T(345));
-tl.to(P,{flash:.75,duration:T(1),ease:'none'},T(344.5)).to(P,{flash:0,duration:T(7),ease:'power2.out'},T(346));
-tl.fromTo(P,{tearY:0,tearRot:0},{tearY:46,tearRot:4,duration:T(4),ease:'back.out(3)'},T(345));
-tl.to(P,{fly:1,duration:T(14),ease:'power3.in'},T(348));
-tl.set('#end',{opacity:1},T(360));
-tl.set(['#world'],{opacity:0},T(361));
-tl.fromTo('#card',{scale:2.6,rotation:-8,filter:'blur(10px)'},{scale:1,rotation:0,filter:'blur(0px)',duration:T(14),ease:'back.out(1.4)'},T(360));
-tl.fromTo('#cardsh',{opacity:0},{opacity:1,duration:T(10)},T(364));
-tl.to(P,{flash:.6,duration:T(1),ease:'none'},T(360)).to(P,{flash:0,duration:T(10),ease:'power2.out'},T(361));
-// end card text on beats 24,25,26
+tl.to(P,{ov:1,duration:T(24),ease:'power2.inOut'},T(650));
+tl.to(P,{shake:1,duration:T(25),ease:'power2.in'},T(650));
+tl.set(P,{shake:0},T(675));
+// drop beat 45: tear + fly to camera
+tl.set(P,{torn:1},T(675));
+tl.to(P,{flash:.75,duration:T(1),ease:'none'},T(674.5)).to(P,{flash:0,duration:T(7),ease:'power2.out'},T(676));
+tl.fromTo(P,{tearY:0,tearRot:0},{tearY:46,tearRot:4,duration:T(4),ease:'back.out(3)'},T(675));
+tl.to(P,{fly:1,duration:T(14),ease:'power3.in'},T(678));
+tl.set('#end',{opacity:1},T(690));
+tl.set(['#world'],{opacity:0},T(691));
+tl.fromTo('#card',{scale:2.6,rotation:-8,filter:'blur(10px)'},{scale:1,rotation:0,filter:'blur(0px)',duration:T(14),ease:'back.out(1.4)'},T(690));
+tl.fromTo('#cardsh',{opacity:0},{opacity:1,duration:T(10)},T(694));
+tl.to(P,{flash:.6,duration:T(1),ease:'none'},T(690)).to(P,{flash:0,duration:T(10),ease:'power2.out'},T(691));
+// end card (beat 46): CTA settled by f714, readable 2.2 s to the end
 const pop=(sel,at,from)=>tl.fromTo(sel,Object.assign({opacity:0,y:50,scale:1.25},from||{}),{opacity:1,y:0,scale:1,duration:T(9),ease:'back.out(2.4)'},T(at));
-pop('#ckey',362,{scaleX:0,scale:1,y:0});
-pop('#e1',364); pop('#e2',370); pop('#e3',376); pop('#e4',382,{scale:2.2});
-pop('#edash',388,{scaleX:0,scale:1,y:0});
-pop('#e5',390,{scale:.6,y:0}); pop('#e6',394); pop('#e7',398); pop('#e8',402);
-pop('#cbar',396,{scaleY:0,scale:1,y:0}); pop('#e9',400,{y:0});
-// end hit beat 27: stamp
-tl.fromTo('#stamp',{opacity:0,scale:2.4,rotation:-30},{opacity:.92,scale:1,rotation:-14,duration:T(5),ease:'power4.in'},T(400));
-tl.fromTo('#card',{x:0},{keyframes:[{x:-10,y:6,duration:T(1)},{x:8,y:-4,duration:T(1)},{x:0,y:0,duration:T(3)}]},T(405));
-tl.to('#e5',{keyframes:[{scale:1.12,duration:T(2)},{scale:1,duration:T(8),ease:'back.out(3)'}]},T(405));
-tl.to(P,{flash:.35,duration:T(1),ease:'none'},T(405)).to(P,{flash:0,duration:T(10)},T(406));
-tl.to('#card',{scale:1.035,duration:T(44),ease:'sine.inOut'},T(406));
-tl.set({},{},T(450));
+pop('#ckey',692,{scaleX:0,scale:1,y:0});
+pop('#e1',693); pop('#e2',697); pop('#e3',701); pop('#e4',705,{scale:2.2});
+pop('#edash',712,{scale:.6,y:0});
+pop('#e5',715,{scale:.6,y:0}); pop('#e6',719); pop('#e7',723); pop('#e8',727);
+pop('#e9',725,{y:0});
+// end hit beat 50 (f750): KALA CHRISTOUGENNA stamp
+tl.fromTo('#stamp',{opacity:0,scale:2.4,rotation:-30},{opacity:.92,scale:1,rotation:-6,duration:T(5),ease:'power4.in'},T(745));
+tl.fromTo('#card',{x:0},{keyframes:[{x:-10,y:6,duration:T(1)},{x:8,y:-4,duration:T(1)},{x:0,y:0,duration:T(3)}]},T(750));
+tl.to('#e5',{keyframes:[{scale:1.12,duration:T(2)},{scale:1,duration:T(8),ease:'back.out(3)'}]},T(750));
+tl.to(P,{flash:.35,duration:T(1),ease:'none'},T(750)).to(P,{flash:0,duration:T(10)},T(751));
+tl.to('#card',{scale:1.03,duration:T(60),ease:'sine.inOut'},T(720));
+tl.set({},{},T(780));
 
 // ---------- paper length (printer ticks on 16ths) ----------
+// each line item prints in the beat before its card lands; nothing prints while a card is on screen
 const WINS=[{a:2,b:45,L0:0,L1:370}];
-for(let k=0;k<4;k++){const b=15*(5+4*k);WINS.push({a:b-15,b:b,L0:370+170*k,L1:370+170*(k+1)})}
-WINS.push({a:270,b:300,L0:1050,L1:1330},{a:303,b:330,L0:1330,L1:1570});
+for(let k=0;k<4;k++){const b=ITEMS[k].f0;WINS.push({a:b-15,b:b,L0:370+170*k,L1:370+170*(k+1)})}
+WINS.push({a:585,b:615,L0:1050,L1:1330},{a:618,b:645,L0:1330,L1:1570}); // TOTAL prints only after card 4 has left (f585)
 const LEN=1570;
 function paperL(f,smooth){
   let L=0;
@@ -343,8 +363,8 @@ function zig(w,h,top,bottom){ // clip polygon with zigzag edges
 
 // ---------- particles ----------
 const cx=$('#fx').getContext('2d');
-const BURSTS=[...ITEMS.map(it=>({f:15*it.b,x:540,y:1250,n:46,seed:it.b})),{f:45,x:540,y:440,n:40,seed:3},{f:345,x:540,y:150,n:70,seed:23,paper:true}];
-const PCOL=['#f2c46d','#ff8a1f','#ffd84a','#cfe08a','#f7f3ea','#e8410f'];
+const BURSTS=[...ITEMS.map((it,i)=>({f:it.f0,x:540,y:1250,n:46,seed:5+4*i})),{f:45,x:540,y:440,n:40,seed:3},{f:675,x:540,y:150,n:70,seed:23,paper:true}];
+const PCOL=['#f2c46d','#c8102e','#ffd84a','#2e7d4f','#f7f3ea','#e8410f'];
 function drawFx(f){
   cx.clearRect(0,0,1080,1920);
   for(const b of BURSTS){
@@ -381,7 +401,7 @@ function render(f){
   led.style.boxShadow=printing?`0 0 ${10+30*tp}px ${4+8*tp}px rgba(255,138,31,.9)`:'none';
   printer.style.transform=`translateY(${printing?(tp*3).toFixed(2):0}px)`;
   // camera: follow leading edge (screen y 980), blend to overview
-  const SF=1.16, edge=(104+Ls)*SF, followY=Math.min(0,980-edge);
+  const SF=1.16, edge=(104+Ls)*SF, followY=Math.min(0,922-edge);
   const sOv=0.86, ovY=(1920-(104+LEN)*sOv)/2 - 0 ; // center full receipt incl. printer
   const s=lerp(SF,sOv,P.ov), ty=lerp(followY,ovY+40,P.ov);
   let shx=0,shy=0,shr=0;
@@ -396,20 +416,53 @@ function render(f){
   rw.style.filter=fl>0.15?`blur(${(fl-0.15)*14}px)`:'none';
   printer.style.opacity=1;
   // background glow drift + pulse on beats
-  const beat=f/15, bp=Math.exp(-(beat-Math.floor(beat))*4)*(f<345||f>=360?1:0);
+  const beat=f/15, bp=Math.exp(-(beat-Math.floor(beat))*4)*(f<675||f>=690?1:0);
   $('#g1').style.transform=`translate(${Math.sin(f/40)*60}px,${Math.cos(f/50)*40}px) scale(${1+bp*.08})`;
   $('#g2').style.transform=`translate(${Math.cos(f/45)*50}px,${Math.sin(f/35)*30}px)`;
   $('#g3').style.transform=`translate(${Math.sin(f/60)*40}px,${Math.cos(f/30)*50}px)`;
   $('#g4').style.opacity=(0.15+bp*0.35).toFixed(3);
   // rays spin
-  ITEMS.forEach((it,i)=>{const e=document.getElementById('rays'+i);e.style.rotate=((f-15*it.b)*0.6)+'deg'});
+  ITEMS.forEach((it,i)=>{const e=document.getElementById('rays'+i);e.style.rotate=((f-it.f0)*0.6)+'deg'});
   $('#flash').style.opacity=P.flash;
-  drawFx(f);
+  drawFx(f); drawSnow(f); drawLights(f);
 }
 let _lw=[...WINS].map(w=>w.b);
 function lastWinEnd(f){let e=-99;for(const b of _lw){if(b<=f)e=b}return e}
 
-window.TOTAL=450;
+// ---------- snow (seeded, behind receipt + cards) ----------
+const sc=$('#snow').getContext('2d');
+const FLAKES=(()=>{const r=rng(2026),a=[];for(let i=0;i<150;i++){const d=r();a.push({x:r()*1080,y:r()*1980,v:1.2+d*3.2,s:2+d*6,amp:10+r()*30,w:.02+r()*.04,ph:r()*6.28,al:.35+d*.55})}return a})();
+function drawSnow(f){
+  sc.clearRect(0,0,1080,1920);
+  for(const k of FLAKES){
+    const y=((k.y+f*k.v)%1980)-30, x=k.x+Math.sin(f*k.w+k.ph)*k.amp;
+    sc.globalAlpha=k.al; sc.fillStyle='#ffffff'; sc.beginPath(); sc.arc(x,y,k.s,0,Math.PI*2); sc.fill();
+  }
+  sc.globalAlpha=1;
+}
+// ---------- string lights along the top edge ----------
+const LG=$('#lights');
+const LB=[];
+(()=>{ // two swags: quadratic segments
+  const segs=[[[-20,2],[270,52],[540,4]],[[540,4],[810,52],[1100,2]]];
+  let wire='',bulbs='';const cols=['#ff3b4f','#f2c46d','#3fbf6a','#f7f3ea'];let n=0;
+  for(const [p0,c,p1] of segs){
+    wire+=`M${p0[0]} ${p0[1]} Q${c[0]} ${c[1]} ${p1[0]} ${p1[1]} `;
+    for(let j=1;j<=11;j++){const t=j/12,x=(1-t)*(1-t)*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0],y=(1-t)*(1-t)*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1];
+      const col=cols[n%4];
+      bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="lg" r="30" fill="${col}" opacity=".3"/><rect x="-6" y="-2" width="12" height="10" rx="2" fill="#1f5a3a"/><ellipse class="lb" cx="0" cy="20" rx="10" ry="15" fill="${col}"/></g>`;n++}
+  }
+  LG.innerHTML=`<defs><radialGradient id="lgr"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="${wire}" fill="none" stroke="#0c2a1c" stroke-width="5"/>${bulbs}`;
+  LG.querySelectorAll('g').forEach((g,i)=>LB.push({glow:g.querySelector('.lg'),bulb:g.querySelector('.lb'),ph:i*1.9}));
+  LB.forEach(b=>{b.glow.setAttribute('transform','translate(0 20)')});
+})();
+function drawLights(f){
+  const beat=f/15, bp=Math.exp(-(beat-Math.floor(beat))*3);
+  LB.forEach((b,i)=>{const tw=.5+.5*Math.sin(f*.18+b.ph); const on=(Math.floor(beat)+i)%3!==0?1:.55;
+    b.glow.setAttribute('opacity',(0.12+0.4*tw*on+0.2*bp).toFixed(3)); b.bulb.setAttribute('opacity',(0.6+0.4*on).toFixed(3));});
+}
+
+window.TOTAL=780;
 window.seek=f=>{tl.seek(f/30,false);render(f)};
 seek(0);
 </script>
