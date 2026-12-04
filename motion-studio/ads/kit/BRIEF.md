@@ -42,8 +42,8 @@ Shot by the client; use them as the hero visuals for these dishes, wherever the 
 - `photos/zucchini-chips.jpg`: Kolokythakia Tiganita (zucchini chips on a white plate with a cup of tzatziki; steel counter, towel corner top-left)
 - `photos/chicken.jpg`: Greek Grilled Chicken (rectangular plate: grilled veg skewers, chicken on spinach, lemon potatoes; a shoe and a red chair are visible at the very bottom; crop them out)
 - `photos/salmon-shrimp.jpg`: Lemon Butter Garlic Salmon and Shrimp (oval plate: rice, salmon + shrimp with cherry tomatoes and dill, roasted zucchini)
-- There is NO photo for Garídes Lemonátes: keep that dish illustrated, but present it so it sits naturally next to the photos (same card/frame treatment).
-Files are 2576x1932 stored with an EXIF rotation tag; they display portrait (about 1932x2576) in Chromium. Check the orientation in your stills.
+- `photos/garides-lemonates.jpg`: Garídes Lemonátes (white bowl: spaghetti with shrimp, cherry tomatoes, herbs; steel counter top-left, a container top, a rubber mat and a shoe at the bottom; crop them out). Added later; replace the illustration with this photo.
+The first three files are 2576x1932 stored with an EXIF rotation tag; they display portrait (about 1932x2576) in Chromium. garides-lemonates.jpg is 1320x1741, already portrait, lower resolution: do not display it wider than ~1300 px of its pixels (fine for a card or a 1080-wide frame without zooming in). Check the orientation in your stills.
 
 Photo rules (client's rule, strict): keep the original photo quality.
 - No blur, sharpening, upscaling, colour grading or CSS/SVG filters (no brightness/contrast/saturate/hue-rotate/blur/drop-shadow filter ON the image), no blend modes, no colour overlays or gradient washes on top of the food.
