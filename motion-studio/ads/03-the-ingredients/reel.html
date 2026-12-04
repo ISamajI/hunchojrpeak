@@ -23,7 +23,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 #vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%,rgba(120,100,60,.10) 100%);pointer-events:none}
 #grain{position:absolute;left:-100px;top:-100px;width:1280px;height:2120px;mix-blend-mode:multiply;opacity:.6;pointer-events:none}
 #snow{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
-.foil{background:linear-gradient(105deg,#7a4f08 0%,#b9852a 20%,#e9c46a 34%,#fff3cf 44%,#e2b24c 54%,#a2701a 72%,#7a4f08 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
+.foil{background:linear-gradient(105deg,#6e4506 0%,#a8761c 20%,#d4a443 33%,#f3d78a 42%,#c99434 52%,#93640f 70%,#6e4506 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em;padding-bottom:.26em;margin-bottom:-.26em}
+#s1 .big.foil{color:transparent}
 #folio{position:absolute;left:90px;right:90px;top:84px;display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:19px}
 #folioRule{position:absolute;left:90px;right:90px;top:124px;height:1px;background:var(--navy);opacity:.35;transform-origin:left}
 .mask{display:block;overflow:hidden;padding-bottom:.08em}
@@ -90,7 +91,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
   <div class="abs caps" id="s1kick" style="left:90px;top:400px;color:var(--red);font-size:22px">Three ingredients &nbsp;&middot;&nbsp; Four specials</div>
   <div class="abs" style="left:78px;top:470px">
     <span class="mask"><span class="line big" id="t1a" style="font-size:150px">The</span></span>
-    <span class="mask"><span class="line big foil" id="t1b" style="font-size:270px;margin-left:40px">Holiday</span></span>
+    <span class="mask" style="padding-bottom:72px;margin-bottom:-60px"><span class="line big foil" id="t1b" style="font-size:270px;margin-left:40px">Holiday</span></span>
   </div>
   <div class="abs" style="left:78px;top:930px">
     <span class="mask"><span class="line big" id="t2a" style="font-size:300px;margin-left:200px;color:var(--blue)">Issue.</span></span>
@@ -449,7 +450,7 @@ show('#s1',0);
 tl.fromTo('#s1kick',{opacity:0,x:-30},{opacity:1,x:0,duration:F(10)},0);
 rise('#t1a',0,14); ls('#t1a',0,'.35em',18);
 rise('#t1b',3,16); ls('#t1b',3,'.3em',20);
-tl.fromTo('#t1b',{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:F(30),ease:'power1.inOut'},0);
+tl.fromTo('#t1b',{backgroundPosition:'100% 0'},{backgroundPosition:'45% 0',duration:F(30),ease:'power1.inOut'},0);
 rise('#t2a',12,14); ls('#t2a',12,'.35em',18);
 tl.fromTo('#s1rule',{scaleX:0},{scaleX:1,duration:F(18),ease:'expo.inOut'},F(8));
 fade('#s1foot',14,10,10);
@@ -532,7 +533,7 @@ tl.to('#pfoot',{opacity:0,duration:F(8)},F(CTA-10)); hide('#pfoot',CTA);
   const z=+img.dataset.z,pz=+(img.dataset.p||0.12);
   tl.fromTo(img,{scale:z+pz},{scale:z,duration:F(PLATE),ease:'power2.out'},F(b-2));
   tl.to(id+' .gframe rect',{strokeDashoffset:0,duration:F(20),ease:'power2.inOut'},F(b));
-  garland(document.querySelector(id+' .garland'),104,976,197,b+1,18,1);
+  garland(document.querySelector(id+' .garland'),104,976,197,b,12,1);
   tl.fromTo(id+' .topline',{opacity:0,y:16},{opacity:1,y:0,duration:F(12)},F(b+2));
   rise(id+' .name',b+3,16); ls(id+' .name',b+3,'.3em',18);
   tl.fromTo(id+' .desc',{clipPath:'inset(0% 0% 100% 0%)',y:14},{clipPath:'inset(0% 0% -10% 0%)',y:0,duration:F(14),ease:'expo.out'},F(b+6));
@@ -559,14 +560,14 @@ wipeOut('#s6',END,12);
 // ---------- S7 end card (frame 690) ----------
 wipeIn('#s7',END,12);
 tl.to('#s7 .key',{strokeDashoffset:0,duration:F(22),ease:'power2.inOut'},F(END));
-wreath(document.getElementById('wreath'),540,566,124,END+2,16);
+wreath(document.getElementById('wreath'),540,566,124,END+2,12);
 tl.fromTo('#endLemon',{opacity:0,rotation:-120,scale:.3,transformOrigin:'50% 50%'},{opacity:1,rotation:0,scale:1,duration:F(18),ease:'back.out(1.7)'},F(END+1));
 tl.fromTo('#wordmark',{letterSpacing:'.6em',paddingLeft:'.6em',opacity:0},{letterSpacing:'.14em',paddingLeft:'.14em',opacity:1,duration:F(22),ease:'expo.out'},F(END));
 fade('#e1',END+5,10,12);
 tl.fromTo('#eRule',{scaleX:0},{scaleX:1,duration:F(14),ease:'expo.inOut'},F(END+6));
 fade('#e2',END+8,10,16);
 fade('#e3',END+11,10,16);
-rise('#kalaT',END+8,14); ls('#kalaT',END+8,'.25em',18);
+rise('#kalaT',END+8,14); ls('#kalaT',END+8,'.25em',16);
 fade('#e4',END+14,10,10);
 tl.to('#endLemon',{rotation:20,duration:F(64),ease:'none'},F(END+19));
 
