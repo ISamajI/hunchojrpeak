@@ -36,3 +36,16 @@ Campaign line used in earlier ads: "Come try our specials before it's all out!!"
 3. Full render to `outputs/mikonos-ad-<NN>-<slug>.mp4` (repo root `outputs/`). Then extract 4-6 frames from the actual mp4 and check them again.
 4. Delete stills/contact sheets from your folder when done. Do NOT run git commands.
 5. Report back: the concept in 2-3 sentences, the shot list with timings, the music used, the output path, and anything you were unsure about.
+
+## Real dish photos (added Dec 4): `kit/photos/`
+Shot by the client; use them as the hero visuals for these dishes, wherever the dish appears in your ad:
+- `photos/zucchini-chips.jpg`: Kolokythakia Tiganita (zucchini chips on a white plate with a cup of tzatziki; steel counter, towel corner top-left)
+- `photos/chicken.jpg`: Greek Grilled Chicken (rectangular plate: grilled veg skewers, chicken on spinach, lemon potatoes; a shoe and a red chair are visible at the very bottom; crop them out)
+- `photos/salmon-shrimp.jpg`: Lemon Butter Garlic Salmon and Shrimp (oval plate: rice, salmon + shrimp with cherry tomatoes and dill, roasted zucchini)
+- There is NO photo for Garídes Lemonátes: keep that dish illustrated, but present it so it sits naturally next to the photos (same card/frame treatment).
+Files are 2576x1932 stored with an EXIF rotation tag; they display portrait (about 1932x2576) in Chromium. Check the orientation in your stills.
+
+Photo rules (client's rule, strict): keep the original photo quality.
+- No blur, sharpening, upscaling, colour grading or CSS/SVG filters (no brightness/contrast/saturate/hue-rotate/blur/drop-shadow filter ON the image), no blend modes, no colour overlays or gradient washes on top of the food.
+- Allowed: cropping (object-fit: cover / object-position), rounded corners, masks/shape reveals, borders/frames, box-shadow on the container, moving/rotating the whole photo, scale-in/push-in as long as the photo is never displayed larger than its native pixels (displayed width <= ~1900 px for a full-height crop; at 1080 wide you are fine up to about 1.7x zoom), text and graphics placed beside the photo or on their own solid panels/pills over the photo's edge.
+- Crop out the towel, shoe, chair and counter clutter where you can; keep the plate and food the hero.
