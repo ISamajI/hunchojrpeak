@@ -42,3 +42,11 @@ These are bolder, with a 3D metallic finish, and some use a heavy modern font. T
 10. **Framed Peak**: the roof breaks out of a square frame around the N
 11. **Siding N**: an N made of siding boards, under a gold roof
 12. **Crown Crest**: a shield with an N, topped by a roof-crown
+
+## Round 3: modern and sleek (`options-round-3-sleek/`)
+Flat gold, a clean wide-spaced sans font, and no tagline. Each option comes as a stacked logo, a horizontal logo, an icon and a transparent version.
+
+13. **Monoline**: a thin gold outline of a house, with the N built into its walls
+14. **Roofline N**: a solid N with its top cut to the slope of a roof
+15. **Split Peak**: two roof lines with an open peak and a gold diamond
+16. **Fold**: a gold square with a roofline and an N cut out of it
