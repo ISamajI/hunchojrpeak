@@ -72,27 +72,33 @@ DEFS = f"""
 
   <!-- ============ THE MARK (redrawn: roof + chimney + window + open hex + serif N) -->
   <symbol id="mark" viewBox="0 0 200 200" overflow="visible">
-    <polygon points="141,30 160,30 160,74 141,58" fill="url(#gold)"/>
-    <path d="M8,100 L100,20 L192,100" fill="none" stroke="url(#gold)" stroke-width="12"
-          stroke-linejoin="miter" stroke-miterlimit="10"/>
-    <g fill="url(#gold)">
-      <rect x="90.5" y="52" width="8.5" height="8.5"/><rect x="101" y="52" width="8.5" height="8.5"/>
-      <rect x="90.5" y="62.5" width="8.5" height="8.5"/><rect x="101" y="62.5" width="8.5" height="8.5"/>
+    <g fill="none" stroke="url(#gold)" stroke-linejoin="miter" stroke-miterlimit="12">
+      <path d="M144,59.4 V37 H156 V69.5" stroke-width="2.6"/>
+      <path d="M140.5,37 H159.5" stroke-width="2.6"/>
+      <path d="M6,100 L100,22 L194,100" stroke-width="5"/>
+      <path d="M25,100 L100,36 L175,100" stroke-width="1.3"/>
+      <rect x="92.5" y="55" width="15" height="15" stroke-width="1.8"/>
+      <path d="M100,55 V70 M92.5,62.5 H107.5" stroke-width="1.1"/>
+      <path d="M30,106 V150 L100,190.5 L170,150 V106" stroke-width="3.2"/>
+      <path d="M38.5,110 V145 L100,180.6 L161.5,145 V110" stroke-width="1.1"/>
     </g>
-    <path d="M28,104 V150 L100,191 L172,150 V104" fill="none" stroke="url(#gold)" stroke-width="7.5"
-          stroke-linejoin="miter"/>
-    <text x="100" y="162" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="80"
+    <path d="M100,193.5 L103.5,197 L100,200.5 L96.5,197 Z" fill="url(#gold)"/>
+    <text x="100" y="158" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="82"
           fill="url(#gold)">N</text>
   </symbol>
   <symbol id="markFlat" viewBox="0 0 200 200" overflow="visible">
-    <polygon points="141,30 160,30 160,74 141,58" fill="currentColor"/>
-    <path d="M8,100 L100,20 L192,100" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10"/>
-    <g fill="currentColor">
-      <rect x="90.5" y="52" width="8.5" height="8.5"/><rect x="101" y="52" width="8.5" height="8.5"/>
-      <rect x="90.5" y="62.5" width="8.5" height="8.5"/><rect x="101" y="62.5" width="8.5" height="8.5"/>
+    <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-miterlimit="12">
+      <path d="M144,59.4 V37 H156 V69.5" stroke-width="2.6"/>
+      <path d="M140.5,37 H159.5" stroke-width="2.6"/>
+      <path d="M6,100 L100,22 L194,100" stroke-width="5"/>
+      <path d="M25,100 L100,36 L175,100" stroke-width="1.3"/>
+      <rect x="92.5" y="55" width="15" height="15" stroke-width="1.8"/>
+      <path d="M100,55 V70 M92.5,62.5 H107.5" stroke-width="1.1"/>
+      <path d="M30,106 V150 L100,190.5 L170,150 V106" stroke-width="3.2"/>
+      <path d="M38.5,110 V145 L100,180.6 L161.5,145 V110" stroke-width="1.1"/>
     </g>
-    <path d="M28,104 V150 L100,191 L172,150 V104" fill="none" stroke="currentColor" stroke-width="7.5"/>
-    <text x="100" y="162" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="80"
+    <path d="M100,193.5 L103.5,197 L100,200.5 L96.5,197 Z" fill="currentColor"/>
+    <text x="100" y="158" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="82"
           fill="currentColor">N</text>
   </symbol>
 
@@ -126,33 +132,39 @@ DEFS = f"""
 
   <!-- ============ LOCKUPS (local coords, centred on x=0) -->
   <g id="lk-core">
-    <use href="#mark" x="-88" y="0" width="176" height="176"/>
-    <text y="272" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="104"
-          textLength="404" lengthAdjust="spacingAndGlyphs" fill="url(#silver)">NOBLE</text>
-    <g stroke="{GOLD}" stroke-width="2.4"><line x1="-232" y1="306" x2="-170" y2="306"/><line x1="170" y1="306" x2="232" y2="306"/></g>
-    <text y="315" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="24.5"
-          textLength="318" lengthAdjust="spacing" fill="url(#gold)">CONTRACTOR LLC</text>
+    <use href="#mark" x="-92" y="-10" width="184" height="184"/>
+    <text y="270" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="94"
+          textLength="436" lengthAdjust="spacing" fill="url(#silver)">NOBLE</text>
+    <g fill="{GOLD}" stroke="{GOLD}" stroke-width="1.1">
+      <line x1="-238" y1="303" x2="-170" y2="303"/><line x1="170" y1="303" x2="238" y2="303"/>
+      <path d="M-244,303 L-240,299 L-236,303 L-240,307 Z M244,303 L240,299 L236,303 L240,307 Z" stroke="none"/>
+    </g>
+    <text y="310" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="19"
+          textLength="316" lengthAdjust="spacing" fill="url(#gold)">CONTRACTOR LLC</text>
   </g>
   <g id="lk-svc">
-    <text y="357" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="15.5"
-          textLength="452" lengthAdjust="spacing" fill="#ECECEE">ROOFING <tspan fill="{GOLD}">•</tspan> SIDING <tspan fill="{GOLD}">•</tspan> GUTTERS <tspan fill="{GOLD}">•</tspan> INTERIOR</text>
+    <text y="352" text-anchor="middle" font-family="Montserrat" font-weight="400" font-size="13.5"
+          textLength="452" lengthAdjust="spacing" fill="#E4E4E7">ROOFING <tspan fill="{GOLD}">·</tspan> SIDING <tspan fill="{GOLD}">·</tspan> GUTTERS <tspan fill="{GOLD}">·</tspan> INTERIOR</text>
   </g>
   <g id="lk-tag">
-    <line x1="-226" y1="383" x2="226" y2="383" stroke="{GOLD}" stroke-width="1.4" opacity=".8"/>
-    <text y="416" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="15"
-          textLength="430" lengthAdjust="spacing" fill="#F2F2F3">BUILT ON INTEGRITY. BACKED BY QUALITY.</text>
+    <line x1="-120" y1="382" x2="-12" y2="382" stroke="{GOLD}" stroke-width=".9" opacity=".8"/>
+    <line x1="12" y1="382" x2="120" y2="382" stroke="{GOLD}" stroke-width=".9" opacity=".8"/>
+    <path d="M0,378 L4,382 L0,386 L-4,382 Z" fill="{GOLD}"/>
+    <text y="416" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="17"
+          textLength="452" lengthAdjust="spacing" fill="#F0F0F2">Built on Integrity. Backed by Quality.</text>
   </g>
   <g id="lockup"><use href="#lk-core"/><use href="#lk-svc"/></g>
   <g id="lockupTag"><use href="#lk-core"/><use href="#lk-svc"/><use href="#lk-tag"/></g>
   <g id="lockupH">
     <use href="#mark" x="0" y="0" width="164" height="164"/>
-    <text x="188" y="98" font-family="Cinzel" font-weight="700" font-size="88" textLength="352"
-          lengthAdjust="spacingAndGlyphs" fill="url(#silver)">NOBLE</text>
-    <text x="190" y="136" font-family="Montserrat" font-weight="600" font-size="21.5" textLength="348"
+    <line x1="186" y1="18" x2="186" y2="160" stroke="{GOLD}" stroke-width=".9" opacity=".6"/>
+    <text x="210" y="96" font-family="Cinzel" font-weight="600" font-size="80" textLength="350"
+          lengthAdjust="spacing" fill="url(#silver)">NOBLE</text>
+    <text x="212" y="132" font-family="Montserrat" font-weight="500" font-size="17" textLength="346"
           lengthAdjust="spacing" fill="url(#gold)">CONTRACTOR LLC</text>
-    <line x1="190" y1="150" x2="538" y2="150" stroke="{GOLD}" stroke-width="1.2" opacity=".7"/>
-    <text x="190" y="173" font-family="Montserrat" font-weight="500" font-size="12.6" textLength="348"
-          lengthAdjust="spacing" fill="#ECECEE">ROOFING <tspan fill="{GOLD}">•</tspan> SIDING <tspan fill="{GOLD}">•</tspan> GUTTERS <tspan fill="{GOLD}">•</tspan> INTERIOR</text>
+    <line x1="212" y1="148" x2="558" y2="148" stroke="{GOLD}" stroke-width=".9" opacity=".7"/>
+    <text x="212" y="170" font-family="Montserrat" font-weight="400" font-size="11.4" textLength="346"
+          lengthAdjust="spacing" fill="#E4E4E7">ROOFING <tspan fill="{GOLD}">·</tspan> SIDING <tspan fill="{GOLD}">·</tspan> GUTTERS <tspan fill="{GOLD}">·</tspan> INTERIOR</text>
   </g>
 
   <!-- ============ HOUSE ELEVATION (line art, 600 x 300) -->
@@ -577,7 +589,7 @@ LOGO_BOARD = f"""
     <span class="cap">Primary lockup — stacked</span>
   </div>
   <div class="cell">
-    <svg viewBox="-20 -30 580 230"><use href="#lockupH"/></svg>
+    <svg viewBox="-20 -30 600 230"><use href="#lockupH"/></svg>
     <span class="cap">Horizontal — trucks, letterhead, web header</span>
   </div>
   <div class="cell trio">
@@ -593,8 +605,8 @@ LOGO_BOARD = f"""
     {swatch("Silver", "#E6E8EB", "Wordmark", "linear-gradient(180deg,#fff,#E6E8EB 46%,#A9ADB3 58%,#F5F6F8)")}
   </div>
   <div class="cell type">
-    <div><span class="t1">NOBLE</span><span class="tm">Cinzel Bold — wordmark, names, numbers</span></div>
-    <div><span class="t2">CONTRACTOR LLC</span><span class="tm">Montserrat SemiBold / ExtraBold — everything else</span></div>
+    <div><span class="t1">NOBLE</span><span class="tm">Cinzel SemiBold — wordmark, tagline, names</span></div>
+    <div><span class="t2">CONTRACTOR LLC</span><span class="tm">Montserrat Regular / Medium — everything else</span></div>
     <div class="icons">
       {''.join(f'<span><svg viewBox="0 0 48 48"><use href="#{i}" width="48" height="48" color="{GOLD}"/></svg>{l}</span>' for i,l in [("ic-roof","Roofing"),("ic-siding","Siding"),("ic-gutter","Gutters"),("ic-interior","Interior"),("ic-shield","Quality"),("ic-tag","Pricing"),("ic-clock","Reliable"),("ic-home","Built to last")])}
     </div>
@@ -644,8 +656,8 @@ body{background:#050506;color:#e9e9ec;font-family:Montserrat,system-ui,sans-seri
 .sw b{display:block;font-size:13px;letter-spacing:.12em}
 .sw span{display:block;font-size:11px;color:#a9a9ae;letter-spacing:.06em;margin-top:3px}
 .type{display:flex;flex-direction:column;gap:16px}
-.type .t1{font-family:Cinzel;font-weight:700;font-size:56px;letter-spacing:.06em;background:linear-gradient(180deg,#fff,#E6E8EB 46%,#A9ADB3 58%,#F5F6F8);-webkit-background-clip:text;color:transparent;display:block;line-height:1}
-.type .t2{font-weight:600;font-size:26px;letter-spacing:.32em;color:#D4AF5A;display:block}
+.type .t1{font-family:Cinzel;font-weight:600;font-size:56px;letter-spacing:.06em;background:linear-gradient(180deg,#fff,#E6E8EB 46%,#A9ADB3 58%,#F5F6F8);-webkit-background-clip:text;color:transparent;display:block;line-height:1}
+.type .t2{font-weight:500;font-size:22px;letter-spacing:.42em;color:#D4AF5A;display:block}
 .type .tm{display:block;font-size:11px;letter-spacing:.2em;color:#a9a9ae;margin-top:6px;text-transform:uppercase}
 .icons{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:6px}
 .icons span{display:flex;flex-direction:column;align-items:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#cfcfd3;gap:6px}
