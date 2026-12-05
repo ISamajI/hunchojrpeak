@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F7E08A"/>
+    <stop offset=".38" stop-color="#D9AE45"/>
+    <stop offset=".62" stop-color="#A97C22"/>
+    <stop offset="1" stop-color="#E9C25E"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A97C22"/>
+    <stop offset=".5" stop-color="#F2D373"/>
+    <stop offset="1" stop-color="#A97C22"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".45" stop-color="#E4E6EA"/>
+    <stop offset=".55" stop-color="#A9AEB6"/>
+    <stop offset="1" stop-color="#F4F5F7"/>
+  </linearGradient></defs>
+<rect width="600" height="600" fill="#0B0B0C"/>
+<g transform="translate(71.74 174.46) scale(2.28)">
+    <mask id="m2" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="250">
+      <path d="M32 52 L100 2 L168 52 V130 H32 Z" fill="#fff"/>
+      <path d="M69.23 56.22L70.15 56.22L116.61 100.47L116.61 64.13Q116.51 61.74 114.9 60.13Q113.29 58.52 110.9 58.52L110.9 58.52L109.15 58.52L109.15 57.6L137.03 57.6L137.03 58.52L135.37 58.52Q133.07 58.52 131.42 60.13Q129.76 61.74 129.67 64.13L129.67 64.13L129.67 111.51Q129.67 114.92 129.95 117.63Q130.22 120.34 130.5 121.82L130.5 121.82L130.77 123.29L129.95 123.29L83.39 79.04L83.49 115.47L83.49 115.47Q83.49 117.77 85.14 119.42Q86.8 121.08 89.1 121.08L89.1 121.08L90.85 121.08L90.85 122L62.97 122L62.97 121.08L64.72 121.08Q67.02 121.08 68.67 119.42Q70.33 117.77 70.33 115.47L70.33 115.47L70.33 67.72Q70.33 62.57 69.78 59.35L69.78 59.35L69.23 56.22" fill="#000"/>
+    </mask>
+    <rect x="0" y="-10" width="200" height="150" fill="url(#gold)" mask="url(#m2)"/>
+    <polyline points="12,50 100,-16 188,50" fill="none" stroke="url(#silver)" stroke-width="5" stroke-linejoin="miter"/>
+    <rect x="146" y="-12" width="13" height="30" fill="url(#silver)"/></g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F7E08A"/>
+    <stop offset=".38" stop-color="#D9AE45"/>
+    <stop offset=".62" stop-color="#A97C22"/>
+    <stop offset="1" stop-color="#E9C25E"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A97C22"/>
+    <stop offset=".5" stop-color="#F2D373"/>
+    <stop offset="1" stop-color="#A97C22"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".45" stop-color="#E4E6EA"/>
+    <stop offset=".55" stop-color="#A9AEB6"/>
+    <stop offset="1" stop-color="#F4F5F7"/>
+  </linearGradient></defs>
+<rect width="600" height="600" fill="#0B0B0C"/>
+<g transform="translate(37.50 132.00) scale(2.63)">
+    <path d="M30 0 H170 V68 C170 104 136 124 100 138 C64 124 30 104 30 68 Z" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M40 10 H160 V67 C160 98 131 115 100 127 C69 115 40 98 40 67 Z" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity=".8"/>
+    <polyline points="52,74 100,30 148,74" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linejoin="miter"/>
+    <path d="M92 54 h7 v7 h-7Z M101 54 h7 v7 h-7Z M92 63 h7 v7 h-7Z M101 63 h7 v7 h-7Z" fill="url(#gold)"/>
+    <path d="M86.62 89.4L87.02 89.4L107.22 108.64L107.22 92.84Q107.18 91.8 106.48 91.1Q105.78 90.4 104.74 90.4L104.74 90.4L103.98 90.4L103.98 90L116.1 90L116.1 90.4L115.38 90.4Q114.38 90.4 113.66 91.1Q112.94 91.8 112.9 92.84L112.9 92.84L112.9 113.44Q112.9 114.92 113.02 116.1Q113.14 117.28 113.26 117.92L113.26 117.92L113.38 118.56L113.02 118.56L92.78 99.32L92.82 115.16L92.82 115.16Q92.82 116.16 93.54 116.88Q94.26 117.6 95.26 117.6L95.26 117.6L96.02 117.6L96.02 118L83.9 118L83.9 117.6L84.66 117.6Q85.66 117.6 86.38 116.88Q87.1 116.16 87.1 115.16L87.1 115.16L87.1 94.4Q87.1 92.16 86.86 90.76L86.86 90.76L86.62 89.4" fill="url(#silver)"/>
+    <path d="M100 -12 l6 7 l-6 7 l-6 -7Z M76 -8 l4 5 l-4 5 l-4 -5Z M124 -8 l4 5 l-4 5 l-4 -5Z" fill="url(#gold)"/></g>
+</svg>

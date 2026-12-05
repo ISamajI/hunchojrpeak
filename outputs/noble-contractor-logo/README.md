@@ -22,3 +22,13 @@ All text is converted to outlines, so the SVGs print correctly without fonts ins
 ## Type
 - NOBLE: Cinzel Bold
 - CONTRACTOR LLC / services: Montserrat SemiBold / Medium, wide tracking
+
+## More options (`options/`)
+`options/logo-options-sheet.png` shows all six side by side. Each option has a stacked logo, a transparent version and a symbol-only icon (SVG and PNG).
+
+1. **Royal Roofline**: three roof peaks that form a crown (the main files above)
+2. **House Monogram**: gold house with the N cut through it, plus an outer roofline
+3. **Heritage Shield**: family-crest shield with the roof, window and N
+4. **Keystone Arch**: the keystone that holds an arch together, with the N inside
+5. **Layered Emblem**: three rooflines (roofing, siding, gutters) in a gold ring
+6. **Laurel House**: laurel wreath around a roof and the N
