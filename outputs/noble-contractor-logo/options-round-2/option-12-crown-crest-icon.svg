@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F7E08A"/>
+    <stop offset=".38" stop-color="#D9AE45"/>
+    <stop offset=".62" stop-color="#A97C22"/>
+    <stop offset="1" stop-color="#E9C25E"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A97C22"/>
+    <stop offset=".5" stop-color="#F2D373"/>
+    <stop offset="1" stop-color="#A97C22"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".45" stop-color="#E4E6EA"/>
+    <stop offset=".55" stop-color="#A9AEB6"/>
+    <stop offset="1" stop-color="#F4F5F7"/>
+  </linearGradient></defs>
+<rect width="600" height="600" fill="#0B0B0C"/>
+<defs>
+  <filter id="bevel" x="-15%" y="-15%" width="130%" height="140%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="3.2" specularConstant="0.85" specularExponent="18" lighting-color="#FFF6DA" result="s">
+      <feDistantLight azimuth="235" elevation="48"/>
+    </feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" result="lit"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="sh"/>
+    <feOffset in="sh" dx="0" dy="3" result="sho"/>
+    <feFlood flood-color="#000" flood-opacity=".75"/>
+    <feComposite in2="sho" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>
+  </filter>
+</defs><g transform="translate(85.71 154.29) scale(2.14)">
+    <g filter="url(#bevel)">
+      <path fill-rule="evenodd" fill="url(#gold)" d="M28 30 H172 V92 C172 128 140 150 100 164 C60 150 28 128 28 92 Z M40 42 V92 C40 120 66 138 100 151 C134 138 160 120 160 92 V42 Z"/>
+      <path d="M73.91 66.23L74.69 66.23L114.08 103.75L114.08 72.94Q114 70.91 112.64 69.55Q111.27 68.18 109.24 68.18L109.24 68.18L107.76 68.18L107.76 67.4L131.39 67.4L131.39 68.18L129.99 68.18Q128.04 68.18 126.64 69.55Q125.23 70.91 125.16 72.94L125.16 72.94L125.16 113.11Q125.16 115.99 125.39 118.3Q125.62 120.6 125.86 121.84L125.86 121.84L126.09 123.09L125.39 123.09L85.92 85.57L86 116.46L86 116.46Q86 118.41 87.4 119.82Q88.81 121.22 90.76 121.22L90.76 121.22L92.24 121.22L92.24 122L68.61 122L68.61 121.22L70.09 121.22Q72.04 121.22 73.44 119.82Q74.85 118.41 74.85 116.46L74.85 116.46L74.85 75.98Q74.85 71.61 74.38 68.88L74.38 68.88L73.91 66.23" fill="url(#silver)"/>
+      <path fill="url(#gold)" d="M36 24 L36 2 L62 16 L100 -22 L138 16 L164 2 L164 24 Z"/>
+      <path fill="#0B0B0C" d="M94 6 h5 v5 h-5Z M101 6 h5 v5 h-5Z M94 13 h5 v5 h-5Z M101 13 h5 v5 h-5Z"/>
+    </g></g>
+</svg>

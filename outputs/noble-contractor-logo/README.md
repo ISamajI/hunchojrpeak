@@ -32,3 +32,13 @@ All text is converted to outlines, so the SVGs print correctly without fonts ins
 4. **Keystone Arch**: the keystone that holds an arch together, with the N inside
 5. **Layered Emblem**: three rooflines (roofing, siding, gutters) in a gold ring
 6. **Laurel House**: laurel wreath around a roof and the N
+
+## Round 2 (`options-round-2/`)
+These are bolder, with a 3D metallic finish, and some use a heavy modern font. The sheet is `options-round-2/png/logo-options-round-2-sheet.png`.
+
+7. **Gable N**: a bold N that doubles as a house, under a heavy gold roof
+8. **Crossed Hammers**: a roof over two crossed hammers, like a builder's badge
+9. **Neighborhood Seal**: three homes in a gold ring
+10. **Framed Peak**: the roof breaks out of a square frame around the N
+11. **Siding N**: an N made of siding boards, under a gold roof
+12. **Crown Crest**: a shield with an N, topped by a roof-crown
