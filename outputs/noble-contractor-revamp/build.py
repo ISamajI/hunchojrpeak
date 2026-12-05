@@ -72,33 +72,27 @@ DEFS = f"""
 
   <!-- ============ THE MARK (redrawn: roof + chimney + window + open hex + serif N) -->
   <symbol id="mark" viewBox="0 0 200 200" overflow="visible">
-    <g fill="none" stroke="url(#gold)" stroke-linejoin="miter" stroke-miterlimit="12">
-      <path d="M144,59.4 V37 H156 V69.5" stroke-width="2.6"/>
-      <path d="M140.5,37 H159.5" stroke-width="2.6"/>
-      <path d="M6,100 L100,22 L194,100" stroke-width="5"/>
-      <path d="M25,100 L100,36 L175,100" stroke-width="1.3"/>
-      <rect x="92.5" y="55" width="15" height="15" stroke-width="1.8"/>
-      <path d="M100,55 V70 M92.5,62.5 H107.5" stroke-width="1.1"/>
-      <path d="M30,106 V150 L100,190.5 L170,150 V106" stroke-width="3.2"/>
-      <path d="M38.5,110 V145 L100,180.6 L161.5,145 V110" stroke-width="1.1"/>
+    <g fill="none" stroke="url(#gold)" stroke-linejoin="miter" stroke-miterlimit="20">
+      <path d="M146,50.6 V27 H157 V60.1" stroke-width="1.5"/>
+      <path d="M143.5,27 H159.5" stroke-width="1.5"/>
+      <path d="M6,91.5 L100,11 L194,91.5" stroke-width="3.4"/>
+      <path d="M34,68 V148 L100,188 L166,148 V68" stroke-width="3.4"/>
+      <path d="M42,74 L100,24 L158,74 V143.5 L100,178.6 L42,143.5 Z" stroke-width=".95"/>
     </g>
-    <path d="M100,193.5 L103.5,197 L100,200.5 L96.5,197 Z" fill="url(#gold)"/>
-    <text x="100" y="158" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="82"
+    <path d="M100,193 L104,197 L100,201 L96,197 Z" fill="url(#gold)"/>
+    <text x="100" y="150" text-anchor="middle" font-family="Cormorant" font-weight="600" font-size="96"
           fill="url(#gold)">N</text>
   </symbol>
   <symbol id="markFlat" viewBox="0 0 200 200" overflow="visible">
-    <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-miterlimit="12">
-      <path d="M144,59.4 V37 H156 V69.5" stroke-width="2.6"/>
-      <path d="M140.5,37 H159.5" stroke-width="2.6"/>
-      <path d="M6,100 L100,22 L194,100" stroke-width="5"/>
-      <path d="M25,100 L100,36 L175,100" stroke-width="1.3"/>
-      <rect x="92.5" y="55" width="15" height="15" stroke-width="1.8"/>
-      <path d="M100,55 V70 M92.5,62.5 H107.5" stroke-width="1.1"/>
-      <path d="M30,106 V150 L100,190.5 L170,150 V106" stroke-width="3.2"/>
-      <path d="M38.5,110 V145 L100,180.6 L161.5,145 V110" stroke-width="1.1"/>
+    <g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-miterlimit="20">
+      <path d="M146,50.6 V27 H157 V60.1" stroke-width="1.5"/>
+      <path d="M143.5,27 H159.5" stroke-width="1.5"/>
+      <path d="M6,91.5 L100,11 L194,91.5" stroke-width="3.4"/>
+      <path d="M34,68 V148 L100,188 L166,148 V68" stroke-width="3.4"/>
+      <path d="M42,74 L100,24 L158,74 V143.5 L100,178.6 L42,143.5 Z" stroke-width=".95"/>
     </g>
-    <path d="M100,193.5 L103.5,197 L100,200.5 L96.5,197 Z" fill="currentColor"/>
-    <text x="100" y="158" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="82"
+    <path d="M100,193 L104,197 L100,201 L96,197 Z" fill="currentColor"/>
+    <text x="100" y="150" text-anchor="middle" font-family="Cormorant" font-weight="600" font-size="96"
           fill="currentColor">N</text>
   </symbol>
 
@@ -132,15 +126,13 @@ DEFS = f"""
 
   <!-- ============ LOCKUPS (local coords, centred on x=0) -->
   <g id="lk-core">
-    <use href="#mark" x="-92" y="-10" width="184" height="184"/>
-    <text y="270" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="94"
-          textLength="436" lengthAdjust="spacing" fill="url(#silver)">NOBLE</text>
-    <g fill="{GOLD}" stroke="{GOLD}" stroke-width="1.1">
-      <line x1="-238" y1="303" x2="-170" y2="303"/><line x1="170" y1="303" x2="238" y2="303"/>
-      <path d="M-244,303 L-240,299 L-236,303 L-240,307 Z M244,303 L240,299 L236,303 L240,307 Z" stroke="none"/>
-    </g>
-    <text y="310" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="19"
-          textLength="316" lengthAdjust="spacing" fill="url(#gold)">CONTRACTOR LLC</text>
+    <use href="#mark" x="-92" y="-14" width="184" height="184"/>
+    <text y="272" text-anchor="middle" font-family="Cormorant" font-weight="600" font-size="118"
+          textLength="460" lengthAdjust="spacing" fill="url(#silver)">NOBLE</text>
+    <g stroke="{GOLD}" stroke-width=".9"><line x1="-236" y1="303" x2="-178" y2="303"/><line x1="178" y1="303" x2="236" y2="303"/></g>
+    <path d="M-242,303 L-239,300 L-236,303 L-239,306 Z M242,303 L239,300 L236,303 L239,306 Z" fill="{GOLD}"/>
+    <text y="309" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="16.5"
+          textLength="318" lengthAdjust="spacing" fill="url(#gold)">CONTRACTOR LLC</text>
   </g>
   <g id="lk-svc">
     <text y="352" text-anchor="middle" font-family="Montserrat" font-weight="400" font-size="13.5"
@@ -150,15 +142,15 @@ DEFS = f"""
     <line x1="-120" y1="382" x2="-12" y2="382" stroke="{GOLD}" stroke-width=".9" opacity=".8"/>
     <line x1="12" y1="382" x2="120" y2="382" stroke="{GOLD}" stroke-width=".9" opacity=".8"/>
     <path d="M0,378 L4,382 L0,386 L-4,382 Z" fill="{GOLD}"/>
-    <text y="416" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="17"
-          textLength="452" lengthAdjust="spacing" fill="#F0F0F2">Built on Integrity. Backed by Quality.</text>
+    <text y="416" text-anchor="middle" font-family="Cormorant" font-style="italic" font-weight="500" font-size="25"
+          letter-spacing="1.2" fill="#F0F0F2">Built on Integrity. Backed by Quality.</text>
   </g>
   <g id="lockup"><use href="#lk-core"/><use href="#lk-svc"/></g>
   <g id="lockupTag"><use href="#lk-core"/><use href="#lk-svc"/><use href="#lk-tag"/></g>
   <g id="lockupH">
     <use href="#mark" x="0" y="0" width="164" height="164"/>
     <line x1="186" y1="18" x2="186" y2="160" stroke="{GOLD}" stroke-width=".9" opacity=".6"/>
-    <text x="210" y="96" font-family="Cinzel" font-weight="600" font-size="80" textLength="350"
+    <text x="208" y="98" font-family="Cormorant" font-weight="600" font-size="100" textLength="352"
           lengthAdjust="spacing" fill="url(#silver)">NOBLE</text>
     <text x="212" y="132" font-family="Montserrat" font-weight="500" font-size="17" textLength="346"
           lengthAdjust="spacing" fill="url(#gold)">CONTRACTOR LLC</text>
@@ -384,7 +376,7 @@ def ls_front():
     <g transform="translate(97 150)"><use href="#mark" x="-17" y="-17" width="34" height="34"/></g>
     <g transform="translate(93 186) rotate(96)">
       <line x1="0" y1="-5" x2="24" y2="-5" stroke="{GOLD}" stroke-width="1.6"/>
-      <text x="34" y="0" font-family="Montserrat" font-weight="700" font-size="14.5" textLength="282" lengthAdjust="spacing" fill="url(#gold)">NOBLE CONTRACTOR LLC</text>
+      <text x="34" y="0" font-family="Cormorant" font-weight="600" font-size="19" textLength="282" lengthAdjust="spacing" fill="url(#gold)">NOBLE CONTRACTOR LLC</text>
       <line x1="326" y1="-5" x2="350" y2="-5" stroke="{GOLD}" stroke-width="1.6"/>
     </g>
   </svg>"""
@@ -407,12 +399,12 @@ def ls_back():
     <path d="M224,52 Q300,28 376,52 L374,70 Q300,48 226,70 Z" fill="#151517" stroke="#262629"/>
     <g transform="translate(300 96) scale(.5)"><use href="#lockup"/></g>
     <use href="#house" x="138" y="300" width="324" height="162"/>
-    <text x="300" y="492" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="11.5" textLength="300" lengthAdjust="spacing" fill="#F2F2F3">BUILT ON INTEGRITY. BACKED BY QUALITY.</text>
+    <text x="300" y="492" text-anchor="middle" font-family="Cormorant" font-style="italic" font-weight="500" font-size="19" letter-spacing=".6" fill="#F2F2F3">Built on Integrity. Backed by Quality.</text>
     <line x1="170" y1="508" x2="430" y2="508" stroke="{GOLD}" stroke-width="1.2"/>
     {''.join(row)}
     <!-- sleeve wordmark continues on back -->
     <g transform="translate(546 186) rotate(84)">
-      <text x="0" y="0" font-family="Montserrat" font-weight="700" font-size="13" textLength="250" lengthAdjust="spacing" fill="url(#gold)" opacity=".95">NOBLE CONTRACTOR LLC</text>
+      <text x="0" y="0" font-family="Cormorant" font-weight="600" font-size="17" textLength="250" lengthAdjust="spacing" fill="url(#gold)" opacity=".95">NOBLE CONTRACTOR LLC</text>
     </g>
   </svg>"""
 
@@ -479,13 +471,13 @@ SLEEVE_WORD = f"""<svg viewBox="0 0 400 300"><rect width="400" height="300" fill
   <rect x="18" y="104" width="364" height="92" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="4 4"/>
   <use href="#mark" x="30" y="122" width="54" height="54"/>
   <line x1="94" y1="145" x2="112" y2="145" stroke="{GOLD}" stroke-width="1.6"/>
-  <text x="120" y="155" font-family="Montserrat" font-weight="700" font-size="17" textLength="216" lengthAdjust="spacing" fill="url(#gold)">NOBLE CONTRACTOR LLC</text>
+  <text x="120" y="155" font-family="Cormorant" font-weight="600" font-size="17" textLength="216" lengthAdjust="spacing" fill="url(#gold)">NOBLE CONTRACTOR LLC</text>
   <line x1="344" y1="145" x2="364" y2="145" stroke="{GOLD}" stroke-width="1.6"/>
   <text x="200" y="258" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="9" letter-spacing="2.4" fill="#8d8d93">PRINT FILE — RUNS DOWN THE SLEEVE · 1.5 × 13 in</text></svg>"""
 LS_BACKPRINT = """<svg viewBox="130 80 340 520"><rect x="100" y="60" width="400" height="560" fill="url(#vignette)"/>
   <g transform="translate(300 96) scale(.5)"><use href="#lockup"/></g>
   <use href="#house" x="138" y="300" width="324" height="162"/>
-  <text x="300" y="492" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="11.5" textLength="300" lengthAdjust="spacing" fill="#F2F2F3">BUILT ON INTEGRITY. BACKED BY QUALITY.</text>
+  <text x="300" y="492" text-anchor="middle" font-family="Cormorant" font-style="italic" font-weight="500" font-size="19" letter-spacing=".6" fill="#F2F2F3">Built on Integrity. Backed by Quality.</text>
   <line x1="170" y1="508" x2="430" y2="508" stroke="{GOLD}" stroke-width="1.2"/>
 </svg>"""
 
@@ -498,7 +490,7 @@ def banner():
         chip_svg.append(f"""<g transform="translate({x} 448)">
           <path d="M0,-30 L26,-15 V15 L0,30 L-26,15 V-15 Z" fill="{INK}" stroke="url(#gold)" stroke-width="2"/>
           <use href="#{ic}" x="-14" y="-14" width="28" height="28" color="{GOLD}"/>
-          <text x="40" y="7" font-family="Montserrat" font-weight="700" font-size="19" letter-spacing="2.6" fill="#F1F1F2">{lb}</text></g>""")
+          <text x="40" y="7" font-family="Montserrat" font-weight="600" font-size="18" letter-spacing="3.4" fill="#F1F1F2">{lb}</text></g>""")
     return f"""
 <svg viewBox="0 0 1800 600" class="print">
   <rect width="1800" height="600" fill="url(#vignette)"/>
@@ -514,13 +506,13 @@ def banner():
   <!-- phone bar -->
   <rect x="0" y="516" width="1800" height="84" fill="url(#goldBar)"/>
   <rect x="0" y="512" width="1800" height="3" fill="{INK}" opacity=".6"/>
-  <g fill="{INK}" font-family="Montserrat" font-weight="800">
+  <g fill="{INK}" font-family="Montserrat" font-weight="700">
     <text x="60" y="570" font-size="25" textLength="1010" lengthAdjust="spacing">FREE ESTIMATES   •   FULLY INSURED   •   RESIDENTIAL &amp; COMMERCIAL</text>
   </g>
   <rect x="1160" y="516" width="640" height="84" fill="{INK}"/>
   <path d="M1160,516 L1132,558 L1160,600 Z" fill="{INK}"/>
   <use href="#ic-phone" x="1186" y="536" width="44" height="44" color="{GOLD}"/>
-  <text x="1246" y="576" font-family="Cinzel" font-weight="700" font-size="46" textLength="356" lengthAdjust="spacing" fill="url(#gold)">{PHONE}</text>
+  <text x="1246" y="576" font-family="Cormorant" font-weight="700" font-size="58" textLength="356" lengthAdjust="spacing" fill="url(#gold)">{PHONE}</text>
   <text x="1618" y="552" font-family="Montserrat" font-weight="600" font-size="12" letter-spacing="2" fill="#ECECEE">FREE ESTIMATE</text>
   <text x="1618" y="574" font-family="Montserrat" font-weight="500" font-size="12" letter-spacing=".6" fill="{GOLD}">noblecontractorllc.com</text>
 </svg>"""
@@ -546,20 +538,20 @@ def card_back():
         r.append(f"""<g transform="translate(70 {y})">
           <circle r="21" fill="none" stroke="url(#gold)" stroke-width="2"/>
           <use href="#{ic}" x="-12" y="-12" width="24" height="24" color="{GOLD}"/>
-          <text x="40" y="{fs*0.36:.0f}" font-family="Montserrat" font-weight="{700 if i==0 else 500}" font-size="{fs}" fill="#F1F1F2" letter-spacing="{1 if i==0 else .2}">{txt}</text></g>""")
+          <text x="40" y="{fs*0.36:.0f}" font-family="Montserrat" font-weight="{600 if i==0 else 400}" font-size="{fs}" fill="#F1F1F2" letter-spacing="{1 if i==0 else .2}">{txt}</text></g>""")
     vals = [("ic-shield", "QUALITY", "WORKMANSHIP"), ("ic-tag", "HONEST", "PRICING"), ("ic-clock", "RELIABLE", "SERVICE"), ("ic-home", "BUILT TO", "LAST")]
     v = []
     for i, (ic, a, b) in enumerate(vals):
         x = 44 + i * 248
         v.append(f"""<g transform="translate({x} 520)"><use href="#{ic}" x="0" y="-22" width="44" height="44" color="{INK}"/>
-          <text x="56" y="-4" font-family="Montserrat" font-weight="800" font-size="16" letter-spacing="1.6" fill="{INK}">{a}</text>
-          <text x="56" y="17" font-family="Montserrat" font-weight="800" font-size="16" letter-spacing="1.6" fill="{INK}">{b}</text></g>""")
+          <text x="56" y="-4" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="2.2" fill="{INK}">{a}</text>
+          <text x="56" y="17" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="2.2" fill="{INK}">{b}</text></g>""")
         if i < 3:
             v.append(f'<line x1="{x+228}" y1="496" x2="{x+228}" y2="544" stroke="{INK}" stroke-width="1.4" opacity=".5"/>')
     return f"""
 <svg viewBox="0 0 1050 600" class="print card">
   <rect width="1050" height="600" fill="url(#vignette)"/>
-  <text x="50" y="104" font-family="Cinzel" font-weight="700" font-size="44" letter-spacing="2.5" fill="url(#gold)">ABRAHAM FERNANDEZ</text>
+  <text x="50" y="104" font-family="Cormorant" font-weight="600" font-size="54" letter-spacing="4" fill="url(#gold)">ABRAHAM FERNANDEZ</text>
   <text x="52" y="142" font-family="Montserrat" font-weight="600" font-size="18" letter-spacing="5.2" fill="#E6E6E8">OWNER  /  OPERATOR</text>
   <line x1="52" y1="168" x2="572" y2="168" stroke="{GOLD}" stroke-width="1.6"/>
   {''.join(r)}
@@ -568,7 +560,7 @@ def card_back():
   <g transform="translate(870 210)" text-anchor="middle">
     <use href="#ic-pin" x="-20" y="-40" width="40" height="40" color="{GOLD}"/>
     <text y="26" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="5" fill="{GOLD}">PROUDLY SERVING</text>
-    <text y="92" font-family="Cinzel" font-weight="700" font-size="40" letter-spacing="1" fill="url(#silver)">NJ <tspan fill="{GOLD}">·</tspan> PA <tspan fill="{GOLD}">·</tspan> DE <tspan fill="{GOLD}">·</tspan> NY</text>
+    <text y="92" font-family="Cormorant" font-weight="600" font-size="42" letter-spacing="1" fill="url(#silver)">NJ <tspan fill="{GOLD}">·</tspan> PA <tspan fill="{GOLD}">·</tspan> DE <tspan fill="{GOLD}">·</tspan> NY</text>
     <text y="136" font-family="Montserrat" font-weight="500" font-size="13" letter-spacing="2.4" fill="#CFCFD3">FREE ESTIMATES • INSURED</text>
   </g>
   <rect x="0" y="470" width="1050" height="130" fill="url(#goldBar)"/>
@@ -605,7 +597,7 @@ LOGO_BOARD = f"""
     {swatch("Silver", "#E6E8EB", "Wordmark", "linear-gradient(180deg,#fff,#E6E8EB 46%,#A9ADB3 58%,#F5F6F8)")}
   </div>
   <div class="cell type">
-    <div><span class="t1">NOBLE</span><span class="tm">Cinzel SemiBold — wordmark, tagline, names</span></div>
+    <div><span class="t1">NOBLE</span><span class="tm">Cormorant Garamond SemiBold + Italic — wordmark, monogram, tagline</span></div>
     <div><span class="t2">CONTRACTOR LLC</span><span class="tm">Montserrat Regular / Medium — everything else</span></div>
     <div class="icons">
       {''.join(f'<span><svg viewBox="0 0 48 48"><use href="#{i}" width="48" height="48" color="{GOLD}"/></svg>{l}</span>' for i,l in [("ic-roof","Roofing"),("ic-siding","Siding"),("ic-gutter","Gutters"),("ic-interior","Interior"),("ic-shield","Quality"),("ic-tag","Pricing"),("ic-clock","Reliable"),("ic-home","Built to last")])}
@@ -614,16 +606,18 @@ LOGO_BOARD = f"""
 </div>"""
 
 CSS = """
-@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant.woff2) format('woff2');font-weight:300 700}
+@font-face{font-family:Cormorant;font-style:italic;src:url(fonts/cormorant-italic.woff2) format('woff2');font-weight:500}
 @font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format('woff2');font-weight:100 900}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums}
+text{font-variant-numeric:lining-nums}
 body{background:#050506;color:#e9e9ec;font-family:Montserrat,system-ui,sans-serif;padding:40px 0 80px}
 .board{width:1600px;margin:0 auto 48px;padding:56px 64px 60px;position:relative;
   background:radial-gradient(120% 90% at 50% 30%,#1a1a1d 0%,#0b0b0c 55%,#060607 100%);
   border:1px solid #2a2418;box-shadow:0 0 0 1px #000, 0 30px 80px rgba(0,0,0,.6)}
 .board::after{content:"";position:absolute;inset:14px;border:1px solid rgba(212,175,90,.22);pointer-events:none}
 .hd{display:flex;align-items:baseline;gap:22px;margin-bottom:36px}
-.hd .n{font-family:Cinzel;font-weight:700;font-size:44px;background:linear-gradient(180deg,#FBE7A6,#D9B25A 40%,#9C7428 60%,#EBCB76);-webkit-background-clip:text;color:transparent}
+.hd .n{font-family:Cormorant;font-weight:600;font-size:52px;background:linear-gradient(180deg,#FBE7A6,#D9B25A 40%,#9C7428 60%,#EBCB76);-webkit-background-clip:text;color:transparent}
 .hd h2{font-weight:700;font-size:20px;letter-spacing:.42em;color:#f1f1f2}
 .hd .rule{flex:1;height:1px;background:linear-gradient(90deg,#D4AF5A,transparent)}
 .hd .meta{font-size:12px;letter-spacing:.28em;color:#D4AF5A;font-weight:600}
@@ -656,7 +650,7 @@ body{background:#050506;color:#e9e9ec;font-family:Montserrat,system-ui,sans-seri
 .sw b{display:block;font-size:13px;letter-spacing:.12em}
 .sw span{display:block;font-size:11px;color:#a9a9ae;letter-spacing:.06em;margin-top:3px}
 .type{display:flex;flex-direction:column;gap:16px}
-.type .t1{font-family:Cinzel;font-weight:600;font-size:56px;letter-spacing:.06em;background:linear-gradient(180deg,#fff,#E6E8EB 46%,#A9ADB3 58%,#F5F6F8);-webkit-background-clip:text;color:transparent;display:block;line-height:1}
+.type .t1{font-family:Cormorant;font-weight:600;font-size:66px;letter-spacing:.22em;background:linear-gradient(180deg,#fff,#E6E8EB 46%,#A9ADB3 58%,#F5F6F8);-webkit-background-clip:text;color:transparent;display:block;line-height:1}
 .type .t2{font-weight:500;font-size:22px;letter-spacing:.42em;color:#D4AF5A;display:block}
 .type .tm{display:block;font-size:11px;letter-spacing:.2em;color:#a9a9ae;margin-top:6px;text-transform:uppercase}
 .icons{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:6px}
