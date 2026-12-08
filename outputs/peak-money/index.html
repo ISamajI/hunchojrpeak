@@ -338,6 +338,43 @@ function paycheckPlan(){
   const short=rows.filter(r=>r.want!=null&&r.amount<r.want).reduce((t,r)=>t+(r.want-r.amount),0);
   return{pay,nextPay,rows,short:r2(short)};
 }
+function payoffPlan(){
+  const inc=state.income; if(!(inc.amount>0)||!isDate(inc.next))return null;
+  const pds=paydays(today(),addDays(today(),800)); if(pds.length<2)return null;
+  const live=+state.allowance||0,spare=r2(inc.amount-live); if(spare<=0)return{none:true,live};
+  const ds=payOrder().map(d=>({id:d.id,name:d.name,bal:+d.balance,apr:aprOf(d)}));
+  const p=primary(); let chk=p?+p.balance:0,done=null,interest=0; const weeks=[];
+  const owed=()=>r2(ds.reduce((t,d)=>t+Math.max(0,d.bal),0));
+  const start=r2(owed()+Math.max(0,-chk)); if(start<=0.005)return{clear:true};
+  const sched=(from,to,first)=>{const o=[];if(to<from)return o;for(const s of state.scheduled)for(const x of occurrences(s,from,to))if(!x.overdue||first)o.push({s,date:x.date});return o.sort((a,b)=>a.date<b.date?-1:1)};
+  for(const o of sched(today(),addDays(pds[0],-1),true)){const d=ds.find(x=>x.id===o.s.debtId);if(d&&d.bal<=0.005)continue;const amt=r2(d?Math.min(o.s.amount,d.bal):o.s.amount);chk=r2(chk-amt);if(d)d.bal=r2(d.bal-amt)}
+  for(let i=0;i<pds.length-1&&i<156;i++){
+    const pay=pds[i],next=pds[i+1],days=daysBetween(pay,next);let avail=spare;const lines=[];
+    for(const d of ds)if(d.bal>0.005&&d.apr>0){const it=d.bal*d.apr/36500*days;d.bal+=it;interest+=it}
+    if(chk<0){const a=r2(Math.min(avail,-chk));chk=r2(chk+a);avail=r2(avail-a);lines.push({label:'Bring checking back to $0',amount:a})}
+    for(const o of sched(pay,addDays(next,-1),false)){const d=ds.find(x=>x.id===o.s.debtId);if(d&&d.bal<=0.005)continue;
+      const amt=r2(d?Math.min(o.s.amount,d.bal):o.s.amount),a=Math.min(avail,amt);avail=r2(avail-a);if(a<amt)chk=r2(chk-(amt-a));if(d)d.bal=r2(d.bal-amt);
+      lines.push({label:o.s.label+' on '+nice(o.date),amount:amt,auto:true})}
+    for(const d of ds){if(avail<=0.005)break;if(d.bal<=0.005)continue;const a=r2(Math.min(avail,d.bal));d.bal=r2(d.bal-a);avail=r2(avail-a);const gone=d.bal<=0.005;lines.push({label:(gone?'Pay off ':'Pay toward ')+d.name,amount:a,gone})}
+    if(avail>0.005)lines.push({label:'Move to savings',amount:avail,save:true});
+    weeks.push({pay,lines,owed:r2(owed()+Math.max(0,-chk))});
+    if(owed()<=0.005&&chk>=0){done=pay;break}
+  }
+  return{weeks,done,spare,live,start,interest:r2(interest)};
+}
+function planHtml(){
+  const pl=payoffPlan();
+  if(!pl)return `<section class="card"><h2>Week-by-week payoff plan</h2><div class="empty">Add your pay to get a dated plan.</div><div><button data-act="edit-pay">Set up pay</button></div></section>`;
+  if(pl.clear)return '';
+  if(pl.none)return `<section class="card"><h2>Week-by-week payoff plan</h2><div class="empty">Your spending money (${esc(money(pl.live))}) uses the whole paycheck, so nothing is left for debt. Lower it in settings.</div><div><button data-act="edit-pay">Pay &amp; plan settings</button></div></section>`;
+  const long=d=>pd(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  return `<section class="card"><div class="head"><h2>Week-by-week payoff plan</h2><button class="mini" data-act="edit-pay">Change amounts</button></div>
+    <div><p class="small muted">${pl.done?'Everything paid off by':'Not paid off within three years'}</p>${pl.done?`<h3 style="font-size:1.9rem;color:var(--good)">${esc(pd(pl.done).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}))}</h3>`:''}
+    <p class="small muted">${esc(pl.weeks.length+' paycheck'+(pl.weeks.length===1?'':'s')+'. Each one: '+money(state.income.amount)+' in, '+money(pl.live)+' for you to live on, '+money(pl.spare)+' to the plan.'+(pl.interest>0?' About '+money(pl.interest)+' of interest along the way.':''))}${state.allowance>0?'':' <span class="chip warn">Set your spending money</span>'}</p></div>
+    ${pl.weeks.map((w,i)=>`<div class="stack" style="gap:2px;border-top:2px solid var(--ink);padding-top:10px"><div class="head" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${esc('Paycheck '+(i+1)+' · '+long(w.pay))}</h3><span class="small muted num">${esc(w.owed>0?money(w.owed)+' left':'$0 left')}</span></div>
+      <div class="rows">${w.lines.map(l=>`<div class="row"><div class="main"><b>${esc(l.label)}</b>${l.auto?'<span>Autopay, already scheduled</span>':l.gone?'<span><span class="chip" style="color:var(--good);border-color:var(--good)">Paid off</span></span>':''}</div><span class="amt ${l.save?'pos':''}">${esc(money(l.amount))}</span></div>`).join('')}</div></div>`).join('')}
+    <p class="small muted">Follows your payoff order, assumes no new charges and that every paycheck arrives as entered. It updates whenever a balance or your pay changes.</p></section>`;
+}
 function advice(){
   const out=[],p=primary(),f=forecast(30),inc=state.income,hasPay=inc.amount>0&&isDate(inc.next);
   if(!state.accounts.length&&!state.debts.length){out.push({level:'info',tag:'Start here',title:'Add your accounts and what you owe',body:'Enter each balance once. After that, log or import what comes in and goes out and the plan updates itself.',act:['add-account','Add an account']});return out}
@@ -409,6 +446,7 @@ function viewOverview(){
   <section class="hero"><span class="label">${esc(label)}</span><div class="big ${cls}">${esc(big)}</div><p class="muted">${esc(sub)}</p></section>
   <div class="trio"><div><b>${esc(money(cashTotal()))}</b><span>Cash in accounts</span></div><div><b>${esc(money(owedTotal()))}</b><span>Owed</span></div><div><b>${esc(money(net))}</b><span>Net position</span></div></div>
   <div class="stack"><button class="primary" data-act="import-img" ${sampleFn?'':'disabled'} style="min-height:52px;font-size:1.05rem">Update from a screenshot</button><p class="small muted">Screenshot your bank, card or pay-later app and pick it here. Balances and new transactions fill in on their own${sampleFn?'':' (not available in this view; send the screenshot to Claude in chat instead)'}.</p></div>
+  ${(()=>{const pl=payoffPlan();return pl&&pl.done?alertHtml({level:'good',tag:'Your plan',title:'Everything paid off by '+pd(pl.done).toLocaleDateString('en-US',{month:'long',day:'numeric'}),body:pl.weeks.length+' paychecks, putting '+money(pl.spare)+' from each toward what you owe.',act:['go:debts','See the week-by-week plan']}):''})()}
   ${alerts.length?`<div class="stack">${alerts.map(alertHtml).join('')}</div>`:''}
   ${p?`<section class="card"><div class="head"><h2>${esc(p.name)}, next 45 days</h2><span class="small muted">${hasPay?'with paychecks':'payments only'}</span></div>${chartSvg(f)}
     <p class="small muted">Red dots are payments leaving, green dots are paychecks. ${hasPay?'':'Add your pay to see the full picture.'}</p>${hasPay?'':'<div><button data-act="edit-pay">Set up pay</button></div>'}</section>`:''}
@@ -456,11 +494,12 @@ function viewDebts(){
   return `
   <section class="hero"><span class="label">Total owed</span><div class="big">${esc(money(owedTotal()))}</div>
     <p class="muted">${order.length?esc(order.length+' balance'+(order.length>1?'s':'')+', listed in the order to pay them off.'):'Nothing owed. Add a debt if that is not right.'}</p></section>
+  ${order.length||(primary()&&primary().balance<0)?planHtml():''}
   <section class="card"><div class="head"><h2>Payoff order</h2><button class="mini" data-act="add-debt">Add debt</button></div>
     ${order.length?`<div class="rows">${order.map(row).join('')}</div>`:'<div class="empty">No debts with a balance.</div>'}
     ${paidOff.length?`<p class="small muted">Paid off</p><div class="rows">${paidOff.map(d=>row(d,null)).join('')}</div>`:''}
   </section>
-  ${order.length?`<section class="card"><h2>What extra money does</h2>
+  ${order.length&&!((payoffPlan()||{}).done)?`<section class="card"><h2>What extra money does</h2>
     <div class="field"><label for="extra">Extra toward debt each month: <span class="num" id="extraOut">${esc(money(extraPerMonth))}</span></label><input type="range" id="extra" min="0" max="500" step="10" value="${extraPerMonth}"></div>
     <div id="simOut">${simHtml(withExtra,minsOnly,when)}</div>
     <p class="small muted">Assumes no new charges${state.debts.some(d=>d.kind==='card'&&(d.apr==null||d.apr===''))?', '+ASSUMED_APR+'% APR on cards until you enter the real rates':''}, and that each finished payment rolls onto the next debt.</p>
