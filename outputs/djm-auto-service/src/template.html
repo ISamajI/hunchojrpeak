@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DJM Auto Service</title>
+<meta name="claude:search" content="Demo website and sales pitch for an independent auto repair shop. A cinematic slide deck explains the proposal, the value and the one-time and monthly price, then a push-to-start ignition and a rolling garage door open the site. Visitors drag an x-ray scanner over a red sedan to see parts and prices, decode dashboard warning lights, and book a visit while a paper repair order fills in and gets stamped. Charcoal, signal red and blueprint cyan garage style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: proud neighbourhood garage at night; plain-spoken; the pitch talks straight to Denton.
+IDEA: the shop's own tools: push-to-start ignition, roll-up bay door, a diagnostic x-ray scanner, the paper repair order.
+PICTURE: a glossy red sedan under a shop spotlight, an x-ray lens that reveals engine, brakes and exhaust.
+COLOUR and TYPE: charcoal ground, signal red fields, warm shop white, blueprint cyan only for the scanner. Archivo expanded; mono only on the repair order.
+LAYOUT: deck overlay, ignition, garage door, then site: header, x-ray hero, ticker, decoder, services, repair-order booking, steps, reviews, visit, footer, bottom bar.
+*/
+:root{color-scheme:dark;--red:#d42a1f;--red2:#9e1a12;--char:#121418;--char2:#1a1d22;--char3:#262a31;--bg:#f5f2ec;--ink:#141519;--mute:#5c5f67;--line:#e2dcd2;--cyan:#3cc8f0;--amber:#ffb020;--green:#2fbf71;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--char);color:#fff;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3{font-stretch:125%;line-height:1.04;margin:0 0 .4em;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,68px)}h2{font-size:clamp(30px,4vw,52px)}h3{font-size:20px;font-stretch:112%}
+p{margin:0 0 1em}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.light{background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid currentColor;background:none;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 30px rgba(212,42,31,.35)}
+.btn.red:hover{box-shadow:0 16px 40px rgba(212,42,31,.5)}
+.btn.white{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff1bf;color:#5e4300;vertical-align:middle}
+.lede{font-size:18px;max-width:58ch;opacity:.82}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-stretch:125%;text-decoration:none;white-space:nowrap}
+.logo i{display:grid;place-items:center;height:40px;padding:0 10px;border-radius:11px;background:var(--red);color:#fff;font-style:normal;font-size:15px;font-stretch:100%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+
+/* ================= DECK ================= */
+#deck{position:fixed;inset:0;z-index:80;background:var(--char);display:flex;flex-direction:column}
+#deck.hide{display:none}
+.dtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:14px;padding:14px max(4vw,16px) 0}
+.dprog{mix-blend-mode:difference;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.dprog i{display:block;height:100%;background:#fff;width:0;transition:width .5s var(--ease)}
+.dcount{mix-blend-mode:difference;font:700 13px "JetBrains Mono",monospace;opacity:.8;white-space:nowrap}
+.skip{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-weight:700;backdrop-filter:blur(8px);white-space:nowrap}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:76px max(6vw,20px) 120px;display:flex;flex-direction:column;position:relative}
+.slide>.in{max-width:1140px;margin:auto;width:100%}
+.s-red{background:radial-gradient(120% 90% at 80% 10%,#e8432f,var(--red) 45%,#8c150e)}
+.s-lt{background:var(--bg);color:var(--ink)}
+.s-dk{background:radial-gradient(90% 70% at 50% 110%,rgba(212,42,31,.35),transparent 60%),var(--char)}
+.kick{font-weight:800;font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:3px;border-radius:2px;background:currentColor}
+.s-lt .kick{color:var(--red)}.s-dk .kick{color:var(--cyan)}
+.slide h2{font-size:clamp(34px,5.4vw,72px)}
+.a{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*90ms + 120ms)}
+.slide.act .a{opacity:1;transform:none}
+.giant{font-size:clamp(64px,min(11vw,14vh),170px);font-weight:900;font-stretch:125%;line-height:.86;letter-spacing:-.03em;margin:0}
+.cov{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.cov-car{width:100%;max-width:980px;max-height:30vh;margin:0 auto;display:block;overflow:visible}
+.slide.act .cov-car .drive{animation:drive 1.6s var(--ease) both .3s}
+@keyframes drive{from{transform:translateX(-110%)}to{transform:none}}
+.cov-meta{display:flex;flex-wrap:wrap;gap:10px 26px;opacity:.75;font-weight:600}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{border-radius:22px;padding:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.s-lt .tile{background:#fff;border-color:var(--line)}
+.tile b{display:block;font-size:19px;font-stretch:112%;margin:10px 0 6px}
+.tile p{margin:0;opacity:.8;font-size:15.5px}
+.tile svg.ic{width:40px;height:40px;color:var(--cyan)}
+.s-red .tile svg.ic{color:#fff}
+.num{font-size:clamp(46px,7vw,92px);font-weight:900;font-stretch:125%;line-height:.95}
+.big-line{font-size:clamp(22px,2.6vw,32px);font-weight:700;font-stretch:110%;max-width:30ch;line-height:1.2}
+/* compare */
+.cmp{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;max-height:56vh;width:100%;background:#ddd;box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.cmp>div{position:absolute;inset:0}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;pointer-events:none;box-shadow:0 0 20px rgba(0,0,0,.3)}
+.cmp .knob::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.lbl-b,.lbl-a{position:absolute;top:14px;z-index:2;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;pointer-events:none}
+.lbl-b{left:14px;background:#fff;color:#555}.lbl-a{right:14px;background:var(--red);color:#fff}
+.before{background:#eceef1;color:#333;padding:7% 8%;font-family:Arial,sans-serif}
+.before .row{background:#fff;border:1px solid #d7dbe0;border-radius:8px;padding:12px 14px;margin-bottom:10px;font-size:clamp(10px,1.2vw,14px)}
+.before .ad{background:#fff8e1;border-color:#f0dc9a}
+.before .gr{color:#999;font-size:.85em}
+.after{background:radial-gradient(70% 70% at 70% 80%,rgba(212,42,31,.5),transparent 60%),#121418;color:#fff;padding:5% 6%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:4%}
+.after .mh{font-weight:900;font-stretch:125%;font-size:clamp(14px,2.4vw,30px);line-height:1.05}
+.after .mb{display:inline-block;margin-top:10px;background:var(--red);border-radius:99px;padding:.5em 1.1em;font-weight:800;font-size:clamp(9px,1.1vw,13px)}
+/* phone mock */
+.phone{width:min(300px,78vw);aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;background:linear-gradient(160deg,#2b3038,#0f1114);padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.4),inset 0 0 0 2px #3a4049}
+.screen{height:100%;border-radius:34px;background:radial-gradient(120% 70% at 50% 0%,#4a1a16,#121418 60%);padding:46px 12px 12px;position:relative;overflow:hidden}
+.screen .clock{text-align:center;font-size:54px;font-weight:300;line-height:1}
+.screen .date{text-align:center;opacity:.7;margin-bottom:22px;font-size:14px}
+.ntf{background:rgba(255,255,255,.16);backdrop-filter:blur(12px);border-radius:18px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.35;opacity:0;transform:translateY(-14px) scale(.96);transition:.6s var(--ease)}
+.slide.act .ntf{opacity:1;transform:none}
+.ntf b{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-bottom:2px}
+.ntf b span{font-weight:500;opacity:.7}
+/* roi */
+.roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:10px}
+.rng{display:grid;gap:8px;margin-bottom:22px}
+.rng label{display:flex;justify-content:space-between;font-weight:700}
+.rng output{font:700 18px "JetBrains Mono",monospace;color:var(--red)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p,50%),#ddd5c8 var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#ddd5c8}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--red);margin-top:-10px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+.roi-out{background:var(--char);color:#fff;border-radius:28px;padding:clamp(24px,3vw,38px)}
+.roi-out .num{color:#fff}
+.vs{display:flex;align-items:end;gap:14px;margin-top:22px;height:150px}
+.vs div{flex:1;border-radius:12px 12px 4px 4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;transition:height .6s var(--ease)}
+.vs .v1{background:linear-gradient(180deg,#ff5a49,var(--red))}.vs .v2{background:#3a3f47;color:#cfd3da}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{border-radius:28px;padding:clamp(22px,3vw,34px);background:#fff;color:var(--ink);border:1px solid var(--line);position:relative;overflow:hidden}
+.plan.hot{background:linear-gradient(160deg,#20242b,#121418);color:#fff;border-color:#2f343c}
+.plan.hot::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,200,240,.25),transparent)}
+.plan .pt{font-weight:800;font-size:15px;opacity:.7}
+.plan .amt{font-size:clamp(56px,7vw,88px);font-weight:900;font-stretch:125%;line-height:1;margin:6px 0 4px}
+.plan .amt small{font-size:18px;font-weight:600;font-stretch:100%;opacity:.7}
+.plan ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+.plan li{padding:11px 0 11px 34px;border-top:1px solid rgba(128,128,128,.22);position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.plan.hot li::before{background-color:#178fb3}
+.plan li b{display:block}.plan li span{display:block;font-size:14px;opacity:.7}
+.ystrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.ystrip div{border-radius:18px;padding:16px 18px;background:#fff;border:1px solid var(--line)}
+.ystrip strong{display:block;font-size:26px;font-stretch:125%;font-weight:900}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;margin-top:26px}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:23px;border-top:3px dashed rgba(255,255,255,.45)}
+.tl .tile{position:relative;padding-top:62px}
+.tl .dot{position:absolute;top:0;left:22px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:900;font-stretch:125%;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.dbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px;padding:14px max(4vw,16px) calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+.dbar button{pointer-events:auto}
+.nav{width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s}
+.nav:hover{transform:scale(1.06)}
+.nav:disabled{opacity:0;pointer-events:none}
+
+/* ================= IGNITION + DOOR ================= */
+#ign{position:fixed;inset:0;z-index:70;background:radial-gradient(60% 50% at 50% 42%,#2a2f37,#0b0c0f 75%);display:grid;place-items:center;text-align:center;transition:opacity .35s}
+#ign.hide{display:none}#ign.fade{opacity:0;pointer-events:none}
+.ign-in{display:grid;gap:26px;justify-items:center;padding:20px;position:relative;z-index:2}
+.ign-g{width:min(560px,90vw)}
+.needle{transition:transform 1.1s cubic-bezier(.3,1.35,.5,1);transform-box:view-box}
+.start{width:164px;height:164px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 30%,#3d434c,#16181c 70%);color:#e9ecef;box-shadow:0 0 0 9px #08090b,0 0 0 11px #4a515b,0 18px 50px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.12);display:grid;place-items:center;align-content:center;gap:6px;font-weight:800;font-stretch:125%;font-size:13px;line-height:1.2;position:relative;transition:background .3s,box-shadow .3s,transform .15s}
+.start:active{transform:scale(.97)}
+.start::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px solid var(--red);animation:ring 2s infinite}
+.start i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.start.on{background:radial-gradient(circle at 50% 30%,#ff6151,#a31b12 75%);color:#fff;box-shadow:0 0 0 9px #08090b,0 0 0 11px #ff7262,0 0 80px rgba(255,80,60,.75)}
+.start.on i{background:#fff;box-shadow:0 0 14px #fff}
+@keyframes ring{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.ign-t{font-size:clamp(30px,7vw,68px);font-weight:900;font-stretch:125%;line-height:1;opacity:0;transform:translateY(16px) scale(.98);transition:.7s var(--ease);letter-spacing:.01em}
+.ign-t.show{opacity:1;transform:none}
+.ign-hint{color:#9aa1ab;font-size:15px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.snd{background:none;border:1px solid #3a3f47;color:#cfd3da;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.beam{position:absolute;bottom:-10%;width:70vw;height:120%;opacity:0;pointer-events:none;background:conic-gradient(from 160deg at 50% 100%,transparent 0deg,rgba(220,240,255,.18) 14deg,rgba(220,240,255,.32) 20deg,rgba(220,240,255,.18) 26deg,transparent 40deg);transition:opacity .25s}
+.beam.l{left:-20vw;transform:rotate(14deg)}.beam.r{right:-20vw;transform:scaleX(-1) rotate(14deg)}
+#ign.lit .beam{opacity:1}
+#door{position:fixed;inset:0;z-index:65;background:repeating-linear-gradient(180deg,#3a3f47 0 46px,#2c3037 46px 50px,#1d2025 50px 52px);display:grid;place-items:center;transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
+#door.hide{display:none}#door.up{transform:translateY(-102%)}
+#door::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#4a505a,#202328);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.sign{background:var(--red);color:#fff;padding:18px 30px;border-radius:10px;font-weight:900;font-stretch:125%;font-size:clamp(22px,5vw,48px);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.25);text-align:center;line-height:1.1}
+.sign small{display:block;font-size:.36em;font-weight:700;font-stretch:100%;opacity:.85;margin-top:6px}
+
+/* ================= SITE ================= */
+header{position:sticky;top:0;z-index:40;background:rgba(18,20,24,.78);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.08)}
+.hd{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:11px max(5vw,16px)}
+.hd nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px}
+.hd nav a{text-decoration:none;opacity:.85;white-space:nowrap}.hd nav a:hover{opacity:1;color:#ff8577}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(47,191,113,.14);color:#6fe0a3;white-space:nowrap}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.open.closed{background:rgba(255,255,255,.08);color:#b9bec6}
+.call{background:var(--red);color:#fff;border-radius:999px;padding:11px 18px;font-weight:800;text-decoration:none;white-space:nowrap}
+.pitchbtn{border:1px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(30px,4vw,60px);background:radial-gradient(55% 45% at 50% 78%,rgba(255,255,255,.09),transparent 70%),radial-gradient(80% 60% at 50% 120%,rgba(212,42,31,.45),transparent 65%),var(--char)}
+.hero::before{content:"";position:absolute;left:50%;top:-30%;width:900px;height:900px;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(255,255,255,.06) 175deg,rgba(255,255,255,.1) 180deg,rgba(255,255,255,.06) 185deg,transparent 200deg);pointer-events:none}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:end;position:relative;z-index:1}
+.rating{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;font-weight:700;margin-bottom:18px;font-size:15px}
+.stars{color:#ffd34d;letter-spacing:2px}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero-sub{font-size:18px;opacity:.82;max-width:44ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stage{width:min(100%,max(560px,calc((100svh - 330px)*2.5)));margin-inline:auto;position:relative;margin-top:clamp(10px,2vw,24px);touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.scan-hint{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 12px "JetBrains Mono",monospace;color:var(--cyan);background:rgba(10,20,28,.7);border:1px solid rgba(60,200,240,.35);padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.parts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px;position:relative;z-index:1}
+.pchip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#e6e9ee;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;font-size:15px;transition:.2s}
+.pchip:hover{border-color:var(--cyan)}
+.pchip.on{background:var(--cyan);color:#05202a;border-color:var(--cyan)}
+.pcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:22px;align-items:center;margin-top:18px;background:linear-gradient(135deg,rgba(60,200,240,.1),rgba(255,255,255,.03));border:1px solid rgba(60,200,240,.28);border-radius:24px;padding:20px 24px;position:relative;z-index:1}
+.pcard h3{margin:0 0 4px;color:#fff}
+.pcard .sg{opacity:.8;font-size:15.5px;margin:0}
+.pcard .pr{font-size:clamp(28px,3.4vw,40px);font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap}
+.pcard .pr small{display:block;font-size:13px;font-weight:600;font-stretch:100%;opacity:.7;margin-top:6px}
+.ticker{background:var(--red);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(0,0,0,.2)}
+.ticker div{display:inline-flex;gap:38px;animation:tick 38s linear infinite;font-weight:900;font-stretch:125%;font-size:clamp(18px,2.4vw,28px);padding-right:38px}
+.ticker span::after{content:"✦";margin-left:38px;opacity:.55;font-size:.7em;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* decoder */
+.dec .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dash{background:linear-gradient(180deg,#2a2e35,#121418);border-radius:30px;padding:20px 20px 16px;box-shadow:0 40px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -6px 0 rgba(0,0,0,.35);color:#fff}
+.dash svg{width:100%;display:block}
+.lights{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.lt-b{height:56px;border-radius:13px;border:1px solid #363b43;background:#1a1d22;color:#4d535c;display:grid;place-items:center;transition:color .2s,box-shadow .2s,background .2s}
+.lt-b svg{width:28px;height:28px}
+.lt-b:hover{color:#8a919b}
+.lt-b.on{color:var(--amber);background:#241d0f;box-shadow:0 0 22px rgba(255,176,32,.45),inset 0 0 0 1px rgba(255,176,32,.6)}
+.lt-b.on.r{color:#ff4a3d;background:#2a1312;box-shadow:0 0 22px rgba(255,74,61,.5),inset 0 0 0 1px rgba(255,74,61,.6)}
+.lt-b.flash{color:#fff}
+.readout{margin-top:12px;background:#0d0f12;border-radius:18px;padding:16px 18px;min-height:150px;border:1px solid #2a2e35}
+.readout .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.readout h3{margin:0;font-size:19px}
+.urg{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.urg.a{background:rgba(255,176,32,.18);color:var(--amber)}.urg.r{background:rgba(255,74,61,.2);color:#ff6a5e}
+.readout p{margin:0 0 12px;color:#c7ccd3;font-size:15px}
+.readout button{background:var(--cyan);color:#05202a;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+.cap{font-size:13px;color:#8d939c;margin:10px 4px 0}
+
+/* services */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.tab{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:800;min-height:46px}
+.tab.on{background:var(--ink);color:#fff}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;display:grid;gap:6px;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;animation:fin .45s var(--ease) both;animation-delay:calc(var(--i)*50ms)}
+.sv:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.09);border-color:#f0b2ab}
+.sv b{font-size:19px;font-stretch:112%}.sv span{color:var(--mute);font-size:15.5px}
+.sv em{font-style:normal;color:var(--red);font-weight:800;font-size:14px;margin-top:4px}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* booking + repair order */
+.book{overflow:hidden;background:radial-gradient(70% 60% at 0% 0%,rgba(212,42,31,.35),transparent 60%),var(--char2)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.prog{display:flex;gap:6px;margin-bottom:20px}.prog i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.16);transition:.35s}.prog i.on{background:var(--red)}
+.stp{display:none}.stp.on{display:block;animation:fin .4s var(--ease)}
+.stp h3{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#e9ecef;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;transition:.2s}
+.chip.on{background:#fff;color:var(--ink);border-color:#fff}
+.sub{font-weight:700;font-size:14px;opacity:.7;margin-top:4px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:12px;scrollbar-width:thin}
+.day{flex:0 0 76px;scroll-snap-align:start;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);border-radius:16px;padding:8px 4px;text-align:center;color:#fff;min-height:70px}
+.day b{display:block;font-size:22px;font-stretch:125%}.day small{font-size:13px;opacity:.75}
+.day.on{background:var(--red);border-color:var(--red)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;min-height:46px;font-weight:700}
+.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.slot.on{background:#fff;color:var(--ink)}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-weight:700;font-size:14px;opacity:.85}
+.fld input,.fld select,.fld textarea{min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.95);color:var(--ink);padding:10px 14px;font-size:16px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.err{color:#ffd58a;font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+.ro{background:#fbf8f1;color:#1b1b1b;border-radius:6px;padding:28px 26px 24px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(1.2deg);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;--perf:radial-gradient(circle at 10px 0,transparent 7px,#fbf8f1 7.5px)}
+.ro::before,.ro::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--perf);background-size:20px 10px}
+.ro::before{top:-9px;transform:scaleY(-1)}.ro::after{bottom:-9px}
+.ro h4{margin:0;font:900 22px Archivo,sans-serif;font-stretch:125%;letter-spacing:.01em}
+.ro .rh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:2px solid #1b1b1b;padding-bottom:12px;margin-bottom:10px}
+.ro .rh small{display:block;font-size:12px;color:#666;margin-top:2px}
+.ro dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+.ro dt,.ro dd{padding:9px 0;border-bottom:1px dashed #cfc8b8;margin:0}
+.ro dt{color:#777;padding-right:14px;font-size:12.5px}
+.ro dd{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.ro dd.fill{animation:ink .5s}
+@keyframes ink{from{background:#ffe9a8}to{background:transparent}}
+.ro .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:10px}
+.ro .tot b{font:900 26px Archivo,sans-serif;font-stretch:125%;white-space:nowrap}
+.bc{height:46px;margin-top:16px;display:flex;gap:2px;opacity:.15;transition:opacity .4s}
+.bc i{background:#1b1b1b;flex:none}
+.ro.ok .bc{opacity:1}
+.stamp{position:absolute;right:18px;top:42%;border:5px solid var(--red);color:var(--red);font:900 36px Archivo,sans-serif;font-stretch:125%;padding:4px 16px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.ro.ok .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{opacity:.9;transform:rotate(-14deg) scale(1)}}
+.ro .demo{margin-top:12px;font-size:11.5px;color:#7a6a3a;font-family:Archivo,sans-serif}
+.done{text-align:center}
+.done .check{width:80px;height:80px;margin:0 auto 14px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 0 40px rgba(47,191,113,.45)}
+.done svg{width:42px;height:42px;stroke:#fff;stroke-width:3.5;fill:none;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .6s .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px;position:relative}
+.st{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;position:relative}
+.st .n{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-stretch:125%;margin-bottom:14px;box-shadow:0 8px 18px rgba(212,42,31,.35)}
+.st p{color:var(--mute);margin:0}
+
+.rev .top{display:flex;flex-wrap:wrap;gap:28px 60px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.score{display:flex;align-items:center;gap:18px}
+.score .s{font-size:clamp(76px,10vw,128px);font-weight:900;font-stretch:125%;line-height:.85}
+.bars{display:grid;gap:6px;width:min(340px,100%)}
+.bar{display:grid;grid-template-columns:24px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.bar div{height:9px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden}.bar div i{display:block;height:100%;background:linear-gradient(90deg,#ff6a5a,var(--red));border-radius:5px;width:0;transition:width 1.1s var(--ease)}
+.in .bar div i{width:var(--w)}
+.bar span:last-child{text-align:right;opacity:.6}
+.qrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.qrow::-webkit-scrollbar{display:none}
+.q{flex:0 0 min(440px,86%);scroll-snap-align:start;background:linear-gradient(160deg,#20242b,#16181c);border:1px solid #2c3038;border-radius:26px;padding:26px;display:flex;flex-direction:column}
+.q p{font-size:19px;line-height:1.45;margin:10px 0 16px;flex:1}
+.q .who{display:flex;align-items:center;gap:12px;font-weight:700}
+.q .av{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:900}
+.q small{opacity:.6;font-weight:500;display:block}
+.qnav{display:flex;gap:10px}
+.qnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:18px;font-weight:800}
+
+.visit .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:stretch}
+.hrs{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+.hrs td{padding:11px 0;border-bottom:1px solid var(--line)}.hrs td:last-child{text-align:right;white-space:nowrap}
+.hrs tr.today td{font-weight:800;color:var(--red)}
+.mapc{background:var(--char);border-radius:28px;overflow:hidden;position:relative;min-height:340px}
+.mapc svg{position:absolute;inset:0;width:100%;height:100%}
+.mapc .addr{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+
+footer{background:#0c0d10;color:#b9bec6;padding:50px max(5vw,16px) 120px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px 40px;justify-content:space-between}
+footer b{color:#fff}
+.credit{max-width:1240px;margin:30px auto 0;padding-top:20px;border-top:1px solid #24272d;font-size:14px;color:#80868f}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(12,13,16,.92);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
+.bbar a{display:grid;place-items:center;min-height:50px;border-radius:14px;font-weight:800;text-decoration:none;color:#fff;background:#262a31}
+.bbar a.r{background:var(--red)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1140px){.hd nav{display:none}.hd .open{margin-left:auto}}
+@media(max-width:960px){
+ .hero-top,.dec .wrap,.book .wrap,.visit .wrap,.roi{grid-template-columns:minmax(0,1fr)}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .svc,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hd nav,.pitchbtn{display:none}.hd .open{margin-left:auto}
+ .bbar{display:grid}
+ .pcard{grid-template-columns:minmax(0,1fr) auto}.pcard .act{grid-column:1/-1}
+ .after{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .svc,.how,.g2,.g3,.plans,.tl,.ystrip,.row3{grid-template-columns:minmax(0,1fr)}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tl::before{display:none}
+ .hd{gap:10px}.hd .logo span{display:none}.hd .call{padding:10px 14px;font-size:14px}
+ .lights{gap:4px}.lt-b{height:48px}.lt-b svg{width:22px;height:22px}
+ .hero h1{font-size:34px}.hero-sub{font-size:16px}
+ .pcard{grid-template-columns:minmax(0,1fr);padding:18px}
+ .ro{transform:none}
+ .slide{padding-top:64px}
+ .dcount{display:none}
+ .cmp{aspect-ratio:4/5;max-height:none}
+ .before .row:nth-child(n+5){display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.a,.reveal{opacity:1;transform:none}.ticker div{animation:none}}
+</style>
+</head>
+<body class="lock">
+
+<!-- car artwork sprite: defined once, used by reference -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><!--CAR_DEFS--></defs></svg>
+
+<!-- ================= PITCH DECK ================= -->
+<section id="deck" aria-label="Website proposal for DJM Auto Service" aria-roledescription="slide deck">
+ <div class="dtop"><div class="dprog"><i id="dprog"></i></div><span class="dcount" id="dcount">1 / 9</span><button class="skip" id="skip">Skip to the site</button></div>
+ <div class="track" id="track">
+
+  <div class="slide s-dk"><div class="in cov">
+   <div class="a" style="--d:0"><div class="logo"><i>DJM</i><span>Auto Service</span></div></div>
+   <p class="kick a" style="--d:1;margin-top:26px">A website proposal from LTGPEAK</p>
+   <h1 class="giant a" style="--d:2">DJM,<br>online.</h1>
+   <svg class="cov-car" viewBox="0 0 1000 400" aria-hidden="true"><g class="drive"><use href="#car-shadow"/><use href="#car-paint"/></g></svg>
+   <div class="cov-meta a" style="--d:4"><span>Prepared for Denton and the DJM crew</span><span>806 S Olden Ave, Hamilton Township</span><span>December 2026</span></div>
+  </div></div>
+
+  <div class="slide s-red"><div class="in">
+   <p class="kick a">Where you stand today</p>
+   <h2 class="a" style="--d:1">You've already done the hard part.</h2>
+   <div class="g4" style="margin:30px 0 28px">
+    <div class="tile a" style="--d:2"><div class="num" data-count="4.5" data-dec="1">0</div><b>Star rating</b><p>on Google</p></div>
+    <div class="tile a" style="--d:3"><div class="num" data-count="53">0</div><b>Reviews</b><p>from real customers</p></div>
+    <div class="tile a" style="--d:4"><div class="num" data-count="39">0</div><b>Five-star</b><p>of those 53</p></div>
+    <div class="tile a" style="--d:5"><div class="num" data-count="6">0</div><b>Days a week</b><p>open, Monday to Saturday</p></div>
+   </div>
+   <p class="big-line a" style="--d:6">What's missing is a front door online. We couldn't find a website of DJM's own, only directory pages.</p>
+  </div></div>
+
+  <div class="slide s-lt"><div class="in">
+   <p class="kick a">Today vs. tomorrow</p>
+   <h2 class="a" style="--d:1">Drag to see the difference.</h2>
+   <div class="cmp a" style="--d:2" id="cmp">
+    <div class="before">
+     <div class="row"><b>DJM Auto Service</b> ★ 4.5 · Auto repair<br><span class="gr">806 S Olden Ave · Hamilton Township</span></div>
+     <div class="row ad"><b>Sponsored</b> · Other auto shops near you<br><span class="gr">Compare 12 nearby repair shops</span></div>
+     <div class="row"><span class="gr">Prices:</span> not listed &nbsp; <span class="gr">Booking:</span> not available</div>
+     <div class="row ad"><b>Sponsored</b> · Brake special at a chain shop</div>
+     <div class="row"><span class="gr">People also viewed: 6 other shops</span></div>
+    </div>
+    <div class="after">
+     <div><div class="mh">Honest repair, seen right through.</div><span class="mb">Book a visit</span><div style="margin-top:10px;font-size:clamp(9px,1vw,12px);opacity:.75">★★★★★ 4.5 · 53 Google reviews</div></div>
+     <svg viewBox="0 0 1000 400" aria-hidden="true"><use href="#car-shadow"/><use href="#car-paint"/></svg>
+    </div>
+    <span class="lbl-b">Today: a directory page</span><span class="lbl-a">Tomorrow: your site</span>
+    <div class="knob"></div>
+    <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Compare today and tomorrow">
+   </div>
+  </div></div>
+
+  <div class="slide s-dk"><div class="in">
+   <p class="kick a">What the site does</p>
+   <h2 class="a" style="--d:1">Six ways it brings cars into your bays.</h2>
+   <div class="g3" style="margin-top:28px">
+    <div class="tile a" style="--d:2"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="18" r="11"/><path d="M26 26l8 8M12 18h12M18 12v12"/></svg><b>X-ray car scanner</b><p>Drivers drag a scanner over a car, find what's bugging them, see a price and book it.</p></div>
+    <div class="tile a" style="--d:3"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 18h4v-4h6v-3h10v3h4l4 6h2v8h-2l-4 4H14l-4-4H6z"/></svg><b>Warning-light decoder</b><p>Tap the light on your dash, learn how urgent it is, book the fix.</p></div>
+    <div class="tile a" style="--d:4"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 5v30M27 11h-9a5 5 0 0 0 0 10h4a5 5 0 0 1 0 10h-10"/></svg><b>Instant price ranges</b><p>"How much?" answered before they call, using your real rates.</p></div>
+    <div class="tile a" style="--d:5"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="8" width="28" height="26" rx="4"/><path d="M6 16h28M13 4v8M27 4v8M14 25l4 4 8-8"/></svg><b>24/7 booking</b><p>Customers pick a real open slot at 11 pm. You wake up to a full morning.</p></div>
+    <div class="tile a" style="--d:6"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 5l4.6 9.3 10.4 1.5-7.5 7.3 1.8 10.3L20 28.6 10.7 33.4l1.8-10.3L5 15.8l10.4-1.5z"/></svg><b>Your reviews, up front</b><p>4.5 stars and the words of real customers, the first thing people see.</p></div>
+    <div class="tile a" style="--d:7"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 36s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19z"/><circle cx="20" cy="17" r="4"/></svg><b>One tap to call or drive</b><p>A call bar on every phone screen, and directions straight to South Olden.</p></div>
+   </div>
+  </div></div>
+
+  <div class="slide s-red"><div class="in g2" style="align-items:center;gap:40px">
+   <div>
+    <p class="kick a">The booking system</p>
+    <h2 class="a" style="--d:1">Bookings land right in your pocket.</h2>
+    <div style="display:grid;gap:12px;margin-top:22px">
+     <div class="tile a" style="--d:2"><b style="margin-top:0">1 · They choose</b><p>Service, car, and an open slot inside your hours: Mon–Fri 8:30–5:30, Sat 8:30–3.</p></div>
+     <div class="tile a" style="--d:3"><b style="margin-top:0">2 · You get it instantly</b><p>Text and email with the job, the car and the customer's number.</p></div>
+     <div class="tile a" style="--d:4"><b style="margin-top:0">3 · You stay in charge</b><p>Confirm, move or decline. Block days off. No double bookings.</p></div>
+    </div>
+   </div>
+   <div class="a" style="--d:3">
+    <div class="phone"><div class="screen">
+     <div class="clock">7:42</div><div class="date">Tuesday, December 8</div>
+     <div class="ntf" style="transition-delay:.9s"><b>DJM Bookings <span>now</span></b>New booking: Brakes · 2018 BMW 328i · Thu 9:30 am · Maria R.</div>
+     <div class="ntf" style="transition-delay:1.7s"><b>DJM Bookings <span>2m ago</span></b>New booking: Oil change · 2021 Honda CR-V · Today 1:30 pm</div>
+     <div class="ntf" style="transition-delay:2.5s"><b>DJM Bookings <span>11:08 pm</span></b>New booking: Diagnostics · check engine light · Wed 8:30 am</div>
+    </div></div>
+    <p style="text-align:center;margin-top:14px;font-size:14px;opacity:.8">Sample notifications</p>
+   </div>
+  </div></div>
+
+  <div class="slide s-lt"><div class="in">
+   <p class="kick a">What it's worth</p>
+   <h2 class="a" style="--d:1">Run your own numbers.</h2>
+   <div class="roi a" style="--d:2">
+    <div>
+     <div class="rng"><label for="rT">Average repair ticket <output id="oT">$350</output></label><input type="range" id="rT" min="100" max="1500" step="25" value="350"></div>
+     <div class="rng"><label for="rC">New customers a month from the site <output id="oC">3</output></label><input type="range" id="rC" min="1" max="20" step="1" value="3"></div>
+     <p style="color:var(--mute);font-size:15px">Move the sliders to match your shop. Illustrative only: your numbers, your call.</p>
+    </div>
+    <div class="roi-out">
+     <div style="opacity:.7;font-weight:700">New work a month</div>
+     <div class="num" id="roiN">$1,050</div>
+     <div style="opacity:.8;margin-top:6px" id="roiX">That's 17× the $60 monthly.</div>
+     <div class="vs"><div class="v1" id="v1">New work</div><div class="v2" id="v2" style="height:14%">$60</div></div>
+    </div>
+   </div>
+  </div></div>
+
+  <div class="slide s-lt" style="background:#ece7de"><div class="in">
+   <p class="kick a">The investment</p>
+   <h2 class="a" style="--d:1">One build. One small monthly. Everything handled.</h2>
+   <div class="plans" style="margin-top:24px">
+    <div class="plan a" style="--d:2">
+     <div class="pt">Build and launch · paid once</div>
+     <div class="amt">$<span data-count="700">0</span><small> one time</small></div>
+     <ul>
+      <li><b>Custom design made for DJM</b><span>Not a template: your name, your colours, the x-ray car and the garage-door intro.</span></li>
+      <li><b>Phone-first build</b><span>Fast on any phone, thumb-sized buttons, a call bar always in reach.</span></li>
+      <li><b>Online booking system</b><span>Set up with your services, hours, bays and days off.</span></li>
+      <li><b>Instant price tool</b><span>Loaded with your real rates for your most common jobs.</span></li>
+      <li><b>X-ray scanner and warning-light decoder</b><span>The interactive features that turn worried drivers into bookings.</span></li>
+      <li><b>Reviews section</b><span>Your Google rating and best reviews, laid out to build trust.</span></li>
+      <li><b>Google setup</b><span>Linked to your Google Business Profile and Maps, with local search basics for Hamilton and Trenton.</span></li>
+      <li><b>Your own domain connected</b><span>For example djmautoservice.com, set up and pointed at the site.</span></li>
+      <li><b>Two rounds of changes, then launch</b><span>Plus a walkthrough so you know exactly how it works.</span></li>
+     </ul>
+    </div>
+    <div class="plan hot a" style="--d:3">
+     <div class="pt">Care plan · every month</div>
+     <div class="amt">$<span data-count="60">0</span><small> a month</small></div>
+     <ul>
+      <li><b>Hosting and security</b><span>Fast hosting, the padlock (SSL) and daily backups.</span></li>
+      <li><b>Booking alerts</b><span>Every request sent to your phone by text and to your email.</span></li>
+      <li><b>Domain renewal included</b><span>Your web address stays yours, renewed for you.</span></li>
+      <li><b>Changes when you need them</b><span>New prices, holiday hours, a new service: text it over, live within 48 hours.</span></li>
+      <li><b>Fresh reviews every month</b><span>Your newest happy customers added to the site.</span></li>
+      <li><b>Monitoring</b><span>If the site goes down, we know and fix it before you notice.</span></li>
+      <li><b>Monthly report</b><span>Visits, calls tapped and bookings, in plain numbers.</span></li>
+      <li><b>A real person to call</b><span>Direct support from LTGPEAK. No ticket queue.</span></li>
+     </ul>
+    </div>
+   </div>
+   <div class="ystrip">
+    <div class="a" style="--d:4"><strong>$2 a day</strong>is what the monthly works out to.</div>
+    <div class="a" style="--d:5"><strong>$1,420</strong>covers the whole first year, build included.</div>
+    <div class="a" style="--d:6"><strong>1 brake job</strong>a month from the site roughly covers it.</div>
+   </div>
+  </div></div>
+
+  <div class="slide s-red"><div class="in">
+   <p class="kick a">How we launch</p>
+   <h2 class="a" style="--d:1">Live in about two weeks.</h2>
+   <div class="tl">
+    <div class="tile a" style="--d:2"><span class="dot">1</span><b>Day 1 · Say yes</b><p>Approve the design you're about to see. We lock the plan.</p></div>
+    <div class="tile a" style="--d:3"><span class="dot">2</span><b>Week 1 · Your details</b><p>Your real prices, services, a few photos of the shop and crew, and your domain.</p></div>
+    <div class="tile a" style="--d:4"><span class="dot">3</span><b>Week 2 · Go live</b><p>Final changes, launch, and a walkthrough of the booking system.</p></div>
+   </div>
+   <p class="big-line a" style="--d:5;margin-top:30px;font-size:clamp(18px,2vw,24px)">From you we need: rates for your common jobs, 5–10 photos of the shop and the crew, and the services you want booked online.</p>
+  </div></div>
+
+  <div class="slide s-dk"><div class="in" style="text-align:center">
+   <p class="kick a" style="justify-content:center">Enough talking</p>
+   <h2 class="a" style="--d:1;font-size:clamp(48px,9vw,120px)">Now see it.</h2>
+   <p class="a lede" style="--d:2;margin:0 auto 30px">This is a working demo. Turn the sound on, start the engine, and try everything.</p>
+   <div class="a" style="--d:3"><button class="btn red" id="toSite" style="font-size:19px;min-height:62px;padding:0 34px">Start the engine →</button></div>
+  </div></div>
+
+ </div>
+ <div class="dbar"><button class="nav" id="prev" aria-label="Previous slide">←</button><button class="nav" id="next" aria-label="Next slide">→</button></div>
+</section>
+
+<!-- ================= IGNITION ================= -->
+<section id="ign" class="hide" aria-label="Intro">
+ <div class="beam l"></div><div class="beam r"></div>
+ <div class="ign-in">
+  <svg class="ign-g" viewBox="0 0 520 220" aria-hidden="true">
+   <g id="ig1"></g><g id="ig2"></g>
+   <g class="needle" id="ign1" style="transform-origin:130px 120px"><line x1="130" y1="120" x2="130" y2="42" stroke="#ff4a3d" stroke-width="4" stroke-linecap="round"/></g>
+   <g class="needle" id="ign2" style="transform-origin:390px 120px"><line x1="390" y1="120" x2="390" y2="42" stroke="#ff4a3d" stroke-width="4" stroke-linecap="round"/></g>
+   <circle cx="130" cy="120" r="8" fill="#e9ecef"/><circle cx="390" cy="120" r="8" fill="#e9ecef"/>
+  </svg>
+  <button class="start" id="startBtn" aria-label="Start the engine and open the site">ENGINE<i></i>START<br>STOP</button>
+  <div class="ign-t" id="ignT">DJM AUTO SERVICE</div>
+  <div class="ign-hint" id="ignHint"><span>Press to start</span><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
+ </div>
+</section>
+<div id="door" class="hide" aria-hidden="true"><div class="sign">DJM AUTO SERVICE<small>806 S Olden Ave · (609) 838-7739</small></div></div>
+
+<!-- ================= SITE ================= -->
+<header>
+ <div class="hd">
+  <a class="logo" href="#top"><i>DJM</i><span>Auto Service</span></a>
+  <nav><a href="#scan">Scanner</a><a href="#services">Services</a><a href="#book">Book</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+  <span class="open" id="openNow">Open now</span>
+  <button class="pitchbtn" id="reopen">View pitch</button>
+  <a class="call" href="tel:+16098387739">(609) 838-7739</a>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero band" id="scan" style="padding-top:clamp(36px,5vw,72px)">
+  <div class="wrap">
+   <div class="hero-top">
+    <div>
+     <div class="rating"><span class="stars">★★★★★</span> 4.5 from 53 Google reviews</div>
+     <h1>Honest repair, <em>seen right through.</em></h1>
+    </div>
+    <div>
+     <p class="hero-sub">Foreign and domestic repair on South Olden Ave, Hamilton Township. Drag the scanner over the car to see what we check and what it costs.</p>
+     <div class="cta"><a class="btn red" href="#book">Book a visit</a><a class="btn ghost" href="tel:+16098387739">Call (609) 838-7739</a></div>
+    </div>
+   </div>
+   <div class="stage" id="stage">
+    <svg viewBox="0 0 1000 400" id="carSvg" aria-label="Red sedan with an x-ray scanner. Use the part buttons below to choose a part.">
+     <defs>
+      <clipPath id="lens"><circle id="lensC" cx="760" cy="230" r="125"/></clipPath>
+      <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc8f0" stop-opacity="0"/><stop offset="1" stop-color="#3cc8f0" stop-opacity=".35"/></linearGradient>
+     </defs>
+     <use href="#car-shadow"/><use href="#car-paint"/>
+     <g clip-path="url(#lens)">
+      <circle id="lensBg" cx="760" cy="230" r="125" fill="#07121a" opacity=".55"/>
+      <use href="#car-xray"/>
+      <g id="hsIn"></g>
+      <rect id="scanL" x="0" y="0" width="1000" height="40" fill="url(#scanG)"/>
+     </g>
+     <g id="ringG" pointer-events="none">
+      <circle id="ring" cx="760" cy="230" r="125" fill="none" stroke="#3cc8f0" stroke-width="2.5"/>
+      <circle id="ring2" cx="760" cy="230" r="133" fill="none" stroke="#3cc8f0" stroke-width="1" stroke-dasharray="2 8" opacity=".7"/>
+      <path id="cross" d="" stroke="#3cc8f0" stroke-width="1.5" opacity=".8"/>
+     </g>
+     <g id="hsOut"></g>
+    </svg>
+    <div class="scan-hint" id="scanHint">DRAG OR TAP TO SCAN</div>
+   </div>
+   <div class="parts" id="parts" role="group" aria-label="Choose a part"></div>
+   <div class="pcard" id="pcard" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+ <section class="band light dec" id="lights">
+  <div class="wrap reveal">
+   <div>
+    <h2>Light on your dash? Tap it.</h2>
+    <p class="lede">Find the light that just came on. We'll tell you what it means, how urgent it is, and get you booked in.</p>
+    <p style="color:var(--mute);font-size:15px">General guidance only. If something feels wrong, pull over safely and call us.</p>
+   </div>
+   <div class="dash">
+    <svg viewBox="0 0 520 250" aria-hidden="true">
+     <defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3cc8f0" stop-opacity=".18"/><stop offset="1" stop-color="#3cc8f0" stop-opacity="0"/></radialGradient></defs>
+     <circle cx="130" cy="125" r="112" fill="url(#gl)"/><circle cx="390" cy="125" r="112" fill="url(#gl)"/>
+     <g id="g1"></g><g id="g2"></g>
+     <text x="130" y="185" text-anchor="middle" fill="#9aa1ab" font-size="12" font-weight="700">MPH</text>
+     <text x="390" y="185" text-anchor="middle" fill="#9aa1ab" font-size="12" font-weight="700">RPM ×1000</text>
+     <g class="needle" id="n1" style="transform-origin:130px 125px"><line x1="130" y1="125" x2="130" y2="40" stroke="#ff4a3d" stroke-width="4" stroke-linecap="round"/></g>
+     <g class="needle" id="n2" style="transform-origin:390px 125px"><line x1="390" y1="125" x2="390" y2="40" stroke="#ff4a3d" stroke-width="4" stroke-linecap="round"/></g>
+     <circle cx="130" cy="125" r="9" fill="#e9ecef"/><circle cx="390" cy="125" r="9" fill="#e9ecef"/>
+     <rect x="215" y="200" width="90" height="34" rx="8" fill="#0d0f12" stroke="#2a2e35"/>
+     <text x="260" y="222" text-anchor="middle" fill="#3cc8f0" font-size="14" font-weight="800" id="odo">DJM</text>
+    </svg>
+    <div class="lights" id="lightsRow" role="group" aria-label="Dashboard warning lights"></div>
+    <div class="readout" id="readout" aria-live="polite"><p>Tap a light above to see what it means.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band light" id="services" style="padding-top:0">
+  <div class="wrap reveal">
+   <h2>What we take care of</h2>
+   <p class="lede">Pick a group, then tap a service to book it. <span class="tag">Sample list · confirm with DJM</span></p>
+   <div class="tabs" id="tabs" role="tablist"></div>
+   <div class="svc" id="svc"></div>
+  </div>
+ </section>
+
+ <section class="band book" id="book">
+  <div class="wrap">
+   <div>
+    <h2>Book your visit</h2>
+    <p class="lede" style="margin-bottom:22px">Four quick steps. Your repair order fills in as you go, with a price range right away.</p>
+    <form class="glass" id="bk" novalidate>
+     <div class="prog"><i></i><i></i><i></i><i></i></div>
+     <div class="stp" data-s="0"><h3>What does the car need?</h3><div class="chips" id="bsvc"></div><div class="sub">What kind of car?</div><div class="chips" id="bveh"></div></div>
+     <div class="stp" data-s="1"><h3>Which car?</h3>
+      <div class="row3">
+       <div class="fld"><label for="vy">Year</label><select id="vy"></select></div>
+       <div class="fld"><label for="vm">Make</label><input id="vm" placeholder="BMW" autocomplete="off"></div>
+       <div class="fld"><label for="vmo">Model</label><input id="vmo" placeholder="328i" autocomplete="off"></div>
+      </div>
+     </div>
+     <div class="stp" data-s="2"><h3>Pick a day and time</h3><div class="days" id="days"></div><div class="slots" id="slots"></div></div>
+     <div class="stp" data-s="3"><h3>Your details</h3>
+      <div class="fld"><label for="cn">Name</label><input id="cn" autocomplete="name"></div>
+      <div class="fld"><label for="cp">Phone</label><input id="cp" type="tel" autocomplete="tel" placeholder="(609) 555-0123"></div>
+      <div class="fld"><label for="cx">Anything we should know? (optional)</label><textarea id="cx" rows="2"></textarea></div>
+     </div>
+     <div class="stp" data-s="4"><div class="done">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 style="font-size:30px">You're booked</h3>
+      <p style="opacity:.85">Demo only: nothing was sent. On the live site this request goes straight to DJM by text and email, and you'd get a confirmation.</p>
+      <button type="button" class="btn white" id="again">Book another</button>
+     </div></div>
+     <div class="err" id="err" role="alert"></div>
+     <div class="bnav" id="bnav"><button type="button" class="btn ghost" id="back">Back</button><button type="submit" class="btn red" id="fwd">Next</button></div>
+    </form>
+   </div>
+   <div class="ro" id="ro">
+    <div class="rh"><div><h4>DJM AUTO SERVICE</h4><small>806 S Olden Ave · (609) 838-7739</small></div><div style="text-align:right"><b>REPAIR ORDER</b><small id="roNo"></small></div></div>
+    <dl id="roDl"></dl>
+    <div class="tot"><span>Estimate</span><b id="roEst">–</b></div>
+    <div class="bc" id="bc"></div>
+    <div class="stamp">BOOKED</div>
+    <div class="demo">Demo prices. Final price confirmed before any work starts.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band light">
+  <div class="wrap reveal">
+   <h2>How it works <span class="tag">Sample process</span></h2>
+   <div class="how">
+    <div class="st"><div class="n">1</div><h3>Book or call</h3><p>Pick a time online in under a minute, or call (609) 838-7739.</p></div>
+    <div class="st"><div class="n">2</div><h3>We find the problem</h3><p>We check the car and call you with the price before any work starts.</p></div>
+    <div class="st"><div class="n">3</div><h3>Drive away happy</h3><p>Pick up your car, fixed right, with the old parts there if you want to see them.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band rev" id="reviews">
+  <div class="wrap reveal">
+   <div class="top">
+    <div>
+     <h2>What drivers say</h2>
+     <div class="score"><div class="s">4.5</div><div><div class="stars" style="font-size:22px">★★★★★</div><div style="opacity:.7">53 Google reviews</div></div></div>
+    </div>
+    <div class="bars" id="bars"></div>
+   </div>
+   <div class="qrow" id="qrow">
+    <div class="q"><div class="stars">★★★★★</div><p>"Denton is very patient, knowledgeable, and experienced with foreign cars, including my beloved BMW… the job was done professionally, cleanly, and with great attention to detail."</p><div class="who"><span class="av">F</span><span>Francesco B.<small>Google review</small></span></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>"They are timely, honest, people of integrity and quality work. Denton, Germaine and the crew does an excellent job."</p><div class="who"><span class="av">P</span><span>Paul T.<small>Google review</small></span></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>"It's not always easy to find a mechanic you can truly trust, but I'm happy to say I've found mine."</p><div class="who"><span class="av">F</span><span>Francesco B.<small>Google review</small></span></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>"Wonderful professional service!"</p><div class="who"><span class="av">N</span><span>Nikki<small>Google review</small></span></div></div>
+   </div>
+   <div class="qnav" style="margin-top:16px"><button id="qp" aria-label="Previous review">←</button><button id="qn" aria-label="Next review">→</button></div>
+  </div>
+ </section>
+
+ <section class="band light visit" id="visit">
+  <div class="wrap reveal">
+   <div>
+    <h2>Come see us</h2>
+    <p class="lede">806 S Olden Ave, Hamilton Township, NJ 08610<br>Call <b>(609) 838-7739</b></p>
+    <table class="hrs" id="hrs"></table>
+   </div>
+   <div class="mapc">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <rect width="400" height="300" fill="#1d2025"/>
+     <g fill="#252930"><rect x="20" y="20" width="110" height="80" rx="6"/><rect x="250" y="20" width="130" height="80" rx="6"/><rect x="20" y="130" width="110" height="60" rx="6"/><rect x="260" y="130" width="120" height="70" rx="6"/><rect x="20" y="220" width="110" height="70" rx="6"/><rect x="260" y="225" width="120" height="70" rx="6"/></g>
+     <g stroke="#30353d" stroke-width="12"><path d="M-10 115H410M-10 208H410M145-10V310"/></g>
+     <path d="M190-10L236 310" stroke="#d42a1f" stroke-width="16" opacity=".9"/>
+     <text x="242" y="34" fill="#ff8a80" font-size="11" font-weight="800" transform="rotate(81.8 242 34)">S OLDEN AVE</text>
+     <g transform="translate(213 150)"><circle r="30" fill="#d42a1f" opacity=".3"><animate attributeName="r" values="16;42;16" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" repeatCount="indefinite"/></circle><path d="M0 16C-15 -2-17-8-17-15a17 17 0 0 1 34 0c0 7-2 13-17 31z" fill="#fff"/><circle cy="-15" r="6.5" fill="#d42a1f"/></g>
+    </svg>
+    <div class="addr"><div><b>DJM Auto Service</b><br><small>806 S Olden Ave</small></div><a class="btn red" href="https://www.google.com/maps/dir/?api=1&amp;destination=DJM%20Auto%20Service%20806%20S%20Olden%20Ave%20Hamilton%20Township%20NJ%2008610">Get directions</a></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div style="max-width:300px"><div class="logo" style="color:#fff"><i>DJM</i><span>Auto Service</span></div><p style="margin-top:14px">Foreign and domestic auto repair in Hamilton Township, NJ.</p></div>
+  <div><b>Call</b><br>(609) 838-7739<br><a href="tel:+16098387739">Tap to call</a></div>
+  <div><b>Visit</b><br>806 S Olden Ave<br>Hamilton Township, NJ 08610</div>
+  <div><b>Hours</b><br>Mon–Fri 8:30–5:30<br>Sat 8:30–3:00 · Sun closed</div>
+ </div>
+ <div class="credit">Demo concept by LTGPEAK · Time is Quality. Prices, service list, process and notifications are samples for review. Rating, reviews, address, phone and hours come from DJM's public listings.</div>
+</footer>
+
+<nav class="bbar" aria-label="Quick actions"><a href="tel:+16098387739">Call</a><a href="#scan">Get price</a><a class="r" href="#book">Book</a></nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const rot=(el,d)=>{if(el)el.style.transform=`rotate(${d}deg)`};
+const HS=/*HOTSPOTS*/[];
+
+/* ---------- shared data ---------- */
+const VEH=[['Car',1],['SUV / truck',1.15],['European',1.35]];
+const SV={'Diagnostics':[89,140],'Oil change':[59,95],'Brakes':[180,340],'Battery & electrical':[160,280],'Suspension & steering':[250,700],'Exhaust':[150,600],'A/C & heat':[150,260],'Engine repair':[260,520],'Transmission service':[150,300],'Tires & alignment':[90,150],'Something else':null};
+const PARTS={
+ engine:{n:'Engine',s:'Check-engine light, rough idle, oil leaks, loss of power.',svc:'Engine repair',lo:89,hi:520,f:'Diagnostics to gaskets, timing and ignition'},
+ brakes:{n:'Brakes',s:'Squealing, grinding, a soft pedal, or pulling to one side.',svc:'Brakes',lo:180,hi:340,f:'Pads and rotors, per axle'},
+ battery:{n:'Battery',s:'Slow cranking, dim lights, the battery light on the dash.',svc:'Battery & electrical',lo:160,hi:280,f:'Test, new battery, charging system check'},
+ suspension:{n:'Suspension',s:'Clunks over bumps, bouncing, uneven tire wear.',svc:'Suspension & steering',lo:250,hi:700,f:'Struts, shocks and links'},
+ exhaust:{n:'Exhaust',s:'Loud rumbling, rattles underneath, the smell of fumes.',svc:'Exhaust',lo:150,hi:600,f:'Pipes, muffler, converter, O2 sensors'},
+ ac:{n:'A/C',s:'Warm air from the vents, weak airflow, a musty smell.',svc:'A/C & heat',lo:150,hi:260,f:'Recharge and leak check'},
+ transmission:{n:'Transmission',s:'Slipping, harsh or late shifts, a delay going into gear.',svc:'Transmission service',lo:150,hi:300,f:'Fluid service and diagnosis'}};
+const ORDER=['engine','brakes','battery','suspension','exhaust','ac','transmission'];
+
+/* ---------- x-ray scanner ---------- */
+const svg=$('#carSvg'),stage=$('#stage');
+const L={x:760,y:230,r:125,tx:760,ty:230};let sel=null,hover=false,raf=0,sweeping=false;
+const hs=id=>HS.find(h=>h.id===id)||{x:500,y:220};
+function drawLens(){
+ const {x,y,r}=L;
+ ['#lensC','#lensBg','#ring'].forEach(s=>{const e=$(s);e.setAttribute('cx',x);e.setAttribute('cy',y)});
+ $('#ring2').setAttribute('cx',x);$('#ring2').setAttribute('cy',y);
+ $('#cross').setAttribute('d',`M${x-r-14} ${y}h22M${x+r-8} ${y}h22M${x} ${y-r-14}v22M${x} ${y+r-8}v22M${x-8} ${y}h16M${x} ${y-8}v16`);
+}
+function loop(){
+ const k=sweeping?1:.18;L.x+=(L.tx-L.x)*k;L.y+=(L.ty-L.y)*k;drawLens();
+ if(Math.abs(L.tx-L.x)>.3||Math.abs(L.ty-L.y)>.3)raf=requestAnimationFrame(loop);else raf=0;
+}
+function moveTo(x,y){L.tx=x;L.ty=y;if(RM){L.x=x;L.y=y;drawLens();return}if(!raf)raf=requestAnimationFrame(loop)}
+let sy=0;(function scan(){sy=(sy+2.2)%300;const sl=$('#scanL');if(sl){sl.setAttribute('y',L.y-L.r+sy*(2*L.r/300)-40)}if(!RM)requestAnimationFrame(scan)})();
+$('#hsOut').innerHTML=HS.map(h=>`<g class="hsp" data-id="${h.id}" style="cursor:pointer"><circle cx="${h.x}" cy="${h.y}" r="22" fill="transparent"/><circle cx="${h.x}" cy="${h.y}" r="7" fill="#fff" stroke="#3cc8f0" stroke-width="3"/><circle cx="${h.x}" cy="${h.y}" r="7" fill="none" stroke="#fff" stroke-width="2">${RM?'':'<animate attributeName="r" values="7;20;7" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2.2s" repeatCount="indefinite"/>'}</circle></g>`).join('');
+$('#parts').innerHTML=ORDER.map(id=>`<button class="pchip" data-id="${id}">${PARTS[id].n}</button>`).join('');
+function choose(id,move=true){
+ sel=id;const p=PARTS[id];
+ $$('.pchip').forEach(b=>{b.classList.toggle('on',b.dataset.id===id);b.setAttribute('aria-pressed',b.dataset.id===id)});
+ $('#pcard').innerHTML=`<div><h3>${p.n}</h3><p class="sg">${p.s}</p></div><div class="pr">${money(p.lo)}–${money(p.hi)}<small>${esc(p.f)} · <span class="tag">Demo price</span></small></div><div class="act"><button class="btn red" type="button" data-svc="${esc(p.svc)}">Book ${esc(p.n.toLowerCase())} check</button></div>`;
+ if(move){const h=hs(id);moveTo(h.x,h.y)}
+}
+function toSvg(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:500,y:200}}
+function nearest(p){let best=null,bd=1e9;HS.forEach(h=>{const d=(h.x-p.x)**2+(h.y-p.y)**2;if(d<bd){bd=d;best=h}});return best&&bd<170**2?best.id:null}
+stage.addEventListener('pointermove',e=>{if(sweeping)return;hover=true;$('#scanHint').style.opacity=0;const p=toSvg(e);moveTo(Math.max(40,Math.min(960,p.x)),Math.max(60,Math.min(360,p.y)))});
+stage.addEventListener('pointerleave',()=>{hover=false;if(sel&&!sweeping){const h=hs(sel);moveTo(h.x,h.y)}});
+stage.addEventListener('click',e=>{if(sweeping)return;const p=toSvg(e);const id=nearest(p);$('#scanHint').style.opacity=0;if(id)choose(id,false);moveTo(p.x,p.y)});
+$('#parts').addEventListener('click',e=>{const b=e.target.closest('.pchip');if(b)choose(b.dataset.id)});
+$('#pcard').addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(b)gotoBook(b.dataset.svc)});
+function sweep(){
+ if(RM){choose('engine');return}
+ sweeping=true;const t0=performance.now(),D=2200;
+ (function f(t){const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-(-2*k+2)**2/2;L.x=L.tx=140+e*720;L.y=L.ty=215+Math.sin(k*Math.PI*2)*30;drawLens();if(k<1)requestAnimationFrame(f);else{sweeping=false;choose('engine')}})(t0);
+}
+drawLens();choose('engine',false);{const h=hs('engine');L.x=L.tx=h.x;L.y=L.ty=h.y;drawLens()}
+
+/* ---------- ticker ---------- */
+{const w=['Diagnostics','Brakes','Engine repair','Oil changes','Suspension','A/C & heat','Batteries','Exhaust','Foreign & European','Domestic','Tires & alignment'];const h=w.map(x=>`<span>${x}</span>`).join('');$('#tick').innerHTML=h+h}
+
+/* ---------- gauges + warning lights ---------- */
+function ticks(el,cx,cy,r,n,labels){
+ let h='';
+ for(let i=0;i<=n;i++){const a=(-120+240*i/n)*Math.PI/180,maj=i%2===0,r1=r-(maj?16:9),red=labels&&i>=n-3;
+  h+=`<line x1="${(cx+Math.sin(a)*r1).toFixed(1)}" y1="${(cy-Math.cos(a)*r1).toFixed(1)}" x2="${(cx+Math.sin(a)*r).toFixed(1)}" y2="${(cy-Math.cos(a)*r).toFixed(1)}" stroke="${red?'#ff4a3d':'#cfd5dc'}" stroke-width="${maj?3:1.5}"/>`;
+  if(maj&&labels){const rl=r-30;h+=`<text x="${(cx+Math.sin(a)*rl).toFixed(1)}" y="${(cy-Math.cos(a)*rl+4).toFixed(1)}" text-anchor="middle" fill="#9aa1ab" font-size="12" font-weight="700">${labels[i/2]}</text>`}}
+ el.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r+6}" fill="none" stroke="#3a3f47" stroke-width="2"/>`+h;
+}
+ticks($('#g1'),130,125,100,16,['0','20','40','60','80','100','120','140','160']);
+ticks($('#g2'),390,125,100,16,['0','1','2','3','4','5','6','7','8']);
+ticks($('#ig1'),130,120,92,16,null);ticks($('#ig2'),390,120,92,16,null);
+['#n1','#n2','#ign1','#ign2'].forEach(s=>rot($(s),-120));
+const IC={
+eng:'<path d="M3 10h2V8h3V6h7v2h2l2 3h2v5h-2l-2 2H8l-2-2H5v-2H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+oil:'<path d="M2 10h3l2-2h6l2 2 6-2-6 7H7l-2-3H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 13c-1 1.5-1 2.5 0 3 1-.5 1-1.5 0-3z" fill="currentColor"/>',
+bat:'<rect x="3" y="7" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 5v2M18 5v2M6 13h3M15 13h3M16.5 11.5v3" stroke="currentColor" stroke-width="1.8"/>',
+brk:'<circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v4.5M12 15.2v.6M4 6.5a10 10 0 0 0 0 11M20 6.5a10 10 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+tmp:'<path d="M12 3v10" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15.5" r="2.6" fill="currentColor"/><path d="M12 6h3M12 9h3M3 21q2-1.5 4.5 0t4.5 0 4.5 0 4.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+tir:'<path d="M6 6q-3 6 0 12h12q3-6 0-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 8.5v5M12 15.5v.6M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+abs:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="14.6" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">ABS</text>'};
+const WL=[
+{k:'eng',n:'Check engine',u:'a',ul:'Book soon',d:'The engine computer logged a fault: anything from a loose gas cap to a misfire or a failing sensor. If it flashes, ease off and get it in today.',s:'Diagnostics',rpm:.9},
+{k:'oil',n:'Oil pressure',u:'r',ul:'Stop safely',d:'Oil pressure is low. Driving on it can wreck the engine in minutes. Pull over, shut it off and check the level.',s:'Oil change',rpm:.2},
+{k:'bat',n:'Battery / charging',u:'a',ul:'Book soon',d:'The charging system isn\'t keeping up: a weak battery, worn alternator or loose belt. You may not get another start.',s:'Battery & electrical',rpm:.7},
+{k:'brk',n:'Brake system',u:'r',ul:'Stop safely',d:'Low brake fluid or a hydraulic problem (check the parking brake first). Brakes are not something to wait on.',s:'Brakes',rpm:.5},
+{k:'tmp',n:'Engine temperature',u:'r',ul:'Stop safely',d:'The engine is overheating. Pull over, let it cool and never open a hot radiator cap. Usually coolant, a leak or the thermostat.',s:'Engine repair',rpm:.4},
+{k:'tir',n:'Tire pressure',u:'a',ul:'Check today',d:'One or more tires is low. Check pressures at the next stop; a slow leak or a bad sensor are common culprits.',s:'Tires & alignment',rpm:.8},
+{k:'abs',n:'ABS',u:'a',ul:'Book soon',d:'Anti-lock braking is switched off. Normal brakes still work, but you lose the anti-skid help on wet roads. Often a wheel sensor.',s:'Brakes',rpm:.8}];
+$('#lightsRow').innerHTML=WL.map((l,i)=>`<button class="lt-b" data-i="${i}" aria-label="${l.n}" title="${l.n}"><svg viewBox="0 0 24 24">${IC[l.k]}</svg></button>`).join('');
+function pickL(i){
+ const l=WL[i];
+ $$('.lt-b').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('r',j===i&&l.u==='r');b.setAttribute('aria-pressed',j===i)});
+ $('#readout').innerHTML=`<div class="t"><h3>${l.n}</h3><span class="urg ${l.u}">${l.ul}</span></div><p>${l.d}</p><button type="button" data-svc="${esc(l.s)}">Book a ${esc(l.s.toLowerCase())} visit</button>`;
+ $('#odo').textContent=l.u==='r'?'STOP':'CHECK';rot($('#n2'),-120+l.rpm*66);rot($('#n1'),-120);
+}
+$('#lightsRow').addEventListener('click',e=>{const b=e.target.closest('.lt-b');if(b)pickL(+b.dataset.i)});
+$('#readout').addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(b)gotoBook(b.dataset.svc)});
+let tested=false;
+function selfTest(){
+ if(tested)return;tested=true;
+ if(RM){pickL(0);return}
+ $$('.lt-b').forEach(b=>b.classList.add('flash','on'));rot($('#n1'),120);rot($('#n2'),120);
+ setTimeout(()=>{rot($('#n1'),-120);rot($('#n2'),-90)},900);
+ setTimeout(()=>$$('.lt-b').forEach(b=>b.classList.remove('flash','on')),1300);
+ setTimeout(()=>pickL(0),1700);
+}
+
+/* ---------- services ---------- */
+const S={
+'Maintenance':[['Oil change','Conventional and full synthetic, filter and a multi-point look.'],['Brakes','Pads, rotors, fluid flush and brake inspections.'],['Tires & alignment','Rotation, balancing, alignment and TPMS sensors.'],['Battery & electrical','Testing, replacement, alternators and starters.'],['A/C & heat','Recharge, leak checks, compressors and blowers.'],['Transmission service','Fluid service and shifting problems diagnosed.']],
+'Repairs':[['Diagnostics','Check-engine lights, drivability issues and computer scans.'],['Engine repair','Gaskets, timing belts and chains, misfires and leaks.'],['Suspension & steering','Shocks, struts, ball joints, tie rods and noises.'],['Exhaust','Mufflers, catalytic converters and O2 sensors.'],['Brakes','Grinding, pulsing or a soft pedal tracked down and fixed.'],['Battery & electrical','Shorts, dead batteries and warning lights.']],
+'Foreign & European':[['Engine repair','BMW and Mercedes valve covers, oil leaks and cooling systems.'],['Diagnostics','Brand-specific scans for European warning codes.'],['Brakes','The right pads and rotors for performance cars.'],['Suspension & steering','Control arms and bushings on German cars.'],['Oil change','The oil spec your European car actually calls for.'],['Tires & alignment','Alignment to factory spec after suspension work.']]};
+const tabs=Object.keys(S);let tab=0;
+function drawSvc(){
+ $('#tabs').innerHTML=tabs.map((t,i)=>`<button class="tab${i===tab?' on':''}" role="tab" aria-selected="${i===tab}" data-i="${i}">${t}</button>`).join('');
+ $('#svc').innerHTML=S[tabs[tab]].map(([n,d],i)=>`<button class="sv" style="--i:${i}" data-svc="${esc(n)}"><b>${n}</b><span>${d}</span><em>Book this →</em></button>`).join('');
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){tab=+b.dataset.i;drawSvc()}});
+$('#svc').addEventListener('click',e=>{const b=e.target.closest('.sv');if(b)gotoBook(b.dataset.svc)});
+drawSvc();
+
+/* ---------- booking + repair order ---------- */
+const BS=Object.keys(SV);
+const B={svc:'',veh:0,day:null,slot:''};let step=0;
+const yr=new Date().getFullYear();
+$('#vy').innerHTML='<option value="">Year</option>'+Array.from({length:32},(_,i)=>`<option>${yr+1-i}</option>`).join('');
+const roNo=10000+Math.floor(Math.random()*89999);$('#roNo').textContent='No. '+roNo;
+$('#bc').innerHTML=Array.from({length:46},(_,i)=>`<i style="width:${[1,2,3,1,4,2][(i*7+roNo)%6]}px"></i>`).join('');
+function drawB(){
+ $('#bsvc').innerHTML=BS.map(s=>`<button type="button" class="chip${s===B.svc?' on':''}" data-s="${esc(s)}">${s}</button>`).join('');
+ $('#bveh').innerHTML=VEH.map((v,i)=>`<button type="button" class="chip${i===B.veh?' on':''}" data-v="${i}">${v[0]}</button>`).join('');
+}
+$('#bsvc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){B.svc=b.dataset.s;drawB();ro();$('#err').textContent=''}});
+$('#bveh').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){B.veh=+b.dataset.v;drawB();ro()}});
+const DAYS=[];{let d=new Date();d.setHours(12,0,0,0);while(DAYS.length<12){d=new Date(d.getTime()+864e5);if(d.getDay()!==0)DAYS.push(new Date(d))}}
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+function slotsFor(d){const sat=d.getDay()===6,out=[];for(let m=510;m<=(sat?840:990);m+=60){const h=Math.floor(m/60),mm=m%60;out.push(`${(h+11)%12+1}:${mm?'30':'00'} ${h<12?'am':'pm'}`)}return out}
+function drawDays(){
+ $('#days').innerHTML=DAYS.map((d,i)=>`<button type="button" class="day${B.day===i?' on':''}" data-i="${i}"><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-US',{month:'short'})}</small></button>`).join('');
+ if(B.day===null){$('#slots').innerHTML='<p style="opacity:.7;margin:0">Choose a day to see open times.</p>';return}
+ const d=DAYS[B.day];
+ $('#slots').innerHTML=slotsFor(d).map((t,i)=>{const taken=(d.getDate()*7+i*3)%5===0;return `<button type="button" class="slot${B.slot===t?' on':''}" data-t="${t}" ${taken?'disabled aria-label="'+t+' taken"':''}>${t}</button>`}).join('');
+}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){B.day=+b.dataset.i;B.slot='';drawDays();ro()}});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b&&!b.disabled){B.slot=b.dataset.t;drawDays();ro();$('#err').textContent=''}});
+let last={};
+function ro(){
+ const car=[$('#vy').value,$('#vm').value.trim(),$('#vmo').value.trim()].filter(Boolean).join(' ');
+ const rows=[['Date',new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})],['Service',B.svc||'–'],['Vehicle',(car||'–')+(B.svc?` · ${VEH[B.veh][0]}`:'')],['Appointment',B.day!==null&&B.slot?`${fmt(DAYS[B.day])}, ${B.slot}`:'–'],['Customer',$('#cn').value.trim()||'–'],['Phone',$('#cp').value.trim()||'–']];
+ $('#roDl').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd class="${last[k]!==undefined&&last[k]!==v?'fill':''}">${esc(v)}</dd>`).join('');
+ rows.forEach(([k,v])=>last[k]=v);
+ const p=SV[B.svc],m=VEH[B.veh][1];
+ $('#roEst').textContent=p?`${money(Math.round(p[0]*m/5)*5)}–${money(Math.round(p[1]*m/5)*5)}`:(B.svc?'Quoted on inspection':'–');
+}
+['#vy','#vm','#vmo','#cn','#cp'].forEach(s=>$(s).addEventListener('input',ro));
+function show(){
+ $$('.stp').forEach(s=>s.classList.toggle('on',+s.dataset.s===step));
+ $$('.prog i').forEach((p,i)=>p.classList.toggle('on',i<=Math.min(step,3)));
+ $('#bnav').style.display=step===4?'none':'flex';
+ $('#back').style.visibility=step===0?'hidden':'visible';
+ $('#fwd').textContent=step===3?'Confirm booking':'Next';
+ $('#err').textContent='';
+ $('#ro').classList.toggle('ok',step===4);
+}
+function valid(){
+ if(step===0&&!B.svc)return'Pick a service to continue.';
+ if(step===1&&(!$('#vy').value||!$('#vm').value.trim()))return'Add at least the year and make.';
+ if(step===2&&(B.day===null||!B.slot))return'Choose a day and an open time.';
+ if(step===3){if(!$('#cn').value.trim())return'Add your name.';if($('#cp').value.replace(/\D/g,'').length<10)return'Add a 10-digit phone number.'}
+ return'';
+}
+$('#bk').addEventListener('submit',e=>{e.preventDefault();const m=valid();if(m){$('#err').textContent=m;return}step++;ro();show();if(step===4&&innerWidth<960)$('#ro').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+$('#back').addEventListener('click',()=>{step=Math.max(0,step-1);show()});
+$('#again').addEventListener('click',()=>{step=0;Object.assign(B,{svc:'',veh:0,day:null,slot:''});$('#bk').reset();last={};drawB();drawDays();ro();show()});
+function gotoBook(s){if(BS.includes(s))B.svc=s;else{B.svc='Something else';$('#cx').value=s}drawB();ro();step=0;show();$('#book').scrollIntoView({behavior:RM?'auto':'smooth'})}
+drawB();drawDays();ro();show();
+
+/* ---------- reviews ---------- */
+$('#bars').innerHTML=[[5,39],[4,6],[3,3],[2,3],[1,2]].map(([s,c])=>`<div class="bar"><span>${s}★</span><div><i style="--w:${(c/53*100).toFixed(1)}%"></i></div><span>${c}</span></div>`).join('');
+const qr=$('#qrow');const qstep=d=>{const c=qr.querySelector('.q');qr.scrollBy({left:d*(c?c.offsetWidth+16:300),behavior:RM?'auto':'smooth'})};
+$('#qp').addEventListener('click',()=>qstep(-1));$('#qn').addEventListener('click',()=>qstep(1));
+
+/* ---------- hours + open now ---------- */
+const H=[['Sunday',null],['Monday',[510,1050]],['Tuesday',[510,1050]],['Wednesday',[510,1050]],['Thursday',[510,1050]],['Friday',[510,1050]],['Saturday',[510,900]]];
+const t12=m=>`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')} ${m<720?'am':'pm'}`;
+let now=new Date();try{now=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}))}catch(e){}const td=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===td?'today':''}"><td>${H[i][0]}${i===td?' · today':''}</td><td>${H[i][1]?t12(H[i][1][0])+' – '+t12(H[i][1][1]):'Closed'}</td></tr>`).join('');
+{const h=H[td][1],o=h&&mins>=h[0]&&mins<h[1],el=$('#openNow');el.textContent=o?`Open · closes ${t12(h[1])}`:'Closed now';el.classList.toggle('closed',!o)}
+
+/* ---------- deck ---------- */
+const track=$('#track'),slides=$$('.slide');let cur=-1;
+function count(el){const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0);if(RM){el.textContent=to.toFixed(dec);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),e=1-(1-k)**3;el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)}
+function mark(){
+ const i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));if(i===cur)return;cur=i;
+ slides.forEach((s,j)=>s.classList.toggle('act',j===i));
+ slides[i].querySelectorAll('[data-count]').forEach(count);
+ $('#dprog').style.width=((i+1)/slides.length*100)+'%';$('#dcount').textContent=`${i+1} / ${slides.length}`;
+ $('#prev').disabled=i===0;$('#next').disabled=i===slides.length-1;
+}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:RM?'auto':'smooth'})}
+track.addEventListener('scroll',()=>requestAnimationFrame(mark));
+$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+addEventListener('keydown',e=>{if($('#deck').classList.contains('hide'))return;if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',()=>{if(!$('#deck').classList.contains('hide'))track.scrollLeft=cur*track.clientWidth});
+mark();
+/* compare slider */
+$('#cmpR').addEventListener('input',e=>$('#cmp').style.setProperty('--x',e.target.value+'%'));
+/* roi */
+function roi(){
+ const t=+$('#rT').value,c=+$('#rC').value,v=t*c;
+ $('#oT').textContent=money(t);$('#oC').textContent=c;$('#roiN').textContent=money(v);
+ $('#roiX').textContent=`That's ${Math.round(v/60)}× the $60 monthly.`;
+ $('#v1').style.height=Math.max(20,Math.min(100,v/3000*100))+'%';$('#v1').textContent=money(v);
+ ['#rT','#rC'].forEach(s=>{const r=$(s);r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+}
+$('#rT').addEventListener('input',roi);$('#rC').addEventListener('input',roi);roi();
+
+/* ---------- engine sound ---------- */
+let sound=true;
+$('#snd').addEventListener('click',()=>{sound=!sound;$('#snd').textContent=sound?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',sound)});
+function engine(){
+ if(!sound)return;
+ try{
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),t=c.currentTime;
+  const out=c.createGain();out.gain.value=.5;out.connect(c.destination);
+  const nb=c.createBuffer(1,c.sampleRate*.6,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.sin(i/c.sampleRate*2*Math.PI*9)>0?1:.2);
+  const n=c.createBufferSource();n.buffer=nb;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=260;bp.Q.value=1.2;const ng=c.createGain();ng.gain.setValueAtTime(.0001,t);ng.gain.exponentialRampToValueAtTime(.5,t+.05);ng.gain.exponentialRampToValueAtTime(.0001,t+.6);n.connect(bp).connect(ng).connect(out);n.start(t);
+  const o1=c.createOscillator(),o2=c.createOscillator();o1.type='sawtooth';o2.type='square';
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.Q.value=4;const g=c.createGain();
+  [[o1,1],[o2,.5]].forEach(([o,m])=>{o.frequency.setValueAtTime(30*m,t+.45);o.frequency.exponentialRampToValueAtTime(140*m,t+1.05);o.frequency.exponentialRampToValueAtTime(52*m,t+1.9);o.frequency.setValueAtTime(52*m,t+3);o.connect(lp)});
+  lp.frequency.setValueAtTime(300,t+.45);lp.frequency.exponentialRampToValueAtTime(1600,t+1.05);lp.frequency.exponentialRampToValueAtTime(420,t+1.9);
+  g.gain.setValueAtTime(.0001,t+.45);g.gain.exponentialRampToValueAtTime(.35,t+.6);g.gain.setValueAtTime(.35,t+1.1);g.gain.exponentialRampToValueAtTime(.16,t+1.9);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);
+  lp.connect(g).connect(out);o1.start(t+.45);o2.start(t+.45);o1.stop(t+3.3);o2.stop(t+3.3);
+ }catch(e){}
+}
+
+/* ---------- ignition -> door -> site ---------- */
+let busy=false;
+function toIgnition(){$('#deck').classList.add('hide');$('#ign').classList.remove('hide','fade','lit');$('#startBtn').classList.remove('on');$('#ignT').classList.remove('show');rot($('#ign1'),-120);rot($('#ign2'),-120);$('#startBtn').focus({preventScroll:true})}
+function openSite(){
+ $('#ign').classList.add('hide');document.body.classList.remove('lock');scrollTo(0,0);busy=false;
+ const door=$('#door');
+ if(RM){door.classList.add('hide');selfTest();sweep();return}
+ door.classList.remove('hide','up');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>door.classList.add('up')));
+ setTimeout(()=>{door.classList.add('hide');door.classList.remove('up')},1500);
+ setTimeout(sweep,900);
+}
+function ignite(){
+ if(busy)return;busy=true;engine();
+ if(RM){openSite();return}
+ $('#startBtn').classList.add('on');
+ setTimeout(()=>{rot($('#ign1'),120);rot($('#ign2'),120);$('#ign').classList.add('lit')},450);
+ setTimeout(()=>{rot($('#ign1'),-120);rot($('#ign2'),-80);$('#ignT').classList.add('show')},1350);
+ setTimeout(()=>{$('#door').classList.remove('hide','up');$('#ign').classList.add('fade')},2500);
+ setTimeout(openSite,3100);
+}
+$('#startBtn').addEventListener('click',ignite);
+$('#skip').addEventListener('click',toIgnition);
+$('#toSite').addEventListener('click',()=>{toIgnition();ignite()});
+$('#reopen').addEventListener('click',()=>{document.body.classList.add('lock');$('#deck').classList.remove('hide');cur=-1;track.scrollLeft=0;mark()});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.closest('#lights'))selfTest()}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+if(location.hash==='#site'){$('#deck').classList.add('hide');document.body.classList.remove('lock');sweep()}
+}
+</script>
+</body>
+</html>
