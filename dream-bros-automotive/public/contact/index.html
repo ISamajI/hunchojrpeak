@@ -32,6 +32,7 @@
 </head>
 <body class="page-contact">
 
+
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="site-header__inner">
@@ -46,7 +47,7 @@
       </ul>
     </nav>
     <div class="site-header__cta">
-      <a class="site-header__phone" href="tel:+13057481633"><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>(305) 748-1633</span></a>
+      <a class="site-header__phone" href="tel:+13057481633" aria-label="Call (305) 748-1633"><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>(305) 748-1633</span></a>
       <a class="btn btn--primary btn--sm" href="../contact/" ><span>Book Now</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
@@ -70,7 +71,7 @@
     <span><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open daily, 9 AM – 6 PM</span>
   </div>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="page-hero page-hero--short">
   <div class="page-hero__media" aria-hidden="true"><img class="" src="../assets/img/stock/headlight-800.webp" srcset="../assets/img/stock/headlight-800.webp 800w, ../assets/img/stock/headlight-1600.webp 1600w" sizes="100vw" width="2200" height="1467" alt="Front corner of a black BMW in low light, its blue-tinted laser headlight glowing beside the kidney grille and bonnet badge" fetchpriority="high" decoding="async" style="background-color:#181c20;object-position:45% 70%"></div>
   <div class="wrap page-hero__inner">
@@ -84,7 +85,16 @@
 <section class="section booking">
   <div class="wrap booking__grid">
     <div data-reveal>
-      <div class="booking__card"><form class="form" data-booking novalidate>
+      <div class="booking__card"><noscript><div class="form__nojs">
+        <h2 class="display display--sm">Book by phone, email or online</h2>
+        <p>The request form needs JavaScript, which is turned off in your browser. You can still reach us directly:</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tel:+13057481633"><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Call (305) 748-1633</span></a>
+          <a class="btn btn--light" href="mailto:dreambrosautomotive@gmail.com"><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><span>Email us</span></a>
+          <a class="btn btn--ghost" href="https://dreambrosautomotive.setmore.com/" rel="noopener"><span>Book online with Setmore</span></a>
+        </div>
+      </div></noscript><form class="form" data-booking novalidate>
+        <input type="hidden" name="size" data-sizes="{&quot;sedan&quot;:&quot;Sedan / coupe&quot;,&quot;suv&quot;:&quot;SUV&quot;,&quot;truck&quot;:&quot;Truck&quot;,&quot;xl&quot;:&quot;3-row van / big truck&quot;}">
         <ol class="form__progress" aria-label="Progress">
           <li class="is-active" data-step-dot><span>1</span>Vehicle</li>
           <li data-step-dot><span>2</span>Service</li>
@@ -110,7 +120,7 @@
               <option value="classic">Classic Detail</option><option value="luxury">Luxury / High-End Detail</option><option value="supreme">Supreme Deep Detail</option><option value="shampoo">Dream Wash Interior Shampoo</option><option value="wax">Wash &amp; Wax Protection</option><option value="full">Full Package</option><option value="extreme">Extreme Detailing</option><option value="tint">Window tinting (ask if available)</option><option value="hotel">Hotel Service</option><option value="tire">Mobile Flat Tire Repair</option><option value="mechanic">Mobile Mechanic Estimate</option><option value="unsure">Not sure yet, please advise</option>
             </select><p class="field__err" aria-live="polite"></p></div>
           <div class="form__row">
-            <div class="field"><label for="f-date">Preferred appointment date</label><input id="f-date" name="preferred_date" type="date" required data-msg="Choose a preferred date, today or later."><p class="field__hint">Open daily, 9 AM to 6 PM</p><p class="field__err" aria-live="polite"></p></div>
+            <div class="field"><label for="f-date">Preferred appointment date</label><input id="f-date" name="preferred_date" type="date" required aria-describedby="f-date-hint" data-msg="Choose a preferred date between today and 12 months from now."><p class="field__hint" id="f-date-hint">Open daily, 9 AM to 6 PM</p><p class="field__err" aria-live="polite"></p></div>
             <div class="field"><label for="f-where">Where will the car be? <span class="opt">optional</span></label><input id="f-where" name="location" type="text" autocomplete="off" placeholder="Brickell, home garage"></div>
           </div>
           <div class="field"><label for="f-notes">Additional information <span class="opt">optional</span></label><textarea id="f-notes" name="notes" rows="3" placeholder="Pet hair, stains, preferred time of day..."></textarea></div>
@@ -124,12 +134,12 @@
             <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(305) 555-0123" required data-msg="Enter a phone number with at least 10 digits."><p class="field__err" aria-live="polite"></p></div>
             <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-msg="Enter an email address like name@example.com."><p class="field__err" aria-live="polite"></p></div>
           </div>
-          <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="hp" aria-hidden="true"><input name="hp_field" type="text" tabindex="-1" autocomplete="new-password"></div>
           <p class="fineprint">We use these details only to reply about your appointment. See our <a href="../privacy/">privacy policy</a>.</p>
           <div class="form__actions"><button type="button" class="btn btn--ghost" data-back><span>Back</span></button><button type="submit" class="btn btn--primary" data-submit><span>Review my request</span><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </fieldset>
 
-        <div class="form__step form__done" data-done hidden tabindex="-1">
+        <div class="form__step form__done" data-done role="status" hidden tabindex="-1">
           <span class="form__done-ic"><svg class="ic " viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
           <h2 class="display display--sm" data-done-title>Your request is ready to send</h2>
           <p data-done-text>This site does not have a booking system connected yet, so nothing has been sent. Choose how to send your request and it will open pre-written, ready to go.</p>

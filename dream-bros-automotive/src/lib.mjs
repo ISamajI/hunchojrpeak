@@ -17,6 +17,7 @@ const ICONS = {
   tiktok: '<path d="M14 4v10.500a3.500 3.500 0 1 1-3.500-3.500M14 4c.4 2.600 2 4.200 4.500 4.500"/>',
   calendar: '<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  reset: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>',
   chevL: '<path d="M15 5l-7 7 7 7"/>',
   chevR: '<path d="M9 5l7 7-7 7"/>',
   drag: '<path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/>',
@@ -143,7 +144,7 @@ function header(ctx) {
       </ul>
     </nav>
     <div class="site-header__cta">
-      <a class="site-header__phone" href="tel:${config.phone.e164}">${icon('phone')}<span>${config.phone.display}</span></a>
+      <a class="site-header__phone" href="tel:${config.phone.e164}" aria-label="Call ${config.phone.display}">${icon('phone')}<span>${config.phone.display}</span></a>
       ${btn(ctx, { to: 'contact/', label: 'Book Now', kind: 'primary btn--sm', ic: '' })}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
@@ -319,14 +320,14 @@ export function reviewsBlock(ctx, reviews) {
         ${eyebrow('Customer reviews')}
         <h2 id="reviews-h" class="display display--lg">Word gets around.</h2>
       </div>
-      ${r.show ? `<div class="rating" aria-label="Rated ${r.value} out of 5 from ${r.count} reviews">
+      ${r.show ? `<div class="rating" role="img" aria-label="Rated ${r.value} out of 5 from ${r.count} reviews">
         <span class="rating__value">${r.value}</span>
         <span class="rating__stars" aria-hidden="true">${icon('star').repeat(5)}</span>
         <span class="rating__meta">${r.count} reviews · ${r.source}, ${r.checked}</span>
       </div>` : ''}
     </div>
     <div class="carousel" data-carousel>
-      <div class="carousel__track" tabindex="0" aria-label="Customer reviews" data-carousel-track>
+      <div class="carousel__track" role="region" tabindex="0" aria-label="Customer reviews" data-carousel-track>
         ${reviews
           .map(
             (rv) => `<figure class="review">
@@ -350,9 +351,10 @@ export function reviewsBlock(ctx, reviews) {
 export function layout(ctx, body) {
   return `${head(ctx)}
 <body class="page-${ctx.page.id}">
+${ctx.preview ? '<p style="position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;margin:0;padding:8px 14px;width:max-content;max-width:calc(100vw - 24px);background:#ffd34d;color:#111;font:600 12px/1.3 Inter,system-ui,sans-serif;border-radius:100px;box-shadow:0 6px 24px rgba(0,0,0,.6);text-align:center">Preview concept by LTGPEAK. Not the official Dream Bros Automotive website.</p>' : ''}
 ${ctx.page.intro ? ctx.page.intro(ctx) : ''}
 ${header(ctx)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer(ctx)}

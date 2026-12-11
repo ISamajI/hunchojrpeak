@@ -30,6 +30,12 @@ if (existsSync(join(ROOT, 'src/static'))) cpSync(join(ROOT, 'src/static'), OUT, 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [];
 
+if (preview) {
+  // The preview host cannot serve .glb: ship the model as base64 inside JSON instead.
+  const glb = join(OUT, 'assets/models/coupe.glb');
+  writeFileSync(join(OUT, 'assets/models/coupe.json'), JSON.stringify({ glb: readFileSync(glb).toString('base64') }));
+  rmSync(glb);
+}
 for (const page of pages) {
   if (page.noindexIf && config.needsConfirmation[page.noindexIf]) page.noindex = true;
   const ctx = makeCtx({ config, images, credits, preview, page });

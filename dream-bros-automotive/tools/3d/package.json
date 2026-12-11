@@ -1,0 +1,17 @@
+{
+  "name": "dream-bros-3d-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tools that rebuild the 3D tint configurator bundle and model. The site itself has no runtime npm dependencies.",
+  "scripts": {
+    "build": "esbuild tint3d.src.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=../../src/assets/js/tint3d.js",
+    "model": "node optimize-model.mjs source/CarConcept.glb ../../src/assets/models/coupe.glb"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.0.0",
+    "esbuild": "^0.25.0",
+    "meshoptimizer": "^0.22.0",
+    "sharp": "^0.33.0",
+    "three": "0.187.0"
+  }
+}

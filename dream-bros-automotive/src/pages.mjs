@@ -1,5 +1,6 @@
 import { esc, icon, btn, eyebrow, cta, pageHero, faq, faqSchema, businessSchema, reviewsBlock } from './lib.mjs';
-import { priceGuide, tintSimulator, compare, steps, marquee } from './components.mjs';
+import { priceGuide, compare, steps, marquee } from './components.mjs';
+import { tintConfigurator } from './configurator.mjs';
 import { packages, mobileExtras, reviews, detailingFaq, tintFaq, whyUs, extraFeeNote, valuablesNote, vehicleSizes } from './data/content.mjs';
 
 const area = (c) => c.serviceArea.join(' and ');
@@ -9,7 +10,7 @@ const area = (c) => c.serviceArea.join(' and ');
 const intro = (ctx) => `<div class="intro" data-intro aria-hidden="true">
   <div class="intro__beam"></div>
   <div class="intro__lights"><i></i><i></i></div>
-  <div class="intro__logo" style="--logo-mask:url('${ctx.asset('img/brand/logo-white-900.webp')}')">
+  <div class="intro__logo">
     <img src="${ctx.asset('img/brand/logo-on-dark-900.webp')}" width="900" height="260" alt="">
     <span class="intro__shine"></span>
   </div>
@@ -46,7 +47,7 @@ const galleryTile = (ctx, g, i, { sizes = '(min-width: 900px) 33vw, 50vw' } = {}
 const lightbox = () => `<dialog class="lightbox" data-lightbox-dialog aria-label="Photo viewer">
   <button type="button" class="round-btn lightbox__close" data-lightbox-close aria-label="Close photo viewer">${icon('close')}</button>
   <button type="button" class="round-btn lightbox__prev" data-lightbox-prev aria-label="Previous photo">${icon('chevL')}</button>
-  <figure><img alt="" data-lightbox-img><figcaption data-lightbox-cap></figcaption></figure>
+  <figure><img alt="" data-lightbox-img><figcaption data-lightbox-cap aria-live="polite"></figcaption></figure>
   <button type="button" class="round-btn lightbox__next" data-lightbox-next aria-label="Next photo">${icon('chevR')}</button>
 </dialog>`;
 
@@ -455,11 +456,11 @@ ${pending ? `<div class="wrap"><p class="notice">${ctx.tag('Owner to confirm')} 
 <section class="section" id="simulator" aria-labelledby="sim-h">
   <div class="wrap">
     <div class="section__head" data-reveal>
-      ${eyebrow('Shade simulator')}
+      ${eyebrow('3D tint configurator')}
       <h2 id="sim-h" class="display display--lg">See the shade before you choose.</h2>
-      <p class="lede">Drag the sliders to change the front and rear glass. Anything darker than Florida allows is flagged.</p>
+      <p class="lede">Turn the car, pick a shade and watch the glass change. Anything darker than Florida allows is flagged.</p>
     </div>
-    <div data-reveal>${tintSimulator(ctx)}</div>
+    <div data-reveal>${tintConfigurator(ctx)}</div>
   </div>
 </section>
 
@@ -541,6 +542,7 @@ const gallery = {
     <div class="filters" role="group" aria-label="Filter photos" data-filters>
       ${cats.map(([id, label], i) => `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${id}" aria-pressed="${i === 0}">${label}</button>`).join('')}
     </div>
+    <p class="sr-only" role="status" data-filter-status></p>
     <div class="mosaic mosaic--full" data-gallery>
       ${galleryItems.map((g, i) => galleryTile(ctx, g, i)).join('\n      ')}
     </div>
@@ -683,7 +685,16 @@ const contact = {
 <section class="section booking">
   <div class="wrap booking__grid">
     <div data-reveal>
-      <div class="booking__card"><form class="form" data-booking novalidate>
+      <div class="booking__card"><noscript><div class="form__nojs">
+        <h2 class="display display--sm">Book by phone, email or online</h2>
+        <p>The request form needs JavaScript, which is turned off in your browser. You can still reach us directly:</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tel:${c.phone.e164}">${icon('phone')}<span>Call ${c.phone.display}</span></a>
+          <a class="btn btn--light" href="mailto:${c.email}">${icon('mail')}<span>Email us</span></a>
+          ${c.booking.onlineUrl ? `<a class="btn btn--ghost" href="${c.booking.onlineUrl}" rel="noopener"><span>Book online with Setmore</span></a>` : ''}
+        </div>
+      </div></noscript><form class="form" data-booking novalidate>
+        <input type="hidden" name="size" data-sizes="${esc(JSON.stringify(Object.fromEntries(vehicleSizes.map((v) => [v.id, v.label]))))}">
         <ol class="form__progress" aria-label="Progress">
           <li class="is-active" data-step-dot><span>1</span>Vehicle</li>
           <li data-step-dot><span>2</span>Service</li>
@@ -709,7 +720,7 @@ const contact = {
               ${serviceOptions.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}
             </select><p class="field__err" aria-live="polite"></p></div>
           <div class="form__row">
-            <div class="field"><label for="f-date">Preferred appointment date</label><input id="f-date" name="preferred_date" type="date" required data-msg="Choose a preferred date, today or later."><p class="field__hint">Open daily, 9 AM to 6 PM</p><p class="field__err" aria-live="polite"></p></div>
+            <div class="field"><label for="f-date">Preferred appointment date</label><input id="f-date" name="preferred_date" type="date" required aria-describedby="f-date-hint" data-msg="Choose a preferred date between today and 12 months from now."><p class="field__hint" id="f-date-hint">Open daily, 9 AM to 6 PM</p><p class="field__err" aria-live="polite"></p></div>
             <div class="field"><label for="f-where">Where will the car be? <span class="opt">optional</span></label><input id="f-where" name="location" type="text" autocomplete="off" placeholder="Brickell, home garage"></div>
           </div>
           <div class="field"><label for="f-notes">Additional information <span class="opt">optional</span></label><textarea id="f-notes" name="notes" rows="3" placeholder="Pet hair, stains, preferred time of day..."></textarea></div>
@@ -723,12 +734,12 @@ const contact = {
             <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(305) 555-0123" required data-msg="Enter a phone number with at least 10 digits."><p class="field__err" aria-live="polite"></p></div>
             <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-msg="Enter an email address like name@example.com."><p class="field__err" aria-live="polite"></p></div>
           </div>
-          <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="hp" aria-hidden="true"><input name="hp_field" type="text" tabindex="-1" autocomplete="new-password"></div>
           <p class="fineprint">We use these details only to reply about your appointment. See our <a href="${ctx.href('privacy/')}">privacy policy</a>.</p>
           <div class="form__actions"><button type="button" class="btn btn--ghost" data-back><span>Back</span></button><button type="submit" class="btn btn--primary" data-submit><span>Review my request</span>${icon('arrow')}</button></div>
         </fieldset>
 
-        <div class="form__step form__done" data-done hidden tabindex="-1">
+        <div class="form__step form__done" data-done role="status" hidden tabindex="-1">
           <span class="form__done-ic">${icon('check')}</span>
           <h2 class="display display--sm" data-done-title>Your request is ready to send</h2>
           <p data-done-text>This site does not have a booking system connected yet, so nothing has been sent. Choose how to send your request and it will open pre-written, ready to go.</p>

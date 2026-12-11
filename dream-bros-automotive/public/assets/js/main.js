@@ -59,8 +59,11 @@
     var toggle = $('[data-menu-toggle]');
     var menu = $('[data-menu]');
     if (!toggle || !menu) return;
+    // Everything behind the open menu is inert, so focus stays in the header and menu.
+    var behind = $$('main, .site-footer, .dock');
     function set(open) {
       toggle.setAttribute('aria-expanded', String(open));
+      behind.forEach(function (el) { el.inert = open; });
       document.body.classList.toggle('menu-open', open);
       document.body.style.overflow = open ? 'hidden' : '';
       if (open) {
@@ -185,47 +188,11 @@
     render(false);
   });
 
-  /* ── Tint simulator ── */
-  $$('[data-tint]').forEach(function (root) {
-    var STOPS = [70, 50, 35, 20, 15, 5];
-    var LIMIT = { sedan: { front: 28, rear: 15 }, mpv: { front: 28, rear: 6 } };
-    function render() {
-      var type = ($('input[name="tint-type"]:checked', root) || {}).value || 'sedan';
-      ['front', 'rear'].forEach(function (id) {
-        var range = $('[data-tint-range="' + id + '"]', root);
-        var vlt = STOPS[+range.value];
-        $('[data-tint-film="' + id + '"]', root).setAttribute('opacity', (0.97 - (vlt / 100) * 0.92).toFixed(3));
-        $('[data-tint-out="' + id + '"]', root).textContent = vlt + '%';
-        range.setAttribute('aria-valuetext', vlt + ' percent light transmission');
-        var limit = LIMIT[type][id], ok = vlt > limit, legal = $('[data-tint-legal="' + id + '"]', root);
-        legal.classList.toggle('is-over', !ok);
-        legal.textContent = ok
-          ? 'Within Florida’s limit for these windows (must let in more than ' + limit + '%).'
-          : 'Darker than Florida allows here. These windows must let in more than ' + limit + '%.';
-      });
-    }
-    root.addEventListener('input', render);
-    root.addEventListener('change', render);
-    render();
-    // Play once so the idea is obvious without touching anything.
-    if (!reduced && 'IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting) return;
-        io.disconnect();
-        var r = $('[data-tint-range="rear"]', root), seq = [0, 1, 2, 3, 4, 5, 4, 3], i = 0, touched = false;
-        root.addEventListener('pointerdown', function () { touched = true; }, { once: true });
-        root.addEventListener('keydown', function () { touched = true; }, { once: true });
-        (function step() { if (touched || i >= seq.length) return; r.value = seq[i++]; render(); setTimeout(step, 330); })();
-      }, { threshold: 0.5 });
-      io.observe(root);
-    }
-  });
-
   /* ── Before / after ── */
   $$('[data-compare]').forEach(function (root) {
     var range = $('[data-compare-range]', root), cap = $('figcaption', root);
     function size() { if (cap) root.style.setProperty('--cap', cap.offsetHeight + 'px'); }
-    function set() { root.style.setProperty('--pos', range.value + '%'); }
+    function set() { root.style.setProperty('--pos', range.value + '%'); range.setAttribute('aria-valuetext', range.value + '% before'); }
     range.addEventListener('input', set);
     window.addEventListener('resize', size);
     size(); set();
@@ -255,6 +222,8 @@
         var cat = b.getAttribute('data-filter');
         $$('[data-filter]', filters).forEach(function (o) { var on = o === b; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', String(on)); });
         $$('[data-gallery] .tile').forEach(function (t) { t.classList.toggle('is-filtered', cat !== 'all' && t.getAttribute('data-cat') !== cat); t.classList.add('is-in'); });
+        var status = $('[data-filter-status]'), n = $$('[data-gallery] .tile:not(.is-filtered)').length;
+        if (status) status.textContent = n + (n === 1 ? ' photo shown' : ' photos shown');
       });
     }
     var dialog = $('[data-lightbox-dialog]');
@@ -276,13 +245,14 @@
       opener = t;
       show(tiles().indexOf(t));
       dialog.showModal();
+      document.body.style.overflow = 'hidden';
     });
     $('[data-lightbox-close]', dialog).addEventListener('click', function () { dialog.close(); });
     $('[data-lightbox-prev]', dialog).addEventListener('click', function () { show(current - 1); });
     $('[data-lightbox-next]', dialog).addEventListener('click', function () { show(current + 1); });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'ArrowRight') show(current + 1); });
-    dialog.addEventListener('close', function () { if (opener) opener.focus(); });
+    dialog.addEventListener('close', function () { document.body.style.overflow = ''; if (opener) opener.focus(); });
     var sx = null;
     dialog.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     dialog.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1)); sx = null; });
@@ -313,9 +283,18 @@
     var svc = params.get('service');
     var sel = form.elements.service;
     if (svc && sel && $('option[value="' + svc.replace(/[^a-z]/g, '') + '"]', sel)) sel.value = svc;
+    // Vehicle size chosen in the price guide travels along in a hidden field.
+    var sizeInput = form.elements.size, sizes = {};
+    try { sizes = JSON.parse(sizeInput.getAttribute('data-sizes')) || {}; } catch (e) {}
+    var size = params.get('size');
+    if (sizeInput && size && Object.prototype.hasOwnProperty.call(sizes, size)) sizeInput.value = size;
     var dateInput = form.elements.preferred_date;
     var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    if (dateInput) dateInput.min = today.toISOString().slice(0, 10);
+    if (dateInput) {
+      dateInput.min = today.toISOString().slice(0, 10);
+      var latest = new Date(today); latest.setMonth(latest.getMonth() + 12);
+      dateInput.max = latest.toISOString().slice(0, 10);
+    }
     var submitBtn = $('[data-submit]', form);
     if (endpoint && submitBtn) $('span', submitBtn).textContent = 'Send my request';
 
@@ -325,15 +304,15 @@
       else if (field.name === 'vehicle_year') { var y = +v; ok = /^\d{4}$/.test(v) && y >= 1950 && y <= +field.getAttribute('data-max-year'); }
       else if (field.name === 'phone') ok = v.replace(/\D/g, '').length >= 10;
       else if (field.name === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-      else if (field.name === 'preferred_date') ok = !!v && (!field.min || v >= field.min);
+      else if (field.name === 'preferred_date') ok = /^\d{4}-\d{2}-\d{2}$/.test(v) && (!field.min || v >= field.min) && (!field.max || v <= field.max);
       var wrap = field.closest('.field'), msg = wrap && $('.field__err', wrap);
       if (wrap) wrap.classList.toggle('has-error', !ok);
       field.setAttribute('aria-invalid', String(!ok));
-      if (msg) { msg.textContent = ok ? '' : field.getAttribute('data-msg') || 'Please check this field.'; if (!msg.id) msg.id = field.id + '-err'; field.setAttribute('aria-describedby', msg.id); }
+      if (msg) { msg.textContent = ok ? '' : field.getAttribute('data-msg') || 'Please check this field.'; if (!msg.id) msg.id = field.id + '-err'; var hint = $('.field__hint', wrap); field.setAttribute('aria-describedby', (hint && hint.id ? hint.id + ' ' : '') + msg.id); }
       return ok;
     }
     function validateStep(i) {
-      var bad = $$('input, select, textarea', steps[i]).filter(function (f) { return f.name !== 'company' && (f.required || f.value) && !validate(f); });
+      var bad = $$('input, select, textarea', steps[i]).filter(function (f) { return f.name !== 'hp_field' && (f.required || f.value) && !validate(f); });
       errBox.hidden = !bad.length;
       if (bad.length) { errBox.textContent = bad.length === 1 ? 'One field needs attention before you continue.' : bad.length + ' fields need attention before you continue.'; bad[0].focus(); }
       return !bad.length;
@@ -355,7 +334,16 @@
       else if (e.target.closest('[data-copy]')) {
         var b = e.target.closest('[data-copy]'), text = $('[data-summary]', form).textContent;
         var ok = function () { $('span', b).textContent = 'Copied'; setTimeout(function () { $('span', b).textContent = 'Copy details'; }, 2000); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () {});
+        // No clipboard access: select the text so it can be copied by hand.
+        var manual = function () {
+          var range = document.createRange(), s = window.getSelection();
+          range.selectNodeContents($('[data-summary]', form));
+          s.removeAllRanges(); s.addRange(range);
+          $('span', b).textContent = 'Press Ctrl+C to copy';
+          setTimeout(function () { $('span', b).textContent = 'Copy details'; }, 4000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, manual);
+        else manual();
       }
     });
     // Clear an error as soon as the field is corrected. Done while typing, not on
@@ -374,7 +362,8 @@
 
     function collect() {
       var d = {};
-      $$('input, select, textarea', form).forEach(function (f) { if (f.name && f.name !== 'company') d[f.name] = f.value.trim(); });
+      $$('input, select, textarea', form).forEach(function (f) { if (f.name && f.name !== 'hp_field') d[f.name] = f.value.trim(); });
+      d.size_label = sizes[d.size] || '';
       d.service_label = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : d.service;
       return d;
     }
@@ -387,6 +376,7 @@
         'Service:  ' + d.service_label,
         'Date:     ' + date,
       ];
+      if (d.size_label) lines.splice(3, 0, 'Size:     ' + d.size_label);
       if (d.location) lines.push('Location: ' + d.location);
       if (d.notes) lines.push('Notes:    ' + d.notes);
       lines.push('', 'Name:     ' + d.name, 'Phone:    ' + d.phone, 'Email:    ' + d.email);
@@ -416,20 +406,24 @@
       form.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
     }
 
+    var sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!validateStep(current)) return;
-      // Spam protection: hidden honeypot field, and a minimum time on the form.
-      if (form.elements.company.value || Date.now() - startedAt < 2500) return;
+      if (sending || !validateStep(current)) return;
       var d = collect(), text = summary(d);
-      if (!endpoint) { showDone(false, text, false); return; }
+      // Spam protection: hidden honeypot field, and a minimum time on the form.
+      // A tripped check never posts; the visitor still gets the email / text option.
+      var suspect = (form.elements.hp_field && form.elements.hp_field.value) || Date.now() - startedAt < 2500;
+      if (!endpoint || suspect) { showDone(false, text, false); return; }
+      sending = true;
+      submitBtn.disabled = true;
       submitBtn.setAttribute('aria-busy', 'true');
       var payload = Object.assign({}, d, { subject: 'Website appointment request: ' + d.vehicle_year + ' ' + d.vehicle_make + ' ' + d.vehicle_model, message: text });
       if (CFG.form.accessKey) payload.access_key = CFG.form.accessKey;
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); showDone(true, text, false); })
         .catch(function () { showDone(false, text, true); })
-        .then(function () { submitBtn.removeAttribute('aria-busy'); });
+        .then(function () { sending = false; submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); });
     });
   })();
 })();

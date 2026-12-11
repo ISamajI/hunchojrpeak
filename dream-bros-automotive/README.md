@@ -20,7 +20,9 @@ Output goes to `public/`. Upload that folder to any static host (Cloudflare Page
 | Packages, prices, durations, reviews, FAQs, "why us" points | `src/data/content.mjs` |
 | Page copy and section order | `src/pages.mjs` |
 | Header, footer, buttons, SEO tags, schema | `src/lib.mjs` |
-| Price guide, tint simulator, before/after slider | `src/components.mjs` |
+| Price guide, before/after slider | `src/components.mjs` |
+| 3D tint configurator markup and styles | `src/configurator.mjs`, `src/assets/css/cfg.css` |
+| 3D tint configurator behaviour (Three.js) | `tools/3d/tint3d.src.js`, bundled to `src/assets/js/tint3d.js` |
 | Styles | `src/assets/css/main.css` |
 | Behaviour (intro, form, gallery, sliders) | `src/assets/js/main.js` |
 
@@ -44,6 +46,20 @@ Photos under `stock/` are marked "Demo photo" on the site automatically. Replaci
 - `reviews`: the owner approves the quoted Google reviews
 - `stockPhotos`: stock photos have been replaced
 - `about`: the About page story is the owner's own
+
+## 3D tint configurator
+
+The tint page shows a real 3D car (Three.js, WebGL) that visitors rotate, zoom and tint. Each pane of glass (windshield, front sides, rear sides, rear window) has its own material, so the slider changes the glass only. It loads only when the section scrolls near, and falls back to a still image where WebGL is off.
+
+- Model: `src/assets/models/coupe.glb`, an optimized copy of "Car Concept" from the Khronos glTF Sample Assets (CC BY 4.0, based on a public domain model by Unity Fan). The credit is shown under the configurator and must stay. Third-party logos on the tires and plate are removed at load.
+- Only the coupe is available. Sedan, SUV and truck are marked "Soon" until a licensed model exists for each. To add one, drop a `.glb` with separately named glass meshes into `src/assets/models/` and map the mesh names in `ZONE_OF` in `tools/3d/tint3d.src.js`.
+- The bundle `src/assets/js/tint3d.js` is committed, so the normal build needs nothing extra. To change behaviour:
+
+```bash
+cd tools/3d && npm install && npm run build
+```
+
+- To re-create the model from the Khronos original, put `CarConcept.glb` in `tools/3d/source/` and run `npm run model`.
 
 ## Booking form
 
@@ -80,5 +96,7 @@ To have requests delivered directly, create a form on Formspree, Web3Forms, Basi
 | Privacy policy | Current text is a draft and needs the owner's review | `src/pages.mjs` |
 
 ## Credits
+
+3D model: "Car Concept" by Khronos Group, based on a model by Unity Fan, CC BY 4.0, modified (optimized, logos removed). Three.js is MIT licensed.
 
 Stock photo credits are written to `public/assets/img/stock/CREDITS.txt` on build. Demo concept by LTGPEAK.
