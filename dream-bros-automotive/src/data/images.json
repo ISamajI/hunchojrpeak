@@ -1,0 +1,163 @@
+{
+  "shop/shop-1": {
+    "color": "#7d5d20",
+    "h": 1600,
+    "srcs": {
+      "800": "shop/shop-1-800.webp"
+    },
+    "w": 1067
+  },
+  "shop/shop-2": {
+    "color": "#615e54",
+    "h": 1920,
+    "srcs": {
+      "1600": "shop/shop-2-1600.webp",
+      "800": "shop/shop-2-800.webp"
+    },
+    "w": 2560
+  },
+  "shop/shop-3": {
+    "color": "#757c7d",
+    "h": 1920,
+    "srcs": {
+      "1600": "shop/shop-3-1600.webp",
+      "800": "shop/shop-3-800.webp"
+    },
+    "w": 2560
+  },
+  "shop/shop-4": {
+    "color": "#888984",
+    "h": 1920,
+    "srcs": {
+      "1600": "shop/shop-4-1600.webp",
+      "800": "shop/shop-4-800.webp"
+    },
+    "w": 2560
+  },
+  "shop/shop-5": {
+    "color": "#5a6562",
+    "h": 1920,
+    "srcs": {
+      "1600": "shop/shop-5-1600.webp",
+      "800": "shop/shop-5-800.webp"
+    },
+    "w": 2560
+  },
+  "stock/detail-exterior": {
+    "color": "#696a77",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/detail-exterior-1600.webp",
+      "800": "stock/detail-exterior-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/detail-interior": {
+    "color": "#392c29",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/detail-interior-1600.webp",
+      "800": "stock/detail-interior-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/detailer": {
+    "color": "#4e4540",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/detailer-1600.webp",
+      "800": "stock/detailer-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/foam": {
+    "color": "#5f5d5c",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/foam-1600.webp",
+      "800": "stock/foam-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/headlight": {
+    "color": "#181c20",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/headlight-1600.webp",
+      "800": "stock/headlight-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/hero": {
+    "color": "#0b0b0b",
+    "h": 1375,
+    "srcs": {
+      "1600": "stock/hero-1600.webp",
+      "800": "stock/hero-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/miami": {
+    "color": "#64574f",
+    "h": 1504,
+    "srcs": {
+      "1600": "stock/miami-1600.webp",
+      "800": "stock/miami-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/miami-alt": {
+    "color": "#412e2a",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/miami-alt-1600.webp",
+      "800": "stock/miami-alt-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/portrait-car": {
+    "color": "#202525",
+    "h": 3911,
+    "srcs": {
+      "1600": "stock/portrait-car-1600.webp",
+      "800": "stock/portrait-car-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/tint": {
+    "color": "#262624",
+    "h": 1237,
+    "srcs": {
+      "1600": "stock/tint-1600.webp",
+      "800": "stock/tint-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/tint-detail": {
+    "color": "#424749",
+    "h": 3300,
+    "srcs": {
+      "1600": "stock/tint-detail-1600.webp",
+      "800": "stock/tint-detail-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/wax": {
+    "color": "#464441",
+    "h": 1467,
+    "srcs": {
+      "1600": "stock/wax-1600.webp",
+      "800": "stock/wax-800.webp"
+    },
+    "w": 2200
+  },
+  "stock/wheel": {
+    "color": "#302d2d",
+    "h": 3910,
+    "srcs": {
+      "1600": "stock/wheel-1600.webp",
+      "800": "stock/wheel-800.webp"
+    },
+    "w": 2200
+  }
+}

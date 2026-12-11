@@ -1,0 +1,15 @@
+Placeholder photography from Unsplash (unsplash.com/license).
+
+hero.jpg: Samuele Errico Piccarini — https://unsplash.com/photos/FMbWFDiVRPs
+detail-exterior.jpg: Nik — https://unsplash.com/photos/phP5Qa0CauQ
+detail-interior.jpg: Luc van Loon — https://unsplash.com/photos/5MlHT9y1CMA
+wax.jpg: Vitali Adutskevich — https://unsplash.com/photos/B7hVEFTFUWs
+tint.jpg: Avenir Visuals — https://unsplash.com/photos/nuJdlp2YGsI
+tint-detail.jpg: Szymonek Pograniczny — https://unsplash.com/photos/lYd_5B8UEUs
+wheel.jpg: Mark Chan — https://unsplash.com/photos/0mbh4HujBvk
+headlight.jpg: Angelica Levshakowa — https://unsplash.com/photos/eTGcQEMxEpw
+miami.jpg: Natalie Scott — https://unsplash.com/photos/D4o4NXZ3CQY
+miami-alt.jpg: Rolando Yera — https://unsplash.com/photos/zAU1Hw8Ts2c
+detailer.jpg: RN Studiox Official — https://unsplash.com/photos/QBUZNh6KxUI
+portrait-car.jpg: Joey Banks — https://unsplash.com/photos/XUH3OSkdj4Y
+foam.jpg: Zulfahmi Khani — https://unsplash.com/photos/9iH_6JO7Ufs

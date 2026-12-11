@@ -1,0 +1,65 @@
+{
+  "_readme": "Every business fact on the site comes from this file. Edit, then run `node build.mjs`. Items under `needsConfirmation` are shown on the site with a small tag until the owner confirms them.",
+
+  "siteUrl": "https://dreambrosautomotive.com",
+  "name": "Dream Bros Automotive",
+  "shortName": "Dream Bros",
+  "tagline": "It all starts with a dream",
+  "phone": { "display": "(305) 748-1633", "e164": "+13057481633" },
+  "email": "dreambrosautomotive@gmail.com",
+  "address": {
+    "street": "335 NE 25th St",
+    "city": "Miami",
+    "region": "FL",
+    "postalCode": "33137",
+    "country": "US",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Dream+Bros+Automotive+335+NE+25th+St+Miami+FL+33137"
+  },
+  "serviceArea": ["Miami", "Miami Beach"],
+  "hours": {
+    "summary": "Open daily, 9 AM – 6 PM",
+    "days": [
+      ["Monday", "09:00", "18:00"],
+      ["Tuesday", "09:00", "18:00"],
+      ["Wednesday", "09:00", "18:00"],
+      ["Thursday", "09:00", "18:00"],
+      ["Friday", "09:00", "18:00"],
+      ["Saturday", "09:00", "18:00"],
+      ["Sunday", "09:00", "18:00"]
+    ]
+  },
+  "booking": {
+    "onlineUrl": "https://dreambrosautomotive.setmore.com/",
+    "policy": "Bookings must be cancelled at least 24 hours before the appointment time."
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/dreambrosautomotive/",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "rating": {
+    "show": true,
+    "value": "4.7",
+    "count": 49,
+    "source": "Google reviews shown on the shop's booking page",
+    "checked": "December 2026"
+  },
+
+  "form": {
+    "_readme": "Set `endpoint` to a form service URL that accepts a JSON POST (Formspree, Web3Forms, Basin, a Cloudflare Worker...). While it is empty the form builds a ready-to-send email or text message instead, so nothing is ever reported as sent when it was not.",
+    "endpoint": "",
+    "accessKey": ""
+  },
+
+  "analytics": { "googleSiteVerification": "" },
+
+  "needsConfirmation": {
+    "windowTinting": true,
+    "prices": true,
+    "reviews": true,
+    "stockPhotos": true,
+    "about": true
+  },
+
+  "credit": "Demo concept by LTGPEAK · Time is Quality"
+}
