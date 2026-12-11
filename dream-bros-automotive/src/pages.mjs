@@ -12,7 +12,9 @@ const intro = (ctx) => `<div class="intro" data-intro aria-hidden="true">
   <div class="intro__lights"><i></i><i></i></div>
   <div class="intro__logo">
     <img src="${ctx.asset('img/brand/logo-on-dark-900.webp')}" width="900" height="260" alt="">
+    <span class="intro__wipe"></span>
     <span class="intro__shine"></span>
+    <span class="intro__glints"><i></i><i></i><i></i></span>
   </div>
   <p class="intro__tag">${esc(ctx.config.tagline)}</p>
   <div class="intro__line"></div>

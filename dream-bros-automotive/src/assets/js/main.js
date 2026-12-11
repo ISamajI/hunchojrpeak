@@ -31,7 +31,7 @@
     intro.addEventListener('animationend', function (e) { if (e.animationName === 'intro-out') finish(false); });
     intro.addEventListener('click', function () { finish(true); });
     document.addEventListener('keydown', function onKey() { finish(true); document.removeEventListener('keydown', onKey); });
-    setTimeout(function () { finish(false); }, 4200);
+    setTimeout(function () { finish(false); }, 5200);
   })();
 
   /* ── Header: solid after scroll, hides on scroll down, returns on scroll up ── */
