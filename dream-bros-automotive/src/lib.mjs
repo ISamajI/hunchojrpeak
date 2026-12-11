@@ -105,7 +105,7 @@ function head(ctx) {
 <title>${esc(page.title)}</title>
 ${ctx.preview ? `<meta name="claude:search" content="Demo website for Dream Bros Automotive, a mobile car detailing business in Miami. Visitors browse detailing packages with a live price guide, try a window tint shade slider, view a photo gallery and send a booking inquiry. Dark automotive design with a red accent and an animated logo intro.">\n` : ''}<meta name="description" content="${esc(page.description)}">
 ${page.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<link rel="canonical" href="${canonical}">
+${page.noindex ? '' : `<link rel="canonical" href="${canonical}">`}
 <meta name="theme-color" content="#0a0a0b">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
@@ -183,22 +183,22 @@ function footer(ctx) {
       <div class="social">${socialLinks(ctx)}</div>
     </div>
     <nav aria-label="Footer">
-      <h2 class="site-footer__h">Explore</h2>
+      <p class="site-footer__h">Explore</p>
       <ul>
         ${nav.map(([label, path]) => `<li><a href="${ctx.href(path)}">${label}</a></li>`).join('')}
       </ul>
     </nav>
     <nav aria-label="Services">
-      <h2 class="site-footer__h">Services</h2>
+      <p class="site-footer__h">Services</p>
       <ul>
         <li><a href="${ctx.href('services/auto-detailing/')}">Auto Detailing</a></li>
-        <li><a href="${ctx.href('services/window-tinting/')}">Window Tinting</a></li>
+        <li><a href="${ctx.href('services/window-tinting/')}">Window Tint Guide</a></li>
         <li><a href="${ctx.href('services/#mobile')}">Hotel Service</a></li>
         <li><a href="${ctx.href('services/#mobile')}">Mobile Tire Repair</a></li>
       </ul>
     </nav>
     <div>
-      <h2 class="site-footer__h">Contact</h2>
+      <p class="site-footer__h">Contact</p>
       <ul class="site-footer__contact">
         <li>${icon('phone')}<a href="tel:${config.phone.e164}">${config.phone.display}</a></li>
         <li>${icon('mail')}<a href="mailto:${config.email}">${config.email}</a></li>
@@ -277,7 +277,6 @@ export function businessSchema(ctx) {
   const { config } = ctx;
   const a = config.address;
   const sameAs = Object.values(config.social).filter(Boolean);
-  if (config.booking.onlineUrl) sameAs.push(config.booking.onlineUrl);
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoWash',
@@ -289,7 +288,8 @@ export function businessSchema(ctx) {
     telephone: config.phone.e164,
     email: config.email,
     slogan: config.tagline,
-    priceRange: '$$',
+    priceRange: '$95-$950',
+    hasMap: a.mapsUrl,
     address: {
       '@type': 'PostalAddress',
       streetAddress: a.street,

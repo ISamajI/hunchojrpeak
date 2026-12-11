@@ -82,7 +82,7 @@ const servicePanels = (ctx) => {
     <button type="button" class="panel__tab" data-panel-tab aria-expanded="${i === 0}"><span class="panel__n">${s.n}</span><span class="panel__tab-title">${s.title}</span></button>
     <div class="panel__body">
       <span class="panel__n">${s.n}</span>
-      <h3>${s.title}${s.pending ? ' ' + ctx.tag('Confirm') : ''}</h3>
+      <h3>${s.title}</h3>${s.pending ? ctx.tag('Owner to confirm') : ''}
       <p>${s.text}</p>
       <ul class="ticks">${s.points.map((p) => `<li>${icon('check')}<span>${p}</span></li>`).join('')}</ul>
       <div class="btn-row">
@@ -100,7 +100,7 @@ const home = {
   id: 'home',
   path: '',
   title: 'Dream Bros Automotive | Mobile Car Detailing in Miami, FL',
-  description: 'Mobile car detailing in Miami and Miami Beach. Hand wash, deep interior detailing, shampoo and wax protection at your home, office or hotel. Open daily 9 AM to 6 PM. Call (305) 748-1633.',
+  description: 'Mobile car detailing in Miami and Miami Beach. Hand wash, interior detailing, shampoo and wax at your home, office or hotel. Open daily. (305) 748-1633.',
   intro,
   schema: (ctx) => [
     businessSchema(ctx),
@@ -165,7 +165,7 @@ ${priceGuide(ctx, { compact: true })}
       <div data-reveal>
         ${eyebrow('Why choose us')}
         <h2 id="why-h" class="display display--lg">We do things differently.</h2>
-        <p class="lede">No waiting room, no rushed tunnel wash. One team, your car, and the time to do it properly.</p>
+        <p class="lede">We come to you, work by hand and take the time each package lists.</p>
       </div>
       <ol class="why__list">
         ${whyUs.map((w, i) => `<li data-reveal style="--d:${i * 70}ms"><span class="why__n">0${i + 1}</span><div><h3>${w.title}</h3><p>${w.text}</p></div></li>`).join('\n        ')}
@@ -227,8 +227,8 @@ ${cta(ctx)}`;
 const services = {
   id: 'services',
   path: 'services/',
-  title: 'Car Detailing & Mobile Auto Services in Miami | Dream Bros Automotive',
-  description: 'Mobile auto detailing, wash and wax, interior shampoo, hotel valet detailing, mobile flat tire repair and more in Miami and Miami Beach. See services and listed prices.',
+  title: 'Mobile Car Detailing Services Miami | Dream Bros',
+  description: 'Mobile detailing, wash and wax, interior shampoo, hotel valet detailing and mobile flat tire repair in Miami and Miami Beach. See services and prices.',
   breadcrumbs: [['Home', ''], ['Services', 'services/']],
   schema: (ctx) => [businessSchema(ctx)],
   body: (ctx) => {
@@ -253,7 +253,7 @@ const services = {
       <a class="feature__media" href="${ctx.href(s.to)}" tabindex="-1" aria-hidden="true">${ctx.img(s.key, { sizes: '(min-width: 900px) 55vw, 100vw', pos: s.pos })}</a>
       <div class="feature__body">
         <span class="feature__n">0${i + 1}</span>
-        <h2 class="display display--md">${s.title}${s.pending ? ' ' + ctx.tag('Confirm') : ''}</h2>
+        <h2 class="display display--md">${s.title}</h2>${s.pending ? ctx.tag('Owner to confirm') : ''}
         <p class="feature__meta">${s.meta}</p>
         <p>${s.text}</p>
         <ul class="ticks">${s.points.map((p) => `<li>${icon('check')}<span>${p}</span></li>`).join('')}</ul>
@@ -292,7 +292,7 @@ const services = {
   </div>
 </section>
 
-${cta(ctx, { title: 'Not sure which service fits?', text: 'Tell us about the car and we will point you to the right package. No pressure, no upsell.' })}`;
+${cta(ctx, { title: 'Not sure which service fits?', text: 'Tell us about the car and we will point you to the right package.' })}`;
   },
 };
 
@@ -306,8 +306,8 @@ const fmtPrice = (p) => {
 const detailing = {
   id: 'detailing',
   path: 'services/auto-detailing/',
-  title: 'Mobile Car Detailing Miami | Packages & Prices | Dream Bros Automotive',
-  description: 'Professional mobile car detailing in Miami and Miami Beach. Classic Detail from $110, Supreme Deep Detail, interior shampoo, wash and wax and a Full Package. We come to you, open daily.',
+  title: 'Mobile Car Detailing Miami: Packages & Prices | Dream Bros',
+  description: 'Mobile car detailing in Miami and Miami Beach. Classic Detail from $110, Supreme Deep Detail, interior shampoo, wash and wax. We come to you, open daily.',
   breadcrumbs: [['Home', ''], ['Services', 'services/'], ['Auto Detailing', 'services/auto-detailing/']],
   schema: (ctx) => [
     businessSchema(ctx),
@@ -391,7 +391,7 @@ ${priceGuide(ctx)}
       ${packages
         .map(
           (p, i) => `<article class="pack${p.featured ? ' pack--featured' : ''}" id="pack-${p.id}" data-reveal style="--d:${(i % 3) * 70}ms">
-        ${p.featured ? '<span class="pack__flag">Popular for a first visit</span>' : ''}
+        ${p.featured ? '<span class="pack__flag">Most thorough wash</span>' : ''}
         <p class="pack__kicker">${esc(p.kicker)}</p>
         <h3>${esc(p.name)}</h3>
         <p class="pack__price">${fmtPrice(p)}</p>
@@ -421,7 +421,7 @@ ${priceGuide(ctx)}
       <h2 id="dfaq-h" class="display display--lg">Car detailing FAQ.</h2>
     </div>
     ${faq(detailingFaq)}
-    <p class="after-faq">Thinking about darker glass too? See our <a href="${ctx.href('services/window-tinting/')}">window tinting guide and shade simulator</a>.</p>
+    <p class="after-faq">Thinking about darker glass too? See the <a href="${ctx.href('services/window-tinting/')}">window tint guide and shade simulator</a>.${ctx.confirm.windowTinting ? ' ' + ctx.tag('Owner to confirm') : ''}</p>
   </div>
 </section>
 
@@ -434,10 +434,11 @@ ${cta(ctx, { title: 'Ready for that just-detailed feeling?' })}`;
 const tinting = {
   id: 'tinting',
   path: 'services/window-tinting/',
-  title: 'Window Tinting Miami | Shade Simulator & Florida Tint Guide | Dream Bros',
-  description: 'Thinking about window tint in Miami? Try shades on our interactive tint simulator, learn Florida’s legal tint limits and ask Dream Bros Automotive about options for your vehicle.',
+  noindexIf: 'windowTinting',
+  title: 'Window Tint Shade Simulator & Florida Guide | Dream Bros',
+  description: 'Thinking about window tint in Miami? Try shades on an interactive tint simulator and learn Florida’s legal tint limits for sedans, SUVs and trucks.',
   breadcrumbs: [['Home', ''], ['Services', 'services/'], ['Window Tinting', 'services/window-tinting/']],
-  schema: (ctx) => [businessSchema(ctx), faqSchema(tintFaq)],
+  schema: (ctx) => (ctx.confirm.windowTinting ? [] : [businessSchema(ctx), faqSchema(tintFaq)]),
   body: (ctx) => {
     const c = ctx.config;
     const pending = ctx.confirm.windowTinting;
@@ -456,7 +457,7 @@ ${pending ? `<div class="wrap"><p class="notice">${ctx.tag('Owner to confirm')} 
     <div class="section__head" data-reveal>
       ${eyebrow('Shade simulator')}
       <h2 id="sim-h" class="display display--lg">See the shade before you choose.</h2>
-      <p class="lede">Drag the sliders to change the front and rear glass. We flag anything darker than Florida allows.</p>
+      <p class="lede">Drag the sliders to change the front and rear glass. Anything darker than Florida allows is flagged.</p>
     </div>
     <div data-reveal>${tintSimulator(ctx)}</div>
   </div>
@@ -512,7 +513,7 @@ ${pending ? `<div class="wrap"><p class="notice">${ctx.tag('Owner to confirm')} 
   </div>
 </section>
 
-${cta(ctx, { title: 'Want to talk tint for your car?', text: `Send your year, make and model, or call ${c.phone.display}. We will confirm availability and options.` })}`;
+${cta(ctx, { title: 'Want to talk tint for your car?', text: `Send your year, make and model, or call ${c.phone.display}. We will tell you what is available.` })}`;
   },
 };
 
@@ -526,7 +527,7 @@ const gallery = {
   breadcrumbs: [['Home', ''], ['Gallery', 'gallery/']],
   schema: (ctx) => [businessSchema(ctx)],
   body: (ctx) => {
-    const cats = [['all', 'All'], ['detail', 'Detailing'], ['wax', 'Wax & polish'], ['interior', 'Interior'], ['tint', 'Tint'], ['mobile', 'On location']];
+    const cats = [['all', 'All'], ['detail', 'Detailing'], ['wax', 'Wax & polish'], ['interior', 'Interior'], ...(ctx.confirm.windowTinting ? [] : [['tint', 'Tint']]), ['mobile', 'On location']];
     return `${pageHero(ctx, {
       kicker: 'Gallery',
       title: 'The finish <em>speaks for itself.</em>',
@@ -565,8 +566,8 @@ const gallery = {
   <div class="wrap social-band" data-reveal>
     <div>
       ${eyebrow('Follow the work')}
-      <h2 id="ig-h" class="display display--md">Fresh details, posted often.</h2>
-      <p>New jobs go up on Instagram first: <strong>@dreambrosautomotive</strong></p>
+      <h2 id="ig-h" class="display display--md">Follow the work on Instagram.</h2>
+      <p>See the shop’s own posts: <strong>@dreambrosautomotive</strong></p>
     </div>
     ${ctx.config.social.instagram ? `<a class="btn btn--light" href="${ctx.config.social.instagram}" target="_blank" rel="noopener">${icon('instagram')}<span>See us on Instagram</span></a>` : ''}
   </div>
@@ -582,7 +583,7 @@ const about = {
   id: 'about',
   path: 'about/',
   title: 'About Dream Bros Automotive | Mobile Detailers in Miami, FL',
-  description: 'Dream Bros Automotive is a Miami mobile detailing team that does things differently: top-notch products, careful hand work and friendly service, brought to your door.',
+  description: 'Dream Bros Automotive is a Miami mobile detailing team: top-notch products and their best customer service, brought to your door.',
   breadcrumbs: [['Home', ''], ['About Us', 'about/']],
   schema: (ctx) => [businessSchema(ctx)],
   body: (ctx) => {
@@ -590,7 +591,7 @@ const about = {
     return `${pageHero(ctx, {
       kicker: 'About us',
       title: `${esc(c.tagline)}<em>.</em>`,
-      text: 'A Miami team that treats every car like the one they dreamed about owning.',
+      text: 'Mobile detailing in Miami, brought to your door.',
       image: 'stock/miami-alt',
       crumbs: about.breadcrumbs,
     })}
@@ -602,8 +603,8 @@ const about = {
       <h2 id="who-h" class="display display--lg">We do things differently.</h2>
       <p class="lede">At Dream Bros we are passionate about our work. We only use top-notch products, delivered with our best customer service.</p>
       <p>Our passionate detailers will make you fall in love with your car all over again.</p>
-      <p>We are a mobile team, which means the shop comes to you. Customers book us at home, at the office and from hotels across ${area(c)}, and regulars know Roberto and the crew by name.</p>
-      <p class="notice">${ctx.tag('Owner to add')} <span>Founding story, how the name came about, team photo and any certifications or insurance details. Nothing here has been invented: the text above uses the shop’s own public description.</span></p>
+      <p>We are a mobile team, which means the shop comes to you.</p>
+      <p class="notice">${ctx.tag('Owner to add')} <span>Founding story, how the name came about, team photo and any certifications or insurance details. The text above is based on the shop’s own public description.</span></p>
     </div>
     <div class="split__media split__media--stack" data-reveal style="--d:120ms">
       ${ctx.img('shop/shop-5', { alt: 'A red Ferrari and a black Mercedes G-Class at a Miami home after a Dream Bros mobile detail', sizes: '(min-width: 900px) 45vw, 100vw' })}
@@ -653,7 +654,7 @@ ${cta(ctx)}`;
 
 const serviceOptions = [
   ...packages.map((p) => [p.id, p.name]),
-  ['tint', 'Window tinting'],
+  ['tint', 'Window tinting (ask if available)'],
   ...mobileExtras.map((m) => [m.id, m.name]),
   ['unsure', 'Not sure yet, please advise'],
 ];
@@ -661,8 +662,8 @@ const serviceOptions = [
 const contact = {
   id: 'contact',
   path: 'contact/',
-  title: 'Book an Appointment | Dream Bros Automotive Miami | (305) 748-1633',
-  description: 'Request a mobile detailing appointment with Dream Bros Automotive in Miami. Send your vehicle details and preferred date, book online or call (305) 748-1633. Open daily 9 AM to 6 PM.',
+  title: 'Book Mobile Detailing in Miami | Dream Bros Automotive',
+  description: 'Request a mobile detailing appointment with Dream Bros Automotive in Miami. Send your vehicle and preferred date, book online or call (305) 748-1633.',
   breadcrumbs: [['Home', ''], ['Contact', 'contact/']],
   schema: (ctx) => [businessSchema(ctx)],
   body: (ctx) => {
@@ -744,7 +745,7 @@ const contact = {
       <div class="next">
         <h2 class="site-footer__h">What happens next</h2>
         <ol>
-          <li><strong>We read your request</strong>Usually the same day, between 9 AM and 6 PM.</li>
+          <li><strong>We read your request</strong>During opening hours, 9 AM to 6 PM.</li>
           <li><strong>We confirm the details</strong>Time, price for your vehicle and that we cover your location.</li>
           <li><strong>We come to you</strong>Your car is detailed where it is parked.</li>
         </ol>

@@ -129,7 +129,7 @@ export function tintSimulator(ctx) {
     </div>`
       )
       .join('\n    ')}
-    <p class="fineprint">Lower percentage means darker film. Legal notes reflect Florida’s limits for side windows and are a guide only. We confirm current rules and what suits your vehicle before any work.</p>
+    <p class="fineprint">Lower percentage means darker film. Legal notes reflect Florida’s limits for side windows and are a guide only. Check current rules before any work.</p>
   </div>
 </div>`;
 }
@@ -150,7 +150,7 @@ export function steps() {
   const items = [
     ['Tell us about your car', 'Send the inquiry form, book online or call. Share the year, make and model, where the car is parked and what it needs.'],
     ['We come to you', 'The team arrives at your home, office or hotel with everything needed for the job. Open daily, 9 AM to 6 PM.'],
-    ['Fall for your car again', 'Walk around it with us when we finish. Clean glass, dressed tires and that cotton-fresh interior.'],
+    ['Fall for your car again', 'Clean glass, dressed tires and that cotton-fresh interior.'],
   ];
   return `<ol class="steps">
   ${items.map(([t, d], i) => `<li class="steps__item" data-reveal style="--d:${i * 90}ms"><span class="steps__n">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n  ')}

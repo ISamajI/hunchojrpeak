@@ -31,6 +31,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [];
 
 for (const page of pages) {
+  if (page.noindexIf && config.needsConfirmation[page.noindexIf]) page.noindex = true;
   const ctx = makeCtx({ config, images, credits, preview, page });
   let html = layout(ctx, page.body(ctx));
   if (page.file && !preview) html = html.replace('<head>', '<head>\n<base href="/">');
@@ -46,7 +47,7 @@ writeFileSync(
   join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `
 );

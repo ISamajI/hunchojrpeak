@@ -126,7 +126,7 @@ export const mobileExtras = [
     id: 'tire',
     name: 'Mobile Flat Tire Repair',
     price: '$95',
-    blurb: 'Punctures, nails, slow leaks and full tire changes handled where you are. No towing, no waiting room.',
+    blurb: 'Punctures, nails, slow leaks and full tire changes handled where you are.',
   },
   {
     id: 'mechanic',
@@ -186,11 +186,11 @@ export const detailingFaq = [
   },
   {
     q: 'Will the interior shampoo remove every stain?',
-    a: 'It lifts most everyday stains and helps with odors from coffee, pets, smoke and spills. Deep stains, or ones that have been in the car for a long time, may not come out completely. We will tell you honestly what to expect once we see the interior.',
+    a: 'It lifts most everyday stains and helps with odors from coffee, pets, smoke and spills. Deep stains, or ones that have been in the car for a long time, may not come out completely.',
   },
   {
     q: 'Is there an extra charge for pet hair or sand?',
-    a: 'Sometimes. Vehicles with heavy pet hair, dirt, liquid spills or sand can need extra cleaning time, and an added fee applies. We will let you know before adding it to the bill.',
+    a: 'Sometimes. Vehicles with heavy pet hair, dirt, liquid spills or sand can need extra cleaning time, and an added fee applies.',
   },
   {
     q: 'What is your cancellation policy?',
@@ -219,11 +219,11 @@ export const tintFaq = [
   },
   {
     q: 'How long before I can roll the windows down?',
-    a: 'Most films need a few days to cure before the windows are lowered. Your installer will give you the exact time for the film used.',
+    a: 'Most films need a few days to cure before the windows are lowered. The installer will give the exact time for the film used.',
   },
   {
     q: 'How do I get a tint quote?',
-    a: 'Call or send the inquiry form with your vehicle year, make and model and the windows you want done. We will confirm availability, film options and pricing.',
+    a: 'Call or send the inquiry form with your vehicle year, make and model and the windows you want done.',
   },
 ];
 
@@ -234,11 +234,11 @@ export const whyUs = [
   },
   {
     title: 'Attention to detail',
-    text: 'Door frames, air vents, console seams and tire shine. The small things are on the checklist, not left to chance.',
+    text: 'Door frames, air vents, console seams and tire shine. The small things are part of the job.',
   },
   {
     title: 'Products we trust',
-    text: 'We only use top-notch products, applied by hand and matched to the surface in front of us.',
+    text: 'We only use top-notch products.',
   },
   {
     title: 'Care for high-end cars',
