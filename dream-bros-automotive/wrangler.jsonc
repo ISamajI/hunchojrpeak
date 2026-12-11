@@ -1,0 +1,8 @@
+{
+  // Deploys the owner-review demo (banner + noindex) to Cloudflare Workers static assets.
+  // Run: npx wrangler deploy
+  "name": "dream-bros-automotive-demo",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node build.mjs --demo" },
+  "assets": { "directory": "./demo", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+}

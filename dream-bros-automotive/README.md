@@ -10,6 +10,8 @@ node build.mjs
 
 Output goes to `public/`. Upload that folder to any static host (Cloudflare Pages, Netlify, Vercel, GitHub Pages, cPanel). Node 18 or newer.
 
+`node build.mjs --demo` writes `demo/`: the same site with a visible "not the official website" banner and search engines blocked, for showing the owner on a public link before sign-off. `npx wrangler deploy` builds and publishes that to Cloudflare Workers (see `wrangler.jsonc`).
+
 `node build.mjs --preview` writes a second copy to `preview/` with file-style links, for hosts that do not rewrite clean URLs.
 
 ## Where things live

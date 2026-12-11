@@ -28,7 +28,7 @@ const ICONS = {
 export const icon = (name, cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
-export function makeCtx({ config, images, credits, preview, page }) {
+export function makeCtx({ config, images, credits, preview, demo, page }) {
   const depth = page.path === '' || page.file ? 0 : page.path.split('/').filter(Boolean).length;
   const root = depth === 0 ? '' : '../'.repeat(depth);
   const href = (p = '') => {
@@ -62,7 +62,7 @@ export function makeCtx({ config, images, credits, preview, page }) {
   };
   const tag = (label = 'Demo') => `<span class="demo-tag" title="Placeholder content, to be confirmed by the business owner">${esc(label)}</span>`;
 
-  return { config, images, credits, preview, page, root, href, asset, abs, img, imgUrl, confirm, tag };
+  return { config, images, credits, preview, demo, page, root, href, asset, abs, img, imgUrl, confirm, tag };
 }
 
 export const logo = (ctx, { cls = '', eager = false } = {}) =>
@@ -351,7 +351,7 @@ export function reviewsBlock(ctx, reviews) {
 export function layout(ctx, body) {
   return `${head(ctx)}
 <body class="page-${ctx.page.id}">
-${ctx.preview ? '<p style="position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;margin:0;padding:8px 14px;width:max-content;max-width:calc(100vw - 24px);background:#ffd34d;color:#111;font:600 12px/1.3 Inter,system-ui,sans-serif;border-radius:100px;box-shadow:0 6px 24px rgba(0,0,0,.6);text-align:center">Preview concept by LTGPEAK. Not the official Dream Bros Automotive website.</p>' : ''}
+${ctx.preview || ctx.demo ? '<p style="position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;margin:0;padding:8px 14px;width:max-content;max-width:calc(100vw - 24px);background:#ffd34d;color:#111;font:600 12px/1.3 Inter,system-ui,sans-serif;border-radius:100px;box-shadow:0 6px 24px rgba(0,0,0,.6);text-align:center">Preview concept by LTGPEAK. Not the official Dream Bros Automotive website.</p>' : ''}
 ${ctx.page.intro ? ctx.page.intro(ctx) : ''}
 ${header(ctx)}
 <main id="main" tabindex="-1">

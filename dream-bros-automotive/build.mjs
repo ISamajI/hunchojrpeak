@@ -12,7 +12,10 @@ import { pages } from './src/pages.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const preview = process.argv.includes('--preview');
-const OUT = join(ROOT, preview ? 'preview' : 'public');
+// --demo: same clean-URL site as production, plus a visible "not the official site" banner and noindex,
+// for showing the owner on a public link before they have approved it.
+const demo = process.argv.includes('--demo');
+const OUT = join(ROOT, preview ? 'preview' : demo ? 'demo' : 'public');
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 
 const config = read('site.config.json');
@@ -37,8 +40,8 @@ if (preview) {
   rmSync(glb);
 }
 for (const page of pages) {
-  if (page.noindexIf && config.needsConfirmation[page.noindexIf]) page.noindex = true;
-  const ctx = makeCtx({ config, images, credits, preview, page });
+  if (demo || (page.noindexIf && config.needsConfirmation[page.noindexIf])) page.noindex = true;
+  const ctx = makeCtx({ config, images, credits, preview, demo, page });
   let html = layout(ctx, page.body(ctx));
   if (page.file && !preview) html = html.replace('<head>', '<head>\n<base href="/">');
   const file = page.file || join(page.path, 'index.html');
@@ -60,7 +63,9 @@ ${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).
 
 writeFileSync(
   join(OUT, 'robots.txt'),
-  `User-agent: *
+  demo
+    ? 'User-agent: *\nDisallow: /\n'
+    : `User-agent: *
 Allow: /
 
 Sitemap: ${config.siteUrl.replace(/\/$/, '')}/sitemap.xml
