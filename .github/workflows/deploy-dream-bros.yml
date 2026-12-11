@@ -1,9 +1,7 @@
 name: Deploy Dream Bros demo to Cloudflare
 
+# Manual only: without CLOUDFLARE_API_TOKEN each run creates a new temporary account and a new URL.
 on:
-  push:
-    branches: ['claude/optimistic-goodall-tsch72']
-    paths: ['dream-bros-automotive/**', '.github/workflows/deploy-dream-bros.yml']
   workflow_dispatch:
 
 concurrency:
