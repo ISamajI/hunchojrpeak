@@ -1,0 +1,9 @@
+{
+  // Deploys the owner-review demo to the main Cloudflare account at dreambros.hunchopeak.dev.
+  // Run: CLOUDFLARE_ACCOUNT_ID=<id> npx wrangler deploy --config wrangler.live.jsonc
+  "name": "dream-bros-automotive-demo",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node build.mjs --demo" },
+  "assets": { "directory": "./demo", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "dreambros.hunchopeak.dev", "custom_domain": true }]
+}
